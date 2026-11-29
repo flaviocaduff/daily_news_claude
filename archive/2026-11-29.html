@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-11-29</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Sunday, 29 November 2026</span><span class="de" lang="de">Sonntag, 29. November 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">28 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:38</span>
+  <audio controls preload="none" src="2026-11-29.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-7ba5fe1f5b" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/qFMS1wEKZDCM/cover/900/506/0/0/0/0/0.5/0.5/file-photo-a-drone-view-shows-a-cargo-ship-approaching-a-container-terminal-at-lianyungang-port-ji.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class=""><span class="rank">1</span><span class="en">China threatens countermeasures against new US tariffs</span><span class="de" lang="de">China droht mit Gegenmassnahmen gegen neue US-Zölle</span></h3>
+    <p class=""><span class="en">China sharply criticised newly announced US tariffs affecting Switzerland, China, Japan and South Korea, and threatened countermeasures.</span><span class="de" lang="de">China kritisierte die neu angekündigten US-Zölle scharf, die unter anderem die Schweiz, China, Japan und Südkorea betreffen, und drohte mit Gegenmassnahmen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d10a311200" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/uHmLHAV0dhbx/cover/900/506/0/0/297/0/0.5/0.5/uniper.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Uniper could be valued at up to €16 billion</span><span class="de" lang="de">Uniper könnte mit bis zu 16 Milliarden Euro bewertet werden</span></h3>
+    <p class="clamp3"><span class="en">The German government may privatise gas trader Uniper at a profit, with a valuation of up to €16 billion, as new and partly controversial bidders emerge.</span><span class="de" lang="de">Die deutsche Regierung könnte den Gashändler Uniper gewinnbringend privatisieren, mit einer Bewertung von bis zu 16 Milliarden Euro, da neue und teils umstrittene Bieter auftauchen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-513671255e" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/uuEHHmdW8kly/cover/900/506/0/0/28/934/0.5/0.5/november-18-2026-bern-canton-of-bern-switzerland-bern-switzerland-11-18-2026-official-state-v.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Swiss vote could ease arms export rules</span><span class="de" lang="de">Schweizer Abstimmung könnte Regeln für Waffenexporte lockern</span></h3>
+    <p class="clamp3"><span class="en">Switzerland wants to loosen its arms export rules to benefit from European rearmament, but explicitly excludes Ukraine, and a popular vote may be required.</span><span class="de" lang="de">Die Schweiz will ihre Regeln für Waffenexporte lockern, um von der europäischen Aufrüstung zu profitieren, schliesst die Ukraine jedoch ausdrücklich aus; möglicherweise ist eine Volksabstimmung nötig.</span></p>
+    
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-c1a9790914" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/f-y8W1ZuqBIg/cover/900/506/0/0/107/106/0.5/0.5/volkswagen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">VW pay dispute: Lies calls company&#39;s tariff approach unacceptable</span><span class="de" lang="de">VW-Lohnstreit: Lies nennt den Tarifansatz des Konzerns inakzeptabel</span></h3>
+    <p class="clamp3"><span class="en">VW&#39;s proposed cuts, including zero pay rounds, fewer allowances and more flexible working hours, face strong resistance, with Lies calling the approach unacceptable.</span><span class="de" lang="de">VWs geplante Kürzungen, darunter Nullrunden, weniger Zulagen und flexiblere Arbeitszeiten, stossen auf starken Widerstand; Lies bezeichnet den Ansatz als inakzeptabel.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-914e421c78" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/QY3Dknvk86VV/cover/900/506/0/0/101/101/0.5/0.5/vor-den-wahlen-in-israel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Iran war live: US fires on freighter in Gulf of Oman</span><span class="de" lang="de">Iran-Krieg live: USA schiessen auf Frachter im Golf von Oman</span></h3>
+    <p class="clamp3"><span class="en">US military fired on a freighter in the Gulf of Oman, and Netanyahu offered Eisenkot alternating control of government, according to the live blog.</span><span class="de" lang="de">Das US-Militär schoss auf einen Frachter im Golf von Oman; laut dem Live-Ticker bot Netanyahu Eisenkot eine abwechselnde Regierungsführung an.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-87a181ae62" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/fmv6S4hQ8SgI/cover/900/506/30/30/0/0/0.5/0.5/handout-23.11.2026-libyen-bengasi-auf-diesem-screenshot-aus-einem-video-das-der-ukrainische-si.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Zelensky says Libya warship attack was not coordinated with Ukraine</span><span class="de" lang="de">Zelensky sagt, Angriff auf Kriegsschiff in Libyen sei nicht mit der Ukraine koordiniert worden</span></h3>
+    <p class="clamp3"><span class="en">Zelensky said Ukraine did not coordinate the attack on a warship in Libya; Saab received a €450 million Ukrainian radar order, and nine deaths were reported in Ukraine.</span><span class="de" lang="de">Zelensky sagte, die Ukraine habe den Angriff auf ein Kriegsschiff in Libyen nicht koordiniert. Saab erhielt einen ukrainischen Radarauftrag über 450 Millionen Euro, und in der Ukraine wurden neun Todesopfer gemeldet.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post, SRF News</div>
+  </div>
+</a><a class="card" href="#s-6774a2a262" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/BSG2-66X2mMz/cover/900/506/0/0/0/625/0.5/0.5/spains-far-right-leader-says-election-result-will-be-accepted-if-there-is-no-cheating-cornella-de-ll.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Spain election: right-wing alliance likely to form next government</span><span class="de" lang="de">Spanien-Wahl: Rechtsbündnis dürfte nächste Regierung bilden</span></h3>
+    <p class="clamp3"><span class="en">A bloc of right-wing parties is likely to form Spain&#39;s next government after Sunday&#39;s election, which could mean weaker growth and a rising deficit.</span><span class="de" lang="de">Ein Block rechter Parteien dürfte nach der Wahl vom Sonntag die nächste Regierung Spaniens bilden. Das könnte schwächeres Wachstum und ein steigendes Defizit bedeuten.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-9f8e304604" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/YJ8aXR7iK6F-/cover/900/506/0/0/60/61/0.5/0.5/nasa.gif" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">SpaceX approved to launch one million satellites into orbit</span><span class="de" lang="de">SpaceX darf eine Million Satelliten in die Umlaufbahn bringen</span></h3>
+    <p class="clamp3"><span class="en">SpaceX is permitted to put one million satellites into orbit, raising questions about how much capacity near-Earth space can absorb safely.</span><span class="de" lang="de">SpaceX darf eine Million Satelliten in die Umlaufbahn bringen. Damit stellt sich die Frage, wie viel Kapazität der erdnahe Raum sicher aufnehmen kann.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-21fd381a40" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/FIbRh6ytDkbH/cover/900/506/0/0/107/106/0.5/0.5/juso-bundeskongress-bochum.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">SPD seeks compromise in pension reform dispute</span><span class="de" lang="de">SPD sucht Kompromiss im Streit um die Rentenreform</span></h3>
+    <p class="clamp3"><span class="en">The responsible minister has put a concept for the contested pension reform on the table, and the Union has responded with reservations.</span><span class="de" lang="de">Der zuständige Minister hat ein Konzept für die umstrittene Rentenreform auf den Tisch gelegt, und die Union hat mit Vorbehalten reagiert.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-91bc5f453a" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-28-um-07.26.44.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Badran accuses Inside Paradeplatz of unresearched reporting</span><span class="de" lang="de">Badran wirft Inside Paradeplatz unrecherchierte Berichterstattung vor</span></h3>
+    <p class="clamp3"><span class="en">SP National Councillor Jacqueline Badran accuses Inside Paradeplatz and other media of publishing unresearched headlines that fed online trolls.</span><span class="de" lang="de">SP-Nationalrätin Jacqueline Badran wirft Inside Paradeplatz und anderen Medien vor, unrecherchierte Schlagzeilen veröffentlicht zu haben, die Online-Trolle befeuert hätten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-c0f6b43fb0" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-28-um-07.05.32.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Hans Geiger: Zurich&#39;s anti-car policy is pure ideology</span><span class="de" lang="de">Hans Geiger: Zürichs Anti-Auto-Politik ist reine Ideologie</span></h3>
+    <p class="clamp3"><span class="en">Hans Geiger criticises Zurich&#39;s city leadership for an anti-car ideology, calling two zebra crossings on the Rosengarten thoroughfare absurd.</span><span class="de" lang="de">Hans Geiger kritisiert die Zürcher Stadtregierung für eine Ideologie gegen das Auto und nennt zwei Zebrastreifen an der Durchgangsstrasse Rosengarten absurd.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ad97eac20f" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Blocher&#39;s Teleblocher interview sparks internal SVP conflict</span><span class="de" lang="de">Blochers Teleblocher-Interview löst internen Streit in der SVP aus</span></h3>
+    <p class="clamp3"><span class="en">According to Inside Paradeplatz, Christoph Blocher&#39;s remarks on his Teleblocher show, questioned as a possible operational accident, have triggered internal conflict in the SVP.</span><span class="de" lang="de">Laut Inside Paradeplatz haben Christoph Blochers Äusserungen in seiner Sendung Teleblocher, die als möglicher Betriebsunfall gelten, einen internen Konflikt in der SVP ausgelöst.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-2ac798e6d4" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/df527ef.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">SVP&#39;s Thomas Aeschi runs for Federal Council; teamwork disputed</span><span class="de" lang="de">SVP-Politiker Thomas Aeschi kandidiert für den Bundesrat; Teamfähigkeit umstritten</span></h3>
+    <p class="clamp3"><span class="en">Zug SVP National Councillor Thomas Aeschi is seeking a Federal Council seat, seen as diligent and experienced, but his teamwork skills are contested.</span><span class="de" lang="de">Der Zuger SVP-Nationalrat Thomas Aeschi strebt einen Bundesratssitz an. Er gilt als fleissig und erfahren, doch seine Teamfähigkeit ist umstritten.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Inside Paradeplatz</div>
+  </div>
+</a><a class="card" href="#s-803e47ea73" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/baaff4.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Die Mitte votes no on new nuclear plants, party deeply divided</span><span class="de" lang="de">Die Mitte sagt Nein zu neuen AKW, Partei tief gespalten</span></h3>
+    <p class="clamp3"><span class="en">Die Mitte&#39;s delegates adopted a no recommendation for the 28 February 2027 nuclear plant proposal, though the party remains deeply divided.</span><span class="de" lang="de">Die Delegierten der Mitte haben eine Nein-Empfehlung für die AKW-Vorlage vom 28. Februar 2027 beschlossen, die Partei bleibt aber tief gespalten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0e5f71f83d" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/86fc3da.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Two Doctors Without Borders staff killed in Israeli army attack</span><span class="de" lang="de">Zwei Mitarbeitende von Ärzte ohne Grenzen bei israelischem Armeeangriff getötet</span></h3>
+    <p class="clamp3"><span class="en">Two Médecins Sans Frontières staff members were killed in an attack by the Israeli army in the Middle East, the aid organisation said.</span><span class="de" lang="de">Zwei Mitarbeitende von Médecins Sans Frontières sind bei einem Angriff der israelischen Armee im Nahen Osten ums Leben gekommen, teilte die Hilfsorganisation mit.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-fbd17e9651" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/488ad6.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">At least 14 migrants die on route to Canary Islands</span><span class="de" lang="de">Mindestens 14 Migranten auf dem Weg zu den Kanarischen Inseln gestorben</span></h3>
+    <p class="clamp3"><span class="en">At least 14 migrants died crossing from Africa to the Canary Islands, while Spanish sea rescue brought 84 survivors to El Hierro.</span><span class="de" lang="de">Mindestens 14 Migranten kamen auf der Überfahrt von Afrika zu den Kanarischen Inseln ums Leben, während die spanische Seenotrettung 84 Überlebende nach El Hierro brachte.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a91e792aae" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/28853a.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">UN warns hunger to worsen in 16 crisis hotspots</span><span class="de" lang="de">UNO warnt vor Verschärfung des Hungers in 16 Krisenherden</span></h3>
+    <p class="clamp3"><span class="en">FAO and WFP identified 16 &#39;hunger hotspots&#39; where food insecurity is expected to deteriorate significantly.</span><span class="de" lang="de">FAO und WFP haben 16 «Hunger-Hotspots» identifiziert, in denen sich die Ernährungslage voraussichtlich deutlich verschlechtern wird.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-37e762a17f" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b97c15.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Video shows patient dying in Zagreb hospital without timely help</span><span class="de" lang="de">Video zeigt Patient, der in Zagreber Spital ohne rechtzeitige Hilfe stirbt</span></h3>
+    <p class="clamp3"><span class="en">Surveillance video shows a patient dying in a Zagreb clinic after an ordeal in which he received no help, raising questions about the hospital&#39;s response.</span><span class="de" lang="de">Überwachungsvideo zeigt, wie ein Patient in einer Klinik in Zagreb stirbt, nachdem er keine Hilfe erhalten hat. Das wirft Fragen zur Reaktion des Spitals auf.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-260c15bb16" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/29/d6bd2db5-a75c-4f04-bbf2-de8aa84fae63_bbba2aa0.jpg?itok=asKqz-nx&amp;v=1795922904" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Hong Kong to use AI to scan critical infrastructure for vulnerabilities</span><span class="de" lang="de">Hongkong will KI zur Prüfung kritischer Infrastruktur auf Schwachstellen einsetzen</span></h3>
+    <p class="clamp3"><span class="en">Hong Kong authorities will use AI to scan for and eliminate system vulnerabilities in critical infrastructure after a series of hacks and rising data leaks.</span><span class="de" lang="de">Die Behörden in Hongkong werden KI einsetzen, um kritische Infrastruktur nach Systemschwachstellen zu durchsuchen und diese zu beseitigen. Auslöser sind eine Reihe von Hackerangriffen und zunehmende Datenlecks.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-74881d7ab3" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/27/46df29f1-7325-4383-902c-7555cf8b63e1_6bf25150.jpg?itok=iXfD4fE1&amp;v=1795776425" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">ICJ rules Myanmar army committed genocide against Rohingya</span><span class="de" lang="de">Internationaler Gerichtshof: Myanmars Armee hat Völkermord an den Rohingya begangen</span></h3>
+    <p class="clamp3"><span class="en">The International Court of Justice ruled that Myanmar&#39;s army committed genocide against the Rohingya, which analysts say may end Aung San Suu Kyi&#39;s comeback hopes.</span><span class="de" lang="de">Der Internationale Gerichtshof hat entschieden, dass Myanmars Armee einen Völkermord an den Rohingya begangen hat. Analysten sagen, dies könnte die Hoffnungen von Aung San Suu Kyi auf ein politisches Comeback beenden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-fd779a1be9" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/29/6ab87de2-580d-4be1-affa-5187158741fa_d3d8d01b.jpg?itok=S6eFleVS&amp;v=1795887997" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">United Fidelity Bank seized, largest US bank failure since 2024</span><span class="de" lang="de">United Fidelity Bank geschlossen, grösste US-Bankpleite seit 2024</span></h3>
+    <p class="clamp3"><span class="en">US regulators shut Evansville-based United Fidelity Bank, and First Citizens Bank will take over all its deposits and assets, the largest US bank failure in over two years.</span><span class="de" lang="de">US-Aufseher haben die United Fidelity Bank mit Sitz in Evansville geschlossen. First Citizens Bank übernimmt alle Einlagen und Vermögenswerte. Es ist die grösste Bankpleite in den USA seit über zwei Jahren.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-bbf735b836" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/a2905a61-2b00-40f7-aea7-d7880bce9c14_eee791e1.jpg?itok=JltcAF3z&amp;v=1795879516" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Myanmar air strike on wedding venue kills about 20, witnesses say</span><span class="de" lang="de">Luftangriff in Myanmar auf Hochzeitsort tötet rund 20 Menschen, sagen Zeugen</span></h3>
+    <p class="clamp3"><span class="en">A Myanmar military air strike hit a wedding venue in Moe Bye, on the Shan-Karenni border, killing around 20 people including children, the second mass-casualty incident in three days.</span><span class="de" lang="de">Ein Luftangriff des myanmarischen Militärs traf einen Hochzeitsort in Moe Bye an der Grenze zwischen Shan und Karenni. Dabei kamen rund 20 Menschen ums Leben, darunter Kinder. Es ist der zweite Vorfall mit vielen Toten innerhalb von drei Tagen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-30ca7aa52d" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/6c826dab-3d04-4a22-a605-2bcbc72d475b_80e34dc4.jpg?itok=xjnWZpCw&amp;v=1795864054" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Afghanistan school explosion kills seven pupils, injures over 90</span><span class="de" lang="de">Explosion an Schule in Afghanistan tötet sieben Schüler, über 90 verletzt</span></h3>
+    <p class="clamp3"><span class="en">An explosion near a school in Kunar province killed seven students and injured up to 99 others, with preliminary reports pointing to a mining-company explosives depot nearby.</span><span class="de" lang="de">Eine Explosion nahe einer Schule in der Provinz Kunar hat sieben Schüler getötet und bis zu 99 weitere verletzt. Erste Berichte deuten auf ein Sprengstofflager einer Bergbaufirma in der Nähe hin.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-d87add7c76" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/e981d7ec-d10f-42e0-b3bb-00643a5a1986_d2109dbf.jpg?itok=3q1-_jIT&amp;v=1795861931" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Hong Kong construction sector cyberattack may expose data of 85% of workers</span><span class="de" lang="de">Cyberangriff auf Hongkongs Bausektor könnte Daten von 85 Prozent der Beschäftigten offenlegen</span></h3>
+    <p class="clamp3"><span class="en">The Construction Industry Council said unauthorised access to its CIC APP server may have exposed personal data of about 85% of registered workers, roughly 500,000 people.</span><span class="de" lang="de">Das Construction Industry Council teilte mit, dass ein unbefugter Zugriff auf den Server seiner App CIC APP persönliche Daten von rund 85 Prozent der registrierten Beschäftigten offengelegt haben könnte, also etwa 500&#39;000 Personen.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">4</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-e9a966f913" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795891053_189595_big.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Ukraine peace talks produce only humanitarian decisions, expert says</span><span class="de" lang="de">Friedensgespräche zur Ukraine bringen nur humanitäre Entscheidungen, sagt Experte</span></h3>
+    <p class="clamp3"><span class="en">Ukrainian military expert Yuri Dudkin, cited by BelTA, says the talks have produced only humanitarian decisions with no effect on front-line fighting.</span><span class="de" lang="de">Der ukrainische Militärexperte Yuri Dudkin, zitiert von BelTA, sagt, die Gespräche hätten nur humanitäre Entscheidungen hervorgebracht, ohne Wirkung auf die Kämpfe an der Frontlinie.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ea495daa1c" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795895755_189597_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Chelyabinsk governor on robotics and equipment cooperation with Belarus</span><span class="de" lang="de">Gouverneur von Chelyabinsk zu Robotik und Ausrüstungskooperation mit Belarus</span></h3>
+    <p class="clamp3"><span class="en">Chelyabinsk Oblast Governor Aleksey Teksler discussed what the region&#39;s cooperation with Belarus rests on and new tasks arising from it.</span><span class="de" lang="de">Gouverneur des Gebiets Chelyabinsk, Aleksey Teksler, sprach darüber, worauf die Zusammenarbeit der Region mit Belarus beruht und welche neuen Aufgaben sich daraus ergeben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d40a467953" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795887971_189594_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus transport system adapts to new export geography</span><span class="de" lang="de">Das Transportsystem von Belarus passt sich an eine neue Exportgeografie an</span></h3>
+    <p class="clamp3"><span class="en">BelTA reports Belarus, at the West-East and North-South corridor crossroads, is adapting its transport sector to shifting export routes and aiming to become a hub.</span><span class="de" lang="de">BelTA berichtet, Belarus, das an der Kreuzung der Korridore West-Ost und Nord-Süd liegt, passe seinen Transportsektor an sich verschiebende Exportrouten an und strebe an, zu einem Drehkreuz zu werden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-6f54ee6c36" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795869625_189589_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus eyes Vietnam visit to boost trade, economic ties</span><span class="de" lang="de">Belarus prüft Vietnam-Besuch zur Stärkung von Handel und Wirtschaftsbeziehungen</span></h3>
+    <p class="clamp3"><span class="en">Belarusian analyst Sergei Tomashov says Vietnam is key for Belarus&#39;s Southeast Asia push, and the head of state&#39;s upcoming visit aims to boost bilateral trade and economic cooperation.</span><span class="de" lang="de">Der belarussische Analyst Sergei Tomashov sagt, Vietnam sei für den Vorstoss von Belarus nach Südostasien entscheidend. Der bevorstehende Besuch des Staatsoberhaupts soll den bilateralen Handel und die wirtschaftliche Zusammenarbeit stärken.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:37 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-11-29.html">2026-11-29</a> · <a href="2026-11-28.html">2026-11-28</a> · <a href="2026-11-27.html">2026-11-27</a> · <a href="2026-11-26.html">2026-11-26</a> · <a href="2026-11-25.html">2026-11-25</a> · <a href="2026-11-24.html">2026-11-24</a> · <a href="2026-11-23.html">2026-11-23</a> · <a href="2026-11-22.html">2026-11-22</a> · <a href="2026-11-21.html">2026-11-21</a> · <a href="2026-11-20.html">2026-11-20</a> · <a href="2026-11-19.html">2026-11-19</a> · <a href="2026-11-18.html">2026-11-18</a> · <a href="2026-11-17.html">2026-11-17</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-7ba5fe1f5b" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">China threatens countermeasures against new US tariffs</span><span class="de" lang="de">China droht mit Gegenmassnahmen gegen neue US-Zölle</span></h2>
+    <img src="https://images.handelsblatt.com/qFMS1wEKZDCM/cover/900/506/0/0/0/0/0.5/0.5/file-photo-a-drone-view-shows-a-cargo-ship-approaching-a-container-terminal-at-lianyungang-port-ji.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US shoppers spent more online on Black Friday, while fewer people visited stores. The article reports only the shopping figures.</span><span class="de" lang="de">US-Konsumenten gaben am Black Friday online mehr aus, während weniger Leute Geschäfte besuchten. Der Artikel nennt nur die Einkaufszahlen.</span></p>
+    
+    <ul class="en"><li>Black Friday is the day after Thanksgiving, the start of the US holiday shopping season.</li><li>Adobe Analytics, a data firm that tracks online sales, says US online spending reached $13.1 billion.</li><li>That is up 11% and above the $12.9 billion that had been expected.</li><li>Shoppers used discounts for toys, AI-powered devices and everyday goods such as cleaning products.</li><li>In-store visits fell 2.2% to almost 930 million, according to the analytics firm PassBy.</li><li>Adobe expects Cyber Monday, the online sales day after Thanksgiving, to rise 6.2% to $15.1 billion.</li><li>Adobe estimates total online sales over the five days around Thanksgiving at about $47.5 billion.</li><li>The headline also mentions China criticizing US tariffs, but the article text does not cover this.</li></ul>
+    <ul class="de" lang="de"><li>Black Friday ist der Tag nach Thanksgiving, dem Auftakt der US-Weihnachtseinkaufssaison.</li><li>Adobe Analytics, eine Datenfirma, die Online-Verkäufe verfolgt, gibt an, die Online-Ausgaben in den USA hätten 13,1 Milliarden Dollar erreicht.</li><li>Das ist ein Plus von 11% und mehr als die erwarteten 12,9 Milliarden Dollar.</li><li>Käufer nutzten Rabatte für Spielzeug, KI-gestützte Geräte und Alltagsgüter wie Reinigungsmittel.</li><li>Die Besuche in Geschäften sanken um 2,2% auf knapp 930 Millionen, laut der Analysefirma PassBy.</li><li>Adobe erwartet, dass der Cyber Monday, der Online-Verkaufstag nach Thanksgiving, um 6,2% auf 15,1 Milliarden Dollar steigt.</li><li>Adobe schätzt die gesamten Online-Verkäufe über die fünf Tage rund um Thanksgiving auf etwa 47,5 Milliarden Dollar.</li><li>Die Schlagzeile erwähnt auch, dass China US-Zölle kritisiert, doch der Artikeltext behandelt dies nicht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Online shopping keeps growing in the US while store traffic falls.</span><span class="de" lang="de">Online-Shopping wächst in den USA weiter, während die Besucherzahlen in Geschäften sinken.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/us-zoelle-china-kritisiert-us-zollankuendigungen-scharf/30026990.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d10a311200" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Uniper could be valued at up to €16 billion</span><span class="de" lang="de">Uniper könnte mit bis zu 16 Milliarden Euro bewertet werden</span></h2>
+    <img src="https://images.handelsblatt.com/uHmLHAV0dhbx/cover/900/506/0/0/297/0/0.5/0.5/uniper.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The first bids to buy the gas company Uniper could value it at over €16 billion. The German government plans to sell it.</span><span class="de" lang="de">Die ersten Angebote zum Kauf des Gasunternehmens Uniper könnten es mit über 16 Milliarden Euro bewerten. Die deutsche Regierung plant, es zu verkaufen.</span></p>
+    
+    <ul class="en"><li>Uniper is a German gas and energy company. The state took control of it during the 2022 gas crisis.</li><li>The government hopes to sell Uniper at a profit, which would benefit taxpayers.</li><li>The investment banks UBS and JP Morgan advise the finance ministry on the sale.</li><li>According to insiders, the top bid valued Uniper at more than €16 billion.</li><li>Insiders say the Czech energy group EP was the top bidder, but it was not admitted to the second round.</li><li>Three bidders remain: Norway&#39;s Equinor, a Canadian investor group of Brookfield and CPP, and Britain&#39;s Centrica.</li><li>The three will receive detailed company financials to prepare binding offers.</li><li>New and partly controversial players are also appearing around the final bidders. The article does not name them.</li></ul>
+    <ul class="de" lang="de"><li>Uniper ist ein deutsches Gas- und Energieunternehmen. Der Staat übernahm die Kontrolle während der Gaskrise 2022.</li><li>Die Regierung hofft, Uniper mit Gewinn zu verkaufen, was den Steuerzahlenden zugutekäme.</li><li>Die Investmentbanken UBS und JP Morgan beraten das Finanzministerium beim Verkauf.</li><li>Laut Insidern bewertete das höchste Gebot Uniper auf mehr als 16 Milliarden Euro.</li><li>Insider sagen, der tschechische Energiekonzern EP habe das höchste Gebot abgegeben, sei aber nicht in die zweite Runde zugelassen worden.</li><li>Drei Bieter bleiben: Norwegens Equinor, eine kanadische Investorengruppe aus Brookfield und CPP sowie Grossbritanniens Centrica.</li><li>Die drei erhalten detaillierte Unternehmenszahlen, um verbindliche Angebote vorzubereiten.</li><li>Rund um die letzten Bieter tauchen auch neue und teils umstrittene Akteure auf. Der Artikel nennt sie nicht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A sale at a profit would bring money back to German taxpayers.</span><span class="de" lang="de">Ein Verkauf mit Gewinn würde Geld an die deutschen Steuerzahlenden zurückbringen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/unternehmen/energie/energie-uniper-koennte-mit-bis-zu-16-milliarden-euro-bewertet-werden/100273352.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-513671255e" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Swiss vote could ease arms export rules</span><span class="de" lang="de">Schweizer Abstimmung könnte Regeln für Waffenexporte lockern</span></h2>
+    <img src="https://images.handelsblatt.com/uuEHHmdW8kly/cover/900/506/0/0/28/934/0.5/0.5/november-18-2026-bern-canton-of-bern-switzerland-bern-switzerland-11-18-2026-official-state-v.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss voters decide on Sunday whether to loosen the country&#39;s rules on weapons exports. Polls give no clear result.</span><span class="de" lang="de">Die Schweizer Stimmberechtigten entscheiden am Sonntag, ob die Regeln für Waffenexporte gelockert werden. Umfragen zeigen kein klares Ergebnis.</span></p>
+    
+    <ul class="en"><li>Switzerland is officially neutral, but wants a bigger share of the global arms market.</li><li>The government in Bern, the Federal Council, wants to ease strict export rules for war material.</li><li>Parliament has already approved the revised War Material Act (Kriegsmaterialgesetz).</li><li>A left-wing alliance of Social Democrats, Greens and human rights groups, including Amnesty International, collected signatures to force this national vote.</li><li>Federal President Guy Parmelin says the domestic market is too small without exports.</li><li>Social Democrat co-leader Mattea Meyer calls the law an &#39;anti-Ukraine law&#39;.</li><li>Current rules ban exports to countries involved in armed conflict, such as Ukraine, Sudan and Israel, according to the State Secretariat for Economic Affairs (SECO).</li><li>The US would also have been affected recently, because of its attacks on Iran.</li></ul>
+    <ul class="de" lang="de"><li>Die Schweiz ist offiziell neutral, will aber einen grösseren Anteil am globalen Rüstungsmarkt.</li><li>Der Bundesrat in Bern will die strengen Exportregeln für Kriegsmaterial lockern.</li><li>Das Parlament hat das revidierte Kriegsmaterialgesetz bereits genehmigt.</li><li>Ein linkes Bündnis aus SP, Grünen und Menschenrechtsorganisationen, darunter Amnesty International, sammelte Unterschriften, um diese nationale Abstimmung zu erzwingen.</li><li>Bundespräsident Guy Parmelin sagt, der Inlandmarkt sei ohne Exporte zu klein.</li><li>SP-Co-Präsidentin Mattea Meyer nennt das Gesetz ein «Anti-Ukraine-Gesetz».</li><li>Die geltenden Regeln verbieten Exporte in Länder, die in bewaffnete Konflikte verwickelt sind, etwa die Ukraine, Sudan und Israel, laut dem Staatssekretariat für Wirtschaft (SECO).</li><li>Auch die USA wären wegen ihrer Angriffe auf den Iran kürzlich betroffen gewesen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A yes vote would make Swiss weapons exports easier and loosen long-standing rules.</span><span class="de" lang="de">Ein Ja würde Waffenexporte aus der Schweiz erleichtern und langjährige Regeln lockern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/schweiz-volksabstimmung-koennte-ruestungsexporte-erleichtern/100272916.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c1a9790914" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">VW pay dispute: Lies calls company&#39;s tariff approach unacceptable</span><span class="de" lang="de">VW-Lohnstreit: Lies nennt den Tarifansatz des Konzerns inakzeptabel</span></h2>
+    <img src="https://images.handelsblatt.com/f-y8W1ZuqBIg/cover/900/506/0/0/107/106/0.5/0.5/volkswagen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Volkswagen has cancelled ten wage contracts and wants deep cuts. Lower Saxony&#39;s premier criticizes the management, and the union expects a hard fight.</span><span class="de" lang="de">Volkswagen hat zehn Tarifverträge gekündigt und will tiefe Einschnitte. Niedersachsens Ministerpräsident kritisiert die Konzernleitung, und die Gewerkschaft erwartet einen harten Kampf.</span></p>
+    
+    <ul class="en"><li>Olaf Lies, the Social Democrat premier of Lower Saxony, criticizes VW&#39;s management.</li><li>Lower Saxony holds 20% of VW&#39;s voting rights and sits on its supervisory board (Aufsichtsrat).</li><li>VW wants pay freezes in 2027 and 2028, and cuts to bonuses and allowances.</li><li>VW also wants working hours of 35 a week adjusted to workload, without pay compensation.</li><li>According to dpa, the list has nearly 20 points. It includes cancelling a 5.5% pay rise agreed in 2024, which is currently suspended.</li><li>Lies wants VW to restart the halted &#39;Gamechanger&#39; project. It would modernize production at the Wolfsburg plant for the electric Golf.</li><li>Works council chair Daniela Cavallo called the halt a &#39;blatant breach&#39; of the 2024 deal.</li><li>Lies cites overcapacity, meaning more factories than demand, and cost pressure from China.</li></ul>
+    <ul class="de" lang="de"><li>Olaf Lies, SPD-Ministerpräsident von Niedersachsen, kritisiert das VW-Management.</li><li>Niedersachsen hält 20% der Stimmrechte bei VW und sitzt im Aufsichtsrat.</li><li>VW will Lohnstopps in den Jahren 2027 und 2028 sowie Kürzungen bei Boni und Zulagen.</li><li>VW will zudem eine Arbeitszeit von 35 Stunden pro Woche an die Auslastung anpassen, ohne Lohnausgleich.</li><li>Laut dpa umfasst die Liste fast 20 Punkte. Dazu gehört die Streichung einer 2024 vereinbarten Lohnerhöhung von 5,5%, die derzeit ausgesetzt ist.</li><li>Lies will, dass VW das gestoppte Projekt «Gamechanger» wieder aufnimmt. Damit würde die Produktion im Werk Wolfsburg für den elektrischen Golf modernisiert.</li><li>Betriebsratschefin Daniela Cavallo nannte den Stopp einen «eklatanten Bruch» der Vereinbarung von 2024.</li><li>Lies verweist auf Überkapazitäten, also mehr Fabriken als Nachfrage, sowie auf Kostendruck durch China.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A long strike dispute at Europe&#39;s largest carmaker could start in January.</span><span class="de" lang="de">Ein langer Arbeitskampf beim grössten europäischen Autobauer könnte im Januar beginnen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/autokonzern-in-der-krise-lies-attackiert-vw-im-tarifstreit-keine-art-des-umgangs/100273474.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-914e421c78" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Iran war live: US fires on freighter in Gulf of Oman</span><span class="de" lang="de">Iran-Krieg live: USA schiessen auf Frachter im Golf von Oman</span></h2>
+    <img src="https://images.handelsblatt.com/QY3Dknvk86VV/cover/900/506/0/0/101/101/0.5/0.5/vor-den-wahlen-in-israel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Iran-backed Houthi rebels in Yemen attacked Saudi Arabia, which says it shot down several missiles. Iran denied responsibility for a deadly attack in Kuwait, during the wider Iran war.</span><span class="de" lang="de">Vom Iran unterstützte Huthi-Rebellen im Jemen griffen Saudi-Arabien an, das erklärt, mehrere Raketen abgeschossen zu haben. Der Iran wies im Rahmen des breiteren Iran-Kriegs die Verantwortung für einen tödlichen Angriff in Kuwait zurück.</span></p>
+    
+    <ul class="en"><li>Saudi air defence says it intercepted several Houthi projectiles, including a cruise missile (a low-flying guided missile) aimed at Riyadh. The Houthis claim attacks on Riyadh&#39;s airport and energy sites in 48 hours.</li><li>The Jazan refinery, run by Saudi Aramco (Saudi Arabia&#39;s state oil firm) on the Red Sea, was hit on Thursday. A Nepali worker was killed, and part of the plant has stopped.</li><li>The Houthis say Saudi jets hit a building in Al-Turbah, in Taiz province, killing at least 11, mostly children. Saudi Arabia and the Yemeni government have not commented.</li><li>Yemen fighting flared up in July after a long ceasefire. The Saudi-led coalition says it struck Houthi missile and drone capacity. The Houthi health ministry reports 15 people hurt in Sanaa.</li><li>Iran denies any role in a Kuwait attack that killed two Italian workers of German arms maker Rheinmetall. Italy&#39;s foreign minister Antonio Tajani confirmed the deaths to parliament.</li><li>Iran&#39;s foreign minister Abbas Araghchi called the incident suspicious and offered a joint inquiry with Kuwait and Italy. A French soldier was killed by a drone in Iraq in March.</li><li>The Washington Post, cited by SCMP, reports Iran used SpaceX&#39;s Starlink satellite internet in attacks on US forces. Musk reportedly became angry on learning of two unauthorised uses; SCMP only had a preview.</li><li>Israeli defence minister Israel Katz threatened a major new Gaza offensive if Hamas does not disarm. He said a million people would be asked to flee.</li></ul>
+    <ul class="de" lang="de"><li>Die saudische Luftabwehr erklärt, sie habe mehrere Huthi-Geschosse abgefangen, darunter einen Marschflugkörper (eine tieffliegende, gelenkte Rakete), der auf Riyadh gerichtet war. Die Huthi beanspruchen in 48 Stunden Angriffe auf den Flughafen und Energieanlagen von Riyadh.</li><li>Die Raffinerie Jazan, betrieben von Saudi Aramco (dem staatlichen saudischen Ölkonzern) am Roten Meer, wurde am Donnerstag getroffen. Ein nepalesischer Arbeiter wurde getötet, und ein Teil der Anlage hat den Betrieb eingestellt.</li><li>Die Huthi sagen, saudische Kampfjets hätten ein Gebäude in Al-Turbah in der Provinz Taiz getroffen und dabei mindestens 11 Menschen getötet, vorwiegend Kinder. Saudi-Arabien und die jemenitische Regierung haben sich nicht geäussert.</li><li>Die Kämpfe im Jemen flammten im Juli nach einer langen Waffenruhe wieder auf. Die von Saudi-Arabien angeführte Koalition erklärt, sie habe Raketen- und Drohnenkapazitäten der Huthi getroffen. Das Gesundheitsministerium der Huthi meldet 15 Verletzte in Sanaa.</li><li>Der Iran bestreitet jede Rolle bei einem Angriff in Kuwait, bei dem zwei italienische Arbeiter des deutschen Rüstungsherstellers Rheinmetall getötet wurden. Italiens Aussenminister Antonio Tajani bestätigte den Tod der beiden im Parlament.</li><li>Irans Aussenminister Abbas Araghchi nannte den Vorfall verdächtig und bot eine gemeinsame Untersuchung mit Kuwait und Italien an. Im März wurde in Irak ein französischer Soldat durch eine Drohne getötet.</li><li>Die Washington Post, zitiert von der SCMP, berichtet, der Iran habe den Satelliten-Internetdienst Starlink von SpaceX bei Angriffen auf US-Streitkräfte genutzt. Musk soll wütend geworden sein, als er von zwei unautorisierten Nutzungen erfuhr. Die SCMP hatte nur eine Vorabversion vorliegen.</li><li>Israels Verteidigungsminister Israel Katz drohte mit einer grossen neuen Offensive in Gaza, falls die Hamas nicht entwaffnet wird. Er sagte, eine Million Menschen würden aufgefordert, zu fliehen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Attacks on Gulf oil sites and the killing of European workers widen the Iran war&#39;s impact.</span><span class="de" lang="de">Angriffe auf Ölanlagen am Golf und die Tötung europäischer Arbeiter verbreitern die Auswirkungen des Iran-Kriegs.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/iran-krieg-netanjahu-bietet-eisenkot-abwechselnde-regierungsfuehrung-an/100136895.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3376159/iran-used-musks-starlink-attacks-us-forces-report-says" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-87a181ae62" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Zelensky says Libya warship attack was not coordinated with Ukraine</span><span class="de" lang="de">Zelensky sagt, Angriff auf Kriegsschiff in Libyen sei nicht mit der Ukraine koordiniert worden</span></h2>
+    <img src="https://images.handelsblatt.com/fmv6S4hQ8SgI/cover/900/506/30/30/0/0/0.5/0.5/handout-23.11.2026-libyen-bengasi-auf-diesem-screenshot-aus-einem-video-das-der-ukrainische-si.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Russian attacks killed several people in Ukraine. Russia and Ukraine also reported large drone attacks, and Ukraine offered a Black Sea truce.</span><span class="de" lang="de">Russische Angriffe töteten mehrere Menschen in der Ukraine. Russland und die Ukraine meldeten zudem grosse Drohnenangriffe, und die Ukraine bot eine Waffenruhe im Schwarzen Meer an.</span></p>
+    
+    <ul class="en"><li>SCMP reports at least nine civilians killed across Ukraine on Saturday. SRF reports at least four killed and 19 hurt in the north, so the totals differ.</li><li>In Nizhyn, in Chernihiv region, a Russian attack on an enterprise killed seven and wounded seven. The emergency service said rescue work ended on Saturday.</li><li>In Russian-occupied Saporizhzhia region, a Ukrainian drone hit a hospital vehicle. Russian-installed officials say two people died and two were hurt.</li><li>Russia says it downed over 1,200 Ukrainian drones overnight, close to a record. Ukraine&#39;s air force says it stopped 141 of 162 Russian drones fired overnight into Saturday.</li><li>Ukraine sank the Russian warship Merkury with sea drones in Libya&#39;s Benghazi port. Italy called it a breach of Libya&#39;s sovereignty, and Zelensky said it was not agreed with allies.</li><li>Ukraine offered a Black Sea ceasefire to protect food exports. Kyiv is waiting for Russia&#39;s reply.</li><li>Russia extended its kerosene export ban to 31 March, from an earlier 30 November limit. The ban does not cover government-to-government deals.</li><li>Ukrainian drone strikes on refineries have hurt Russian fuel output. The UN nuclear watchdog (IAEA) says the Zaporizhzhia plant lost external power for the 28th time.</li></ul>
+    <ul class="de" lang="de"><li>SCMP berichtet von mindestens neun getöteten Zivilisten in der ganzen Ukraine am Samstag. SRF meldet mindestens vier Tote und 19 Verletzte im Norden, die Zahlen weichen also voneinander ab.</li><li>In Nizhyn in der Region Chernihiv tötete ein russischer Angriff auf einen Betrieb sieben Menschen und verletzte sieben. Der Rettungsdienst erklärte, die Rettungsarbeiten seien am Samstag beendet worden.</li><li>In der von Russland besetzten Region Saporizhzhia traf eine ukrainische Drohne ein Spitalfahrzeug. Von Russland eingesetzte Beamte sagen, zwei Personen seien gestorben und zwei verletzt worden.</li><li>Russland meldet, es habe über Nacht über 1&#39;200 ukrainische Drohnen abgefangen, nahe an einem Rekord. Die ukrainische Luftwaffe erklärt, sie habe 141 von 162 russischen Drohnen gestoppt, die in der Nacht auf Samstag abgefeuert wurden.</li><li>Die Ukraine versenkte das russische Kriegsschiff Merkury mit Seedrohnen im Hafen von Benghazi in Libyen. Italien sprach von einem Bruch der libyschen Souveränität, und Zelensky sagte, der Angriff sei nicht mit Verbündeten abgesprochen gewesen.</li><li>Die Ukraine bot eine Waffenruhe im Schwarzen Meer an, um Getreideexporte zu schützen. Kiew wartet auf Russlands Antwort.</li><li>Russland verlängerte sein Kerosin-Exportverbot bis zum 31. März; zuvor galt eine Frist bis zum 30. November. Das Verbot gilt nicht für Regierungsgeschäfte zwischen Staaten.</li><li>Ukrainische Drohnenangriffe auf Raffinerien haben die russische Treibstoffproduktion geschwächt. Die Internationale Atomenergiebehörde (IAEA) sagt, das Zaporizhzhia-Kraftwerk habe zum 28. Mal die externe Stromversorgung verloren.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Attacks on energy, food shipping and a nuclear plant affect fuel, food and safety.</span><span class="de" lang="de">Angriffe auf Energie, Getreideschifffahrt und ein Atomkraftwerk wirken sich auf Treibstoff, Lebensmittel und Sicherheit aus.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/selenskyj-angriff-auf-kriegsschiff-in-libyen-nicht-abgesprochen/27982126.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/russia-central-asia/article/3376148/ukraine-reports-least-9-killed-russia-shoots-down-over-1200-drones" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-ukraine-tote-und-verletzte-nach-angriffen-im-norden-des-landes" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6774a2a262" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Spain election: right-wing alliance likely to form next government</span><span class="de" lang="de">Spanien-Wahl: Rechtsbündnis dürfte nächste Regierung bilden</span></h2>
+    <img src="https://images.handelsblatt.com/BSG2-66X2mMz/cover/900/506/0/0/0/625/0.5/0.5/spains-far-right-leader-says-election-result-will-be-accepted-if-there-is-no-cheating-cornella-de-ll.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Spain holds an early general election on Sunday, 29 November. Polls suggest the conservatives could win a majority with the far-right Vox.</span><span class="de" lang="de">Spanien hält am Sonntag, 29. November, vorgezogene Parlamentswahlen ab. Umfragen deuten darauf hin, dass die Konservativen zusammen mit der rechtsextremen Vox eine Mehrheit gewinnen könnten.</span></p>
+    
+    <ul class="en"><li>Polls show the conservative PP (People&#39;s Party), led by Alberto Núñez Feijóo, ahead. With Vox, it could reach a comfortable majority. Feijóo rejects a firewall against Vox and a grand coalition with the Socialists.</li><li>Prime Minister Pedro Sánchez has governed with a minority since 2023, relying on seven partners. His government has passed no budget in this term.</li><li>Polls show the left falling short of the 176 seats needed in the 350-seat parliament. Vox could nearly double to over 60 seats, making it key to forming a government.</li><li>A national coalition with Vox would be the first far-right role in central government since Franco&#39;s dictatorship ended in the mid-1970s.</li><li>JP Morgan calls a right-wing majority &#34;potentially net positive&#34; for the economy. Analysts warn of risks to growth, debt and EU stability.</li><li>Vox has distanced itself from Trump after Republican losses in the US midterms. Party leader Santiago Abascal says he is &#34;not a commentator on other elections&#34;.</li><li>Vox polls 23% among 18–24-year-olds, up from 14% in 2023, according to the CIS pollster. Many Spaniards blame Sánchez for tens of thousands of migrants reaching Ceuta in late July.</li><li>Spain, the EU&#39;s fourth-largest economy, has grown faster than most big EU peers since 2018. Still, about 750,000 homes are missing, and two-thirds of 18–34-year-olds live with their parents.</li></ul>
+    <ul class="de" lang="de"><li>Umfragen sehen die konservative PP (Volkspartei) unter Alberto Núñez Feijóo vorne. Zusammen mit Vox könnte sie eine komfortable Mehrheit erreichen. Feijóo lehnt eine Brandmauer gegen Vox und eine grosse Koalition mit den Sozialisten ab.</li><li>Ministerpräsident Pedro Sánchez regiert seit 2023 mit einer Minderheit und stützt sich auf sieben Partner. Seine Regierung hat in dieser Legislatur keinen Haushalt verabschiedet.</li><li>Umfragen zeigen, dass die Linke die 176 Sitze verfehlt, die im 350-köpfigen Parlament nötig sind. Vox könnte sich fast auf über 60 Sitze verdoppeln und wäre damit entscheidend für die Regierungsbildung.</li><li>Eine nationale Koalition mit Vox wäre die erste Rolle für Rechtsextreme in der Zentralregierung seit dem Ende der Diktatur Francos Mitte der 1970er-Jahre.</li><li>JP Morgan nennt eine rechte Mehrheit «potenziell netto positiv» für die Wirtschaft. Analysten warnen vor Risiken für Wachstum, Schulden und die Stabilität der EU.</li><li>Vox hat sich von Trump distanziert, nachdem die Republikaner bei den US-Zwischenwahlen Niederlagen erlitten haben. Parteichef Santiago Abascal sagt, er sei «kein Kommentator anderer Wahlen».</li><li>Laut dem Umfrageinstitut CIS kommt Vox bei den 18- bis 24-Jährigen auf 23 Prozent, nach 14 Prozent im Jahr 2023. Viele Spanierinnen und Spanier machen Sánchez dafür verantwortlich, dass Ende Juli Zehntausende Migrantinnen und Migranten in Ceuta ankamen.</li><li>Spanien, die viertgrösste Volkswirtschaft der EU, ist seit 2018 schneller gewachsen als die meisten grossen EU-Länder. Trotzdem fehlen rund 750&#39;000 Wohnungen, und zwei Drittel der 18- bis 34-Jährigen wohnen noch bei den Eltern.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A far-right role in government could change Spain&#39;s migration and social policy, and its public finances.</span><span class="de" lang="de">Eine Rolle der Rechtsextremen in der Regierung könnte die Migrations- und Sozialpolitik Spaniens sowie seine öffentlichen Finanzen verändern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/neuwahl-was-ein-rechtsruck-fuer-spaniens-wachstumsmodell-bedeuten-wuerde/100270892.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/spanien-vor-der-wahl-rechte-vox-distanziert-sich-von-trump/100268861.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/parlamentswahl-in-spanien-sanchez-letzte-hoffnung-die-angst-vor-dem-rechts-gespenst/100273424.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/parlamentswahl-rechtsruck-in-spanien-sanchez-droht-die-abwahl/100273494.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/spanien-vor-der-wahl-steht-die-aera-sanchez-vor-dem-ende" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9f8e304604" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">SpaceX approved to launch one million satellites into orbit</span><span class="de" lang="de">SpaceX darf eine Million Satelliten in die Umlaufbahn bringen</span></h2>
+    <img src="https://images.handelsblatt.com/YJ8aXR7iK6F-/cover/900/506/0/0/60/61/0.5/0.5/nasa.gif" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">SpaceX has been allowed to launch one million satellites. Handelsblatt asks whether so many can safely share near-Earth space.</span><span class="de" lang="de">SpaceX darf eine Million Satelliten starten. Handelsblatt fragt, ob so viele im erdnahen Raum sicher Platz haben.</span></p>
+    
+    <ul class="en"><li>Handelsblatt&#39;s teaser says SpaceX may put one million satellites into orbit. Orbit is the path satellites follow around Earth.</li><li>The article describes near-Earth space as one of the key economic areas of the 21st century.</li><li>Only a short teaser was readable. The article&#39;s details, including who approved the plan and when, are not available here.</li></ul>
+    <ul class="de" lang="de"><li>Der Anreisser von Handelsblatt schreibt, SpaceX könnte eine Million Satelliten in die Umlaufbahn bringen. Die Umlaufbahn ist der Weg, auf dem Satelliten die Erde umkreisen.</li><li>Der Artikel beschreibt den erdnahen Raum als eines der zentralen Wirtschaftsfelder des 21. Jahrhunderts.</li><li>Lesbar war nur ein kurzer Anreisser. Details des Artikels, etwa wer den Plan wann genehmigt hat, sind hier nicht verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/forschung-innovation/insight-innovation-wie-viel-platz-ist-im-erdnahen-weltraum/100266681.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-21fd381a40" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">SPD seeks compromise in pension reform dispute</span><span class="de" lang="de">SPD sucht Kompromiss im Streit um die Rentenreform</span></h2>
+    <img src="https://images.handelsblatt.com/FIbRh6ytDkbH/cover/900/506/0/0/107/106/0.5/0.5/juso-bundeskongress-bochum.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Germany&#39;s ruling parties still disagree on a pension reform. The SPD backs a draft from Labour Minister Alexander Schweitzer, but the CDU/CSU and employers object.</span><span class="de" lang="de">Die Regierungsparteien in Deutschland sind sich bei der Rentenreform weiterhin uneinig. Die SPD unterstützt einen Entwurf von Arbeitsminister Alexander Schweitzer, die CDU/CSU und die Arbeitgeber sind dagegen.</span></p>
+    
+    <ul class="en"><li>The coalition is led by the CDU/CSU (conservatives) and the SPD (Social Democrats). Schweitzer, an SPD member, put his draft into internal government talks.</li><li>The biggest dispute is &#39;abschlagsfreie Frühente&#39;: early retirement with no pension cut after 45 years of contributions (formerly &#39;Rente mit 63&#39;).</li><li>Under the draft, this early pension stays but fewer people qualify. Unemployment, sick pay and mini-job years would no longer count.</li><li>Early retirement with cuts after 35 years would rise from age 63 to 64. Each early month would cut the pension by 0.4%, up from 0.3%.</li><li>Retirement ages would rise with life expectancy: each extra year of life pushes retirement back by half a year.</li><li>A &#39;Kapitalrente&#39; (a pension top-up invested in the stock market) would start in 2028 at 0.5% of gross pay. This later rises to 2%, paid by employers and workers.</li><li>From 2028, mini-job workers could no longer opt out of pension insurance. Students and private household staff are exempt. New self-employed workers would have to join, except artists and some farmers.</li><li>Steffen Kampeter of the employers&#39; federation BDA called the draft a &#39;botched attempt&#39; to distract from reform reluctance. He said the top-up is only acceptable if early retirement is fully scrapped quickly.</li></ul>
+    <ul class="de" lang="de"><li>Die Koalition wird von der CDU/CSU (Konservative) und der SPD (Sozialdemokraten) geführt. Schweitzer, SPD-Mitglied, hat seinen Entwurf in die internen Regierungsgespräche eingebracht.</li><li>Der grösste Streitpunkt ist die «abschlagsfreie Frühente»: früher Ruhestand ohne Rentenabzug nach 45 Beitragsjahren (früher «Rente mit 63»).</li><li>Nach dem Entwurf bleibt diese Frühente bestehen, aber weniger Menschen erfüllen die Voraussetzungen. Zeiten der Arbeitslosigkeit, des Krankengeldbezugs und der Minijobs würden nicht mehr zählen.</li><li>Die Frührente mit Abschlägen nach 35 Beitragsjahren würde vom Alter 63 auf 64 steigen. Jeder Monat vorzeitiger Rente würde die Rente um 0,4 Prozent kürzen, statt bisher 0,3 Prozent.</li><li>Das Rentenalter würde mit der Lebenserwartung steigen: Jedes zusätzliche Lebensjahr schiebt den Renteneintritt um ein halbes Jahr nach hinten.</li><li>Eine «Kapitalrente» (ein Rentenzuschlag, der am Aktienmarkt angelegt wird) würde 2028 mit 0,5 Prozent des Bruttolohns beginnen. Später steigt sie auf 2 Prozent, bezahlt von Arbeitgebern und Arbeitnehmern.</li><li>Ab 2028 könnten sich Minijobber nicht mehr von der Rentenversicherung befreien lassen. Studierende und Haushaltshilfen sind ausgenommen. Neue Selbstständige müssten sich versichern, ausser Künstlerinnen und Künstler sowie einige Landwirte.</li><li>Steffen Kampeter von der Arbeitgebervereinigung BDA nannte den Entwurf einen «verpfuschten Versuch», von der Reformscheu abzulenken. Der Rentenzuschlag sei nur akzeptabel, wenn die Frührente zügig und vollständig gestrichen werde.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The reform decides when workers can retire and how much pension they get.</span><span class="de" lang="de">Die Reform entscheidet, wann Beschäftigte in Rente gehen können und wie hoch ihre Rente dann ausfällt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/altersversorgung-spd-wirbt-fuer-annaeherung-im-rentenstreit/100273140.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-91bc5f453a" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Badran accuses Inside Paradeplatz of unresearched reporting</span><span class="de" lang="de">Badran wirft Inside Paradeplatz unrecherchierte Berichterstattung vor</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-28-um-07.26.44.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Jacqueline Badran, a Zurich Social Democrat MP, accuses the news site Inside Paradeplatz of hinting at wealth without research.</span><span class="de" lang="de">Jacqueline Badran, Zürcher SP-Nationalrätin, wirft dem Newsportal Inside Paradeplatz vor, ohne Recherche auf Vermögen anzuspielen.</span></p>
+    
+    <ul class="en"><li>Badran is a Social Democrat (SP) member of the National Council, the lower house of the Swiss parliament.</li><li>She says Inside Paradeplatz, a Swiss finance news site, suggests wealth on the Zürichberg, a wealthy Zurich hillside, without checking facts.</li><li>She says media outlets publish cheap headlines that feed angry online trolls, and that truthfulness suffers. Only a short preview was available, so further details are unknown.</li></ul>
+    <ul class="de" lang="de"><li>Badran ist Mitglied der SP (Sozialdemokratische Partei) im Nationalrat, der unteren Kammer des Schweizer Parlaments.</li><li>Sie sagt, Inside Paradeplatz, ein Schweizer Finanznachrichtenportal, deute ohne Faktenprüfung Vermögen am Zürichberg an, einem wohlhabenden Zürcher Hügel.</li><li>Sie sagt, Medien veröffentlichten billige Schlagzeilen, die wütende Online-Trolle befeuerten, und die Wahrheit leide darunter. Lesbar war nur eine kurze Vorschau, weitere Details sind daher unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/wie-kannst-du-ruhig-schlafen/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c0f6b43fb0" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Hans Geiger: Zurich&#39;s anti-car policy is pure ideology</span><span class="de" lang="de">Hans Geiger: Zürichs Anti-Auto-Politik ist reine Ideologie</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-28-um-07.05.32.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hans Geiger says Zurich&#39;s city leaders push an ideology against cars and do too little real work for cyclists.</span><span class="de" lang="de">Hans Geiger sagt, die Zürcher Stadtregierung betreibe eine Ideologie gegen Autos und tue zu wenig Konkretes für Velofahrende.</span></p>
+    
+    <ul class="en"><li>Geiger says city leaders provoke at every chance instead of doing real work for cyclists.</li><li>He calls two zebra crossings on the Rosengarten through-road &#39;absurd&#39;. Only a short preview was available, so his role and further details are unknown.</li></ul>
+    <ul class="de" lang="de"><li>Geiger sagt, die Stadtregierung provoziere bei jeder Gelegenheit, statt echte Arbeit für Velofahrende zu leisten.</li><li>Er nennt zwei Zebrastreifen auf der Durchgangsstrasse Rosengarten «absurd». Lesbar war nur eine kurze Vorschau, daher sind seine Rolle und weitere Details unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/zuerich-betreibt-pure-ideologie-frontal-gegen-das-auto/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ad97eac20f" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Blocher&#39;s Teleblocher interview sparks internal SVP conflict</span><span class="de" lang="de">Blochers Teleblocher-Interview löst internen Streit in der SVP aus</span></h2>
+    
+    
+    <p class="gist"><span class="en">Christoph Blocher, the most influential figure in the SVP, called a party row an &#39;accident&#39; in an interview. An opinion column says the episode shows chaos in the party.</span><span class="de" lang="de">Christoph Blocher, die einflussreichste Figur der SVP, nannte in einem Interview einen Parteistreit einen «Unfall». Eine Meinungskolumne sagt, der Vorfall zeige das Chaos in der Partei.</span></p>
+    
+    <ul class="en"><li>The row concerns the SVP (Swiss People&#39;s Party) and its pick for the Federal Council, the seven-member Swiss government. Parliament&#39;s joint session, the Federal Assembly, elects its members.</li><li>Thomas Aeschi is the candidate of the SVP parliamentary group. The column says he was humiliated by Blocher&#39;s remarks.</li><li>Matthias Ackeret, a journalist, asked Blocher on his online channel Tele-Blocher whether it was an &#39;accident&#39;. Blocher answered: &#39;Yes, an accident.&#39;</li><li>The column says Blocher said the SVP board could accept an unofficial candidacy without expelling the candidate. Michael Graber from Upper Valais is also named as a candidate.</li><li>The Weltwoche magazine, edited by Roger Köppel, showed Aeschi as a king on its cover.</li><li>The columnist calls Pierre-Alain Schnegg, a member of the Bern cantonal government, his personal favourite and says he is now &#39;set&#39; to be a candidate.</li><li>The party board will decide next. The column is opinion, not reporting, and predicts infighting after Blocher&#39;s death.</li></ul>
+    <ul class="de" lang="de"><li>Der Streit betrifft die SVP (Schweizerische Volkspartei) und ihre Kandidatur für den Bundesrat, die siebenköpfige Schweizer Regierung. Die Bundesversammlung, also das gemeinsame Gremium beider Parlamentskammern, wählt die Mitglieder.</li><li>Thomas Aeschi ist der Kandidat der SVP-Fraktion. Die Kolumne schreibt, Blochers Äusserungen hätten ihn gedemütigt.</li><li>Der Journalist Matthias Ackeret fragte Blocher in dessen Online-Kanal Tele-Blocher, ob es sich um einen «Unfall» handle. Blocher antwortete: «Ja, ein Unfall.»</li><li>Laut der Kolumne sagte Blocher, der SVP-Vorstand könne eine inoffizielle Kandidatur akzeptieren, ohne den Kandidaten auszuschliessen. Michael Graber aus dem Oberwallis wird ebenfalls als Kandidat genannt.</li><li>Die Weltwoche, die von Roger Köppel geleitet wird, zeigte Aeschi auf dem Titelbild als König.</li><li>Der Kolumnist nennt Pierre-Alain Schnegg, Mitglied der Berner Kantonsregierung, seinen persönlichen Favoriten und schreibt, dieser sei nun für eine Kandidatur «gesetzt».</li><li>Als Nächstes entscheidet der Parteivorstand. Die Kolumne ist Meinung, nicht Berichterstattung, und sagt nach Blochers Tod interne Streitereien voraus.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/11/28/blocher-laeuft-in-die-ackeret-falle/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-2ac798e6d4" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">SVP&#39;s Thomas Aeschi runs for Federal Council; teamwork disputed</span><span class="de" lang="de">SVP-Politiker Thomas Aeschi kandidiert für den Bundesrat; Teamfähigkeit umstritten</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/df527ef.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The SVP (Swiss People&#39;s Party) has nominated two candidates, Thomas Aeschi and Michael Graber, to replace Guy Parmelin. Parmelin is leaving the Federal Council, Switzerland&#39;s seven-member government.</span><span class="de" lang="de">Die SVP (Schweizerische Volkspartei) hat zwei Kandidaten nominiert, Thomas Aeschi und Michael Graber, um Guy Parmelin zu ersetzen. Parmelin verlässt den Bundesrat, die siebenköpfige Landesregierung der Schweiz.</span></p>
+    
+    <ul class="en"><li>Guy Parmelin is leaving the Federal Council. The party&#39;s parliamentary group chose Aeschi and Graber. The vote is on 9 December.</li><li>Thomas Aeschi, 47, is an economist seen as a hardliner. Critics call him aggressive and uncompromising. He backs Konkordanz, the Swiss system of power-sharing between parties.</li><li>He says he will keep his values but argue them behind closed doors. To win farmers&#39; support, he practised cheesemaking and milking on an alp.</li><li>In 2024, Aeschi and Graber clashed with police on a staircase in the Bundeshaus (parliament building). Aeschi now regrets his reaction.</li><li>His wife Valeria gave up her political role to care for their nearly three-year-old daughter.</li><li>A longer video of the clash was published by Tages-Anzeiger and Blick. Blick says Graber repeatedly confronted officers, and the scene only calmed after almost four minutes.</li><li>Graber, a lawyer from Brig, has apologised. He had compared the security guards to the Third Reich.</li><li>Inside Paradeplatz, a Swiss business site with commentary, argues Graber is judged more harshly than Aeschi. It calls Aeschi the favourite. Former SVP leader Christoph Blocher and Roger Köppel, editor of the Weltwoche magazine, criticise Aeschi. Blocher says Graber is no bad candidate but is not French-speaking; he names Bern health director Pierre Alain Schnegg as an option.</li></ul>
+    <ul class="de" lang="de"><li>Guy Parmelin verlässt den Bundesrat. Die Fraktion der Partei hat Aeschi und Graber gewählt. Die Wahl findet am 9. Dezember statt.</li><li>Thomas Aeschi, 47, ist Ökonom und gilt als Hardliner. Kritiker bezeichnen ihn als aggressiv und kompromisslos. Er unterstützt die Konkordanz, das schweizerische System der Machtteilung zwischen den Parteien.</li><li>Er sagt, er werde seine Werte beibehalten, sie aber hinter verschlossenen Türen vertreten. Um die Unterstützung der Bauern zu gewinnen, hat er auf einer Alp Käseherstellung und Melken ausprobiert.</li><li>2024 gerieten Aeschi und Graber im Bundeshaus (Parlamentsgebäude) auf einer Treppe mit der Polizei aneinander. Aeschi bedauert heute seine Reaktion.</li><li>Seine Frau Valeria hat ihr politisches Amt aufgegeben, um sich um ihre knapp dreijährige Tochter zu kümmern.</li><li>Tages-Anzeiger und Blick haben ein längeres Video des Vorfalls veröffentlicht. Blick schreibt, Graber habe die Beamten wiederholt konfrontiert, und die Szene habe sich erst nach fast vier Minuten beruhigt.</li><li>Graber, ein Anwalt aus Brig, hat sich entschuldigt. Er hatte die Sicherheitsleute mit dem Dritten Reich verglichen.</li><li>Inside Paradeplatz, eine Schweizer Wirtschaftsseite mit Kommentaren, schreibt, Graber werde härter beurteilt als Aeschi. Aeschi gilt als Favorit. Der frühere SVP-Präsident Christoph Blocher und Roger Köppel, Chefredaktor der Weltwoche, kritisieren Aeschi. Blocher sagt, Graber sei kein schlechter Kandidat, spreche aber nicht Französisch; er nennt den Berner Gesundheitsdirektor Pierre Alain Schnegg als Option.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The result decides who joins the government on 9 December, and whether French-speaking Switzerland keeps two seats.</span><span class="de" lang="de">Das Ergebnis entscheidet, wer am 9. Dezember in die Regierung einzieht, und ob die französischsprachige Schweiz zwei Sitze behält.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/bundesratskandidat-beim-toechterchen-schmilzt-der-hardliner-thomas-aeschi" target="_blank" rel="noopener">SRF News</a> · <a href="https://insideparadeplatz.ch/2026/11/28/wer-hat-angst-vor-einem-bundesrat-michael-graber/" target="_blank" rel="noopener">Inside Paradeplatz</a> · <a href="https://www.srf.ch/news/schweiz/nachfolge-von-guy-parmelin-waadtlaender-wehmut-und-frust-ueber-das-svp-ticket" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/handgemenge-im-bundeshaus-neues-video-zeigt-weitere-details-der-bundeshaus-rangelei" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/svp-ticket-in-der-kritik-vize-fraktionschef-franz-grueter-relativiert-blochers-kritik" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-803e47ea73" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Die Mitte votes no on new nuclear plants, party deeply divided</span><span class="de" lang="de">Die Mitte sagt Nein zu neuen AKW, Partei tief gespalten</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/baaff4.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The centre party Die Mitte will oppose lifting the ban on building new nuclear power plants (AKW). Its delegates voted 134 to 85, with 13 abstentions, at a meeting in Winterthur.</span><span class="de" lang="de">Die Mitte-Partei wird sich gegen die Aufhebung des Neubauverbots für Atomkraftwerke (AKW) stellen. Ihre Delegierten stimmten an einer Versammlung in Winterthur mit 134 zu 85 Stimmen bei 13 Enthaltungen.</span></p>
+    
+    <ul class="en"><li>The vote is on a national proposal on 28 February 2027. The ban on new nuclear plants has applied since 2018.</li><li>The party was deeply split. Mitte women asked for a no, while its over-60 section backed a yes.</li><li>Former party leader Gerhard Pfister says voters must clearly see the party&#39;s position before the 2027 federal elections.</li><li>Rosmarie Quadranti warned against the &#39;Rösti trap&#39;. A yes would come at the cost of renewable energy, she said. Rösti refers to Energy Minister Albert Rösti, who backs nuclear power.</li><li>Supporters of a yes cited rising power use, for example by data centres, and the need for secure supply. Andrea Gmür said she does not want new plants, but the world has changed. Benedikt Würth backed her.</li><li>Switzerland&#39;s four existing nuclear plants still run, some of them old. Doris Leuthard, a former CVP minister, began the phase-out after the 2011 Fukushima disaster in Japan.</li><li>Mitte voters could decide the February result. It is unclear whether the losing side will hold back in the campaign.</li></ul>
+    <ul class="de" lang="de"><li>Die Abstimmung über eine nationale Vorlage findet am 28. Februar 2027 statt. Das Verbot für neue AKW gilt seit 2018.</li><li>Die Partei war tief gespalten. Die Mitte-Frauen forderten ein Nein, während die Sektion Über 60 ein Ja unterstützte.</li><li>Der frühere Parteipräsident Gerhard Pfister sagt, die Wählerschaft müsse die Position der Partei vor den eidgenössischen Wahlen 2027 klar erkennen.</li><li>Rosmarie Quadranti warnte vor der «Rösti-Falle». Ein Ja gehe auf Kosten der erneuerbaren Energien, sagte sie. Mit Rösti ist Energieminister Albert Rösti gemeint, der die Atomkraft unterstützt.</li><li>Befürworter eines Ja verwiesen auf den steigenden Stromverbrauch, etwa durch Rechenzentren, und auf die Notwendigkeit einer sicheren Versorgung. Andrea Gmür sagte, sie wolle keine neuen Werke, doch die Welt habe sich verändert. Benedikt Würth unterstützte sie.</li><li>Die vier bestehenden AKW der Schweiz laufen weiter, einige davon sind alt. Doris Leuthard, eine ehemalige CVP-Bundesrätin, leitete nach der Katastrophe von Fukushima 2011 in Japan den Atomausstieg ein.</li><li>Wählerinnen und Wähler der Mitte könnten das Ergebnis im Februar entscheiden. Unklar ist, ob die unterlegene Seite im Abstimmungskampf zurückhaltend bleiben wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A yes vote in February would reverse the 2018 ban on new nuclear plants.</span><span class="de" lang="de">Ein Ja bei der Abstimmung im Februar würde das Neubauverbot für AKW von 2018 aufheben.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/delegiertenversammlung-die-mitte-will-keine-neuen-atomkraftwerke-zulassen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0e5f71f83d" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Two Doctors Without Borders staff killed in Israeli army attack</span><span class="de" lang="de">Zwei Mitarbeitende von Ärzte ohne Grenzen bei israelischem Armeeangriff getötet</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/86fc3da.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Two staff of Médecins Sans Frontières (MSF, Doctors Without Borders) were killed in an Israeli army attack, the aid group says. The Israeli army says the two were terrorists.</span><span class="de" lang="de">Zwei Mitarbeitende von Médecins Sans Frontières (MSF, Ärzte ohne Grenzen) wurden bei einem Angriff der israelischen Armee getötet, teilt die Hilfsorganisation mit. Die israelische Armee sagt, die beiden seien Terroristen gewesen.</span></p>
+    
+    <ul class="en"><li>MSF reacted with outrage to the deaths of its two staff members. The report gives no further details of the attack.</li><li>Prime Minister Benjamin Netanyahu offered his rival Gadi Eisenkot, a former army chief, the first turn to lead a joint unity government.</li><li>The leadership would rotate between the two men, according to the offer in the report.</li><li>Radical Israeli settlers attacked several Arab employees of a power supplier in the West Bank, injuring three.</li><li>Eight countries demand Palestinian elections by the end of March. The UN Secretary-General says only a two-state solution leads to peace.</li><li>Saudi Arabia intercepted missiles fired by the Houthi rebels of Yemen. The Houthis say they carried out attacks.</li><li>Iran&#39;s Revolutionary Guards say two tankers exploded in the Strait of Hormuz, a key oil shipping route. The US military says it attacked a merchant ship in the Gulf of Oman.</li><li>This is a live ticker, so only headlines and short summaries are available for most items.</li></ul>
+    <ul class="de" lang="de"><li>MSF reagierte empört auf den Tod ihrer beiden Mitarbeitenden. Der Bericht enthält keine weiteren Angaben zum Angriff.</li><li>Ministerpräsident Benjamin Netanyahu bot seinem Rivalen Gadi Eisenkot, einem früheren Armeechef, als Erstem die Führung einer gemeinsamen Einheitsregierung an.</li><li>Die Führung würde sich laut dem Angebot im Bericht zwischen den beiden Männern abwechseln.</li><li>Radikale israelische Siedler griffen im Westjordanland mehrere arabische Angestellte eines Stromversorgers an und verletzten drei Personen.</li><li>Acht Länder fordern Wahlen in Palästina bis Ende März. Der UNO-Generalsekretär sagt, nur eine Zwei-Staaten-Lösung führe zum Frieden.</li><li>Saudi-Arabien fing Raketen ab, die von den Huthi-Rebellen aus dem Jemen abgefeuert wurden. Die Huthi sagen, sie hätten die Angriffe durchgeführt.</li><li>Die iranischen Revolutionsgarden sagen, zwei Tanker seien in der Strasse von Hormus explodiert, einer wichtigen Route für den Öltransport. Das US-Militär sagt, es habe ein Handelsschiff im Golf von Oman angegriffen.</li><li>Dies ist ein Live-Ticker, daher sind für die meisten Meldungen nur Schlagzeilen und kurze Zusammenfassungen verfügbar.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-aerzte-ohne-grenzen-mitarbeiter-bei-israelischem-angriff-getoetet" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-fbd17e9651" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">At least 14 migrants die on route to Canary Islands</span><span class="de" lang="de">Mindestens 14 Migranten auf dem Weg zu den Kanarischen Inseln gestorben</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/488ad6.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">At least 14 migrants died on a boat from Gambia to Spain&#39;s Canary Islands. Spanish sea rescue brought 84 survivors to El Hierro, a Spanish island in the Canaries.</span><span class="de" lang="de">Mindestens 14 Migranten starben auf einem Boot von Gambia zu den Kanarischen Inseln Spaniens. Die spanische Seenotrettung brachte 84 Überlebende nach El Hierro, einer spanischen Insel der Kanaren.</span></p>
+    
+    <ul class="en"><li>The boat was found disabled on Friday, about 39 nautical miles (72 km) south of El Hierro. A nautical mile is 1.85 km.</li><li>The boat probably drifted for several days, possibly after an engine failure. Almost all of the migrants were men.</li><li>Authorities first reported eight deaths. The toll rose to at least 14, while the Spanish paper El País reported 15.</li><li>No one is still missing, according to the reports. The survivors were taken to the port of La Restinga on El Hierro.</li><li>The boat with the bodies was towed to another port. Another boat with 111 people had already arrived at La Restinga.</li><li>About 14,000 people arrived in 139 boats this month, the regional government says. 83.5% of the boats reached El Hierro, which has only about 12,000 residents.</li><li>Migrants also leave from Senegal and Mauritania. The Canary Islands are also popular with Swiss tourists.</li></ul>
+    <ul class="de" lang="de"><li>Das Boot wurde am Freitag manövrierunfähig etwa 39 Seemeilen (72 km) südlich von El Hierro gefunden. Eine Seemeile entspricht 1,85 km.</li><li>Das Boot trieb wahrscheinlich mehrere Tage, möglicherweise nach einem Motorschaden. Fast alle Migranten waren Männer.</li><li>Die Behörden meldeten zunächst acht Tote. Die Zahl stieg auf mindestens 14, während die spanische Zeitung El País von 15 berichtete.</li><li>Laut den Berichten wird niemand mehr vermisst. Die Überlebenden wurden in den Hafen von La Restinga auf El Hierro gebracht.</li><li>Das Boot mit den Leichen wurde in einen anderen Hafen geschleppt. Ein weiteres Boot mit 111 Personen war bereits in La Restinga angekommen.</li><li>Laut der Regionalregierung kamen in diesem Monat etwa 14 000 Menschen in 139 Booten an. 83,5 Prozent der Boote erreichten El Hierro, das nur rund 12 000 Einwohner hat.</li><li>Migranten brechen auch von Senegal und Mauretanien auf. Die Kanarischen Inseln sind zudem bei Schweizer Touristen beliebt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Arrivals to the Canary Islands are surging, and this crossing shows the danger on the Atlantic route.</span><span class="de" lang="de">Die Ankünfte auf den Kanarischen Inseln nehmen stark zu, und diese Überfahrt zeigt die Gefahr auf der Atlantikroute.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/bei-ueberfahrt-von-afrika-mindestens-14-migranten-sterben-auf-weg-zu-kanaren" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a91e792aae" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">UN warns hunger to worsen in 16 crisis hotspots</span><span class="de" lang="de">UNO warnt vor Verschärfung des Hungers in 16 Krisenherden</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/28853a.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A UN report warns hunger could sharply worsen in 16 crisis areas over the next six months. Famine is a risk in parts of Africa.</span><span class="de" lang="de">Ein UNO-Bericht warnt, dass sich der Hunger in 16 Krisengebieten in den nächsten sechs Monaten stark verschärfen könnte. In Teilen Afrikas besteht die Gefahr einer Hungersnot.</span></p>
+    
+    <ul class="en"><li>The UN Food and Agriculture Organization (FAO) and the World Food Programme (WFP) published the joint report.</li><li>The period covered is December 2026 to May 2027.</li><li>The number of crisis areas rose from 13 in the June report. Chad, Uganda, and parts of southern Africa and Central America were added. Lebanon was removed.</li><li>Sudan, South Sudan, Somalia, northern Nigeria and Yemen face the highest risk.</li><li>Conflict and violence are the main cause in 12 of the 16 areas. Displacement, economic hardship and extreme weather also add to the problem. Rising food, energy and transport costs make it harder for people to feed themselves.</li><li>El Niño, a weather pattern that warms the Pacific and disrupts rainfall, could make things worse. It may bring droughts and heat to southern Africa and Central America, and possibly floods to East Africa. FAO&#39;s Conor Elliott warned of a very strong effect.</li><li>In Sudan, drought hits up to 70% of farmland in two regions. About 19.5 million people, 41% of the population, face crisis-level hunger or worse. Two displacement camps have passed the famine threshold for acute malnutrition, which is severe, short-term undernutrition.</li><li>In Yemen, over 300,000 people have been displaced since fighting escalated. 1.8 million people in government-held areas face acute hunger. There is no current analysis for Houthi-held areas, which aid groups increasingly struggle to reach. The Houthis are an armed group controlling parts of Yemen.</li></ul>
+    <ul class="de" lang="de"><li>Die Ernährungs- und Landwirtschaftsorganisation der UNO (FAO) und das Welternährungsprogramm (WFP) veröffentlichten den gemeinsamen Bericht.</li><li>Der Berichtszeitraum reicht von Dezember 2026 bis Mai 2027.</li><li>Die Zahl der Krisengebiete stieg gegenüber dem Juni-Bericht von 13. Tschad, Uganda sowie Teile des südlichen Afrikas und Zentralamerikas kamen hinzu. Libanon wurde gestrichen.</li><li>Sudan, Südsudan, Somalia, Nordnigeria und Jemen sind am stärksten gefährdet.</li><li>Konflikte und Gewalt sind in 12 der 16 Gebiete die Hauptursache. Vertreibung, wirtschaftliche Not und extreme Wetterereignisse verschärfen das Problem zusätzlich. Steigende Kosten für Nahrungsmittel, Energie und Transport erschweren es den Menschen, sich selbst zu ernähren.</li><li>El Niño, ein Wettermuster, das den Pazifik erwärmt und die Niederschläge stört, könnte die Lage verschlimmern. Es könnte Dürren und Hitze im südlichen Afrika und in Zentralamerika bringen und möglicherweise Überschwemmungen in Ostafrika. Conor Elliott von der FAO warnte vor einer sehr starken Auswirkung.</li><li>In Sudan trifft die Dürre bis zu 70 Prozent der Anbauflächen in zwei Regionen. Rund 19,5 Millionen Menschen, 41 Prozent der Bevölkerung, sind von Hunger auf Krisenniveau oder schlimmer betroffen. Zwei Vertriebenenlager haben die Hungersnot-Schwelle für akute Mangelernährung überschritten. Akute Mangelernährung ist eine schwere, kurzfristige Unterernährung.</li><li>Im Jemen sind seit der Eskalation der Kämpfe über 300 000 Menschen vertrieben worden. 1,8 Millionen Menschen in von der Regierung kontrollierten Gebieten sind von akutem Hunger betroffen. Für die von den Huthi kontrollierten Gebiete gibt es derzeit keine aktuelle Analyse; dorthin gelangen Hilfswerke zunehmend schwer. Die Huthi sind eine bewaffnete Gruppe, die Teile des Jemen kontrolliert.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Aid cuts and a possible strong El Niño could leave millions more people short of food in the coming months.</span><span class="de" lang="de">Hilfskürzungen und ein möglicherweise starker El Niño könnten in den kommenden Monaten Millionen weitere Menschen ohne ausreichend Nahrung lassen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/bericht-von-fao-und-wfp-uno-hunger-duerfte-sich-in-16-krisengebieten-deutlich-verschaerfen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-37e762a17f" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Video shows patient dying in Zagreb hospital without timely help</span><span class="de" lang="de">Video zeigt Patient, der in Zagreber Spital ohne rechtzeitige Hilfe stirbt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b97c15.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Surveillance video shows staff at a state clinic in Zagreb, Croatia, killing a restrained patient. The case has sparked nationwide protests about abuse in psychiatric care.</span><span class="de" lang="de">Überwachungsvideo zeigt, wie Personal einer staatlichen Klinik in Zagreb (Kroatien) einen fixierten Patienten tötet. Der Fall hat landesweite Proteste gegen Missbrauch in der Psychiatrie ausgelöst.</span></p>
+    
+    <ul class="en"><li>The video from the clinic Sveti Ivan shows several staff pinning a bound patient to the bed. They hit him and pressed a pillow over his face until he died in October.</li><li>The victim, Kristian Periš, was 32. He had been admitted with delusions and died the same day.</li><li>The clinic told the family he died of heart failure. The family was first denied the body. When they saw signs of violence, they filed a criminal complaint. The autopsy report is still pending.</li><li>Protests have spread, and more cases of patient abuse in psychiatric facilities have come to light. SRF correspondent Janis Fahrländer calls the cases a structural problem.</li><li>Protesters have four demands. One is that coercive measures always be video-recorded.</li><li>Four people are investigated for aggravated murder of a vulnerable person. Four more are investigated for failing to give aid. Several are already in custody.</li><li>Prime Minister Andrej Plenković calls it murder but denies his government is responsible. He says the city of Zagreb oversees the hospital. The left-wing Zagreb mayor says the national government is responsible.</li><li>The health minister says her ministry acted by the rules. It has still issued urgent measures aimed at better record-keeping. Surveys show 61% of Croatians are unhappy with the health system. Public clinics are free but overloaded, with waits of weeks or months. Many doctors leave for better pay in Germany or Switzerland.</li></ul>
+    <ul class="de" lang="de"><li>Das Video der Klinik Sveti Ivan zeigt, wie mehrere Mitarbeitende einen gefesselten Patienten auf das Bett drücken. Sie schlagen ihn und drücken ihm ein Kissen aufs Gesicht, bis er im Oktober stirbt.</li><li>Das Opfer, Kristian Periš, war 32 Jahre alt. Er war mit Wahnvorstellungen eingeliefert worden und starb am selben Tag.</li><li>Die Klinik teilte der Familie mit, er sei an Herzversagen gestorben. Die Familie erhielt den Leichnam zunächst nicht. Als sie Anzeichen von Gewalt sah, reichte sie eine Strafanzeige ein. Der Obduktionsbericht steht noch aus.</li><li>Die Proteste haben sich ausgeweitet, und weitere Fälle von Missbrauch von Patienten in psychiatrischen Einrichtungen sind bekannt geworden. SRF-Korrespondent Janis Fahrländer spricht von einem strukturellen Problem.</li><li>Die Demonstrierenden stellen vier Forderungen. Eine lautet, dass Zwangsmassnahmen immer auf Video aufgezeichnet werden müssen.</li><li>Gegen vier Personen wird wegen qualifizierten Mordes an einer schutzbedürftigen Person ermittelt. Gegen vier weitere wird wegen unterlassener Hilfeleistung ermittelt. Mehrere sitzen bereits in Untersuchungshaft.</li><li>Ministerpräsident Andrej Plenković nennt es Mord, bestreitet aber, dass seine Regierung dafür verantwortlich ist. Er sagt, die Stadt Zagreb beaufsichtige das Spital. Der linke Bürgermeister von Zagreb sagt, die Landesregierung sei verantwortlich.</li><li>Die Gesundheitsministerin sagt, ihr Ministerium habe nach den Vorschriften gehandelt. Dennoch hat es dringende Massnahmen erlassen, die auf eine bessere Dokumentation abzielen. Umfragen zeigen, dass 61 Prozent der Kroatinnen und Kroaten mit dem Gesundheitssystem unzufrieden sind. Öffentliche Kliniken sind kostenlos, aber überlastet, mit Wartezeiten von Wochen oder Monaten. Viele Ärzte gehen wegen besserer Löhne nach Deutschland oder in die Schweiz.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The case could bring political consequences and wider reform of psychiatric care in Croatia, according to SRF.</span><span class="de" lang="de">Der Fall könnte politische Folgen und eine umfassendere Reform der Psychiatrie in Kroatien nach sich ziehen, so SRF.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/verstoerendes-ueberwachungsvideo-was-ist-bekannt-zur-toedlichen-spitalgewalt-in-kroatien" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-260c15bb16" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Hong Kong to use AI to scan critical infrastructure for vulnerabilities</span><span class="de" lang="de">Hongkong will KI zur Prüfung kritischer Infrastruktur auf Schwachstellen einsetzen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/29/d6bd2db5-a75c-4f04-bbf2-de8aa84fae63_bbba2aa0.jpg?itok=asKqz-nx&amp;v=1795922904" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hong Kong authorities will use artificial intelligence (AI) to check the cyber security of key infrastructure. The move follows a series of recent hacking incidents.</span><span class="de" lang="de">Die Behörden in Hongkong wollen künstliche Intelligenz (KI) einsetzen, um die Cybersicherheit wichtiger Infrastruktur zu prüfen. Die Massnahme folgt auf eine Reihe kürzlicher Hackerangriffe.</span></p>
+    
+    <ul class="en"><li>Security Secretary Chris Tang Ping-keung announced the review. He said the city has seen several hacking incidents over the past few months.</li><li>The critical infrastructure security office and the police cyber security and technology crime bureau are stepping up prevention efforts.</li><li>AI will scan systems for weaknesses and help eliminate them.</li><li>Tang says officials have noticed a rise in data leaks. The preview cuts off before giving more detail on the leaks.</li></ul>
+    <ul class="de" lang="de"><li>Sicherheitssekretär Chris Tang Ping-keung kündigte die Prüfung an. Er sagte, die Stadt habe in den letzten Monaten mehrere Hackerangriffe erlebt.</li><li>Das Büro für die Sicherheit kritischer Infrastruktur und die Abteilung für Cybersicherheit und Technologiekriminalität der Polizei verstärken ihre Präventionsmassnahmen.</li><li>KI wird Systeme auf Schwachstellen durchsuchen und hilft, diese zu beseitigen.</li><li>Tang sagt, die Behörden hätten einen Anstieg von Datenlecks festgestellt. Die Vorschau bricht ab, bevor weitere Details zu den Lecks genannt werden.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/law-and-crime/article/3376163/hong-kong-use-ai-bolster-cyber-defences-amid-wave-hacking-incidents" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-74881d7ab3" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">ICJ rules Myanmar army committed genocide against Rohingya</span><span class="de" lang="de">Internationaler Gerichtshof: Myanmars Armee hat Völkermord an den Rohingya begangen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/27/46df29f1-7325-4383-902c-7555cf8b63e1_6bf25150.jpg?itok=iXfD4fE1&amp;v=1795776425" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The UN&#39;s top court, the International Court of Justice (ICJ), ruled that Myanmar&#39;s army committed genocide against the Rohingya. The article is only a short preview.</span><span class="de" lang="de">Das oberste Gericht der UNO, der Internationale Gerichtshof (IGH), hat entschieden, dass Myanmars Armee einen Völkermord an den Rohingya begangen hat. Der Artikel ist nur eine kurze Vorschau.</span></p>
+    
+    <ul class="en"><li>Aung San Suu Kyi, Myanmar&#39;s former civilian leader, defended the army at the same court in 2019. She was ousted in a 2021 military coup.</li><li>The Rohingya are a mostly Muslim ethnic minority. Around 90% of Myanmar&#39;s people are Buddhist, and hostility toward the Rohingya runs deep, analysts say.</li><li>Analysts expect the ruling to change little inside Myanmar.</li><li>The ruling may end any hopes of a political comeback for Suu Kyi, analysts say.</li><li>The article says the ruling makes it harder for Suu Kyi and the National Unity Government (NUG), the opposition group formed after the coup, to make their case abroad.</li></ul>
+    <ul class="de" lang="de"><li>Aung San Suu Kyi, Myanmars frühere zivile Regierungschefin, verteidigte 2019 vor demselben Gericht die Armee. Sie wurde bei einem Militärputsch im Jahr 2021 abgesetzt.</li><li>Die Rohingya sind eine überwiegend muslimische ethnische Minderheit. Rund 90 Prozent der Bevölkerung Myanmars sind Buddhisten, und die Feindseligkeit gegenüber den Rohingya sitzt tief, sagen Analysten.</li><li>Analysten erwarten, dass das Urteil innerhalb Myanmars kaum etwas verändert.</li><li>Das Urteil könnte jede Hoffnung auf ein politisches Comeback von Suu Kyi beenden, sagen Analysten.</li><li>Der Artikel sagt, das Urteil erschwere es Suu Kyi und der National Unity Government (NUG), der nach dem Putsch gebildeten Oppositionsgruppe, ihre Anliegen im Ausland zu vertreten.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/week-asia/politics/article/3376069/genocide-ruling-leaves-suu-kyi-and-myanmars-nug-tougher-pitch-abroad" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-fd779a1be9" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">United Fidelity Bank seized, largest US bank failure since 2024</span><span class="de" lang="de">United Fidelity Bank geschlossen, grösste US-Bankpleite seit 2024</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/29/6ab87de2-580d-4be1-affa-5187158741fa_d3d8d01b.jpg?itok=S6eFleVS&amp;v=1795887997" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US regulators shut down United Fidelity Bank, an Indiana-based bank. First Citizens Bank will take over its deposits and assets.</span><span class="de" lang="de">US-Aufseher haben die United Fidelity Bank geschlossen, eine Bank mit Sitz in Indiana. First Citizens Bank übernimmt ihre Einlagen und Vermögenswerte.</span></p>
+    
+    <ul class="en"><li>The Federal Deposit Insurance Corp (FDIC, the US agency that protects bank deposits) seized and closed the bank.</li><li>Regulators said the bank was at risk of being unable to meet depositors&#39; demands for their money.</li><li>This is the largest US bank failure in more than two years.</li><li>The bank had 22 branches, listed in Indiana, Illinois, Florida and Colorado.</li><li>Its branches span four states and the US Virgin Islands.</li><li>Caveat: only a short preview was readable, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Die FDIC (Federal Deposit Insurance Corp, die US-Behörde, die Bankeinlagen schützt) hat die Bank beschlagnahmt und geschlossen.</li><li>Die Aufseher erklärten, die Bank habe Gefahr gelaufen, die Forderungen der Einleger auf ihr Geld nicht erfüllen zu können.</li><li>Dies ist die grösste Bankpleite in den USA seit mehr als zwei Jahren.</li><li>Die Bank hatte 22 Filialen, verzeichnet in Indiana, Illinois, Florida und Colorado.</li><li>Ihre Filialen verteilen sich auf vier Bundesstaaten und die US-Jungferninseln.</li><li>Hinweis: Nur eine kurze Vorschau war lesbar, weitere Details liegen daher nicht vor.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Customers&#39; deposits now move to First Citizens Bank.</span><span class="de" lang="de">Die Einlagen der Kunden gehen nun an First Citizens Bank über.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3376157/united-fidelity-bank-seized-biggest-us-bank-failure-2024" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-bbf735b836" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Myanmar air strike on wedding venue kills about 20, witnesses say</span><span class="de" lang="de">Luftangriff in Myanmar auf Hochzeitsort tötet rund 20 Menschen, sagen Zeugen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/a2905a61-2b00-40f7-aea7-d7880bce9c14_eee791e1.jpg?itok=JltcAF3z&amp;v=1795879516" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Myanmar military air strike hit a wedding venue on Saturday. Witnesses say around 20 people were killed, including children.</span><span class="de" lang="de">Ein Luftangriff des myanmarischen Militärs traf am Samstag einen Hochzeitsort. Zeugen berichten, dass rund 20 Menschen getötet wurden, darunter Kinder.</span></p>
+    
+    <ul class="en"><li>The strike hit a village in Moe Bye, an area on the borders of Shan and Karenni states in eastern Myanmar.</li><li>Many internally displaced people (people forced from their homes but still in the country) live in the area.</li><li>It was the second mass-casualty incident (many people killed or hurt) in the country in three days.</li><li>Videos from one witness show bloodied victims being taken away for treatment.</li><li>The news agency AFP (Agence France-Presse) could not verify the videos independently.</li><li>Caveat: only a short preview was readable, so a rescue leader&#39;s comments are not included.</li></ul>
+    <ul class="de" lang="de"><li>Der Angriff traf ein Dorf in Moe Bye, einem Gebiet an den Grenzen der Staaten Shan und Karenni im Osten Myanmars.</li><li>In der Gegend leben viele Binnenvertriebene (Menschen, die aus ihrer Heimat vertrieben wurden, aber im Land geblieben sind).</li><li>Es war der zweite Vorfall mit vielen Toten (viele Menschen getötet oder verletzt) im Land innerhalb von drei Tagen.</li><li>Videos eines Zeugen zeigen blutende Opfer, die zur Behandlung weggebracht werden.</li><li>Die Nachrichtenagentur AFP (Agence France-Presse) konnte die Videos nicht unabhängig überprüfen.</li><li>Hinweis: Nur eine kurze Vorschau war lesbar, daher sind Äusserungen eines Rettungsleiters nicht enthalten.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/asia/southeast-asia/article/3376152/myanmar-air-strike-wedding-venue-kills-20-including-children-witnesses" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-30ca7aa52d" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Afghanistan school explosion kills seven pupils, injures over 90</span><span class="de" lang="de">Explosion an Schule in Afghanistan tötet sieben Schüler, über 90 verletzt</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/6c826dab-3d04-4a22-a605-2bcbc72d475b_80e34dc4.jpg?itok=xjnWZpCw&amp;v=1795864054" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">An explosion near a school in Afghanistan&#39;s Kunar province killed students on Saturday. Sources differ on the toll, with seven or at least ten pupils reported dead.</span><span class="de" lang="de">Eine Explosion nahe einer Schule in der afghanischen Provinz Kunar hat am Samstag Schüler getötet. Die Angaben zur Zahl der Opfer gehen auseinander: Gemeldet werden sieben oder mindestens zehn tote Schüler.</span></p>
+    
+    <ul class="en"><li>Kunar is a northeastern province that borders Pakistan and has several mining operations.</li><li>The Taliban, Afghanistan&#39;s ruling group, say the blast came from a depot storing explosives for nearby mining companies.</li><li>A Taliban Interior Ministry spokesperson gave early figures to South China Morning Post: seven pupils killed, up to 99 injured.</li><li>SRF News, citing local media, reports at least ten pupils killed and 110 people injured.</li><li>The school building and nearby houses were damaged.</li><li>Officials assume negligence (carelessness) and are still investigating the causes.</li><li>This is the third deadly blast at an Afghan school in a short time.</li><li>On Tuesday, a blast in Kapisa province killed at least one pupil; days earlier, a blast in Farah province killed four pupils. Local authorities blamed both on leftover explosives from past conflicts.</li></ul>
+    <ul class="de" lang="de"><li>Kunar ist eine Provinz im Nordosten, die an Pakistan grenzt und in der es mehrere Bergbaubetriebe gibt.</li><li>Die Taliban, die herrschende Gruppe in Afghanistan, sagen, die Explosion sei von einem Lager ausgegangen, in dem Sprengstoff für nahe gelegene Bergbaufirmen gelagert wurde.</li><li>Ein Sprecher des Innenministeriums der Taliban nannte der South China Morning Post erste Zahlen: sieben getötete Schüler, bis zu 99 Verletzte.</li><li>SRF News beruft sich auf lokale Medien und berichtet von mindestens zehn getöteten Schülern und 110 verletzten Personen.</li><li>Das Schulgebäude und nahe gelegene Häuser wurden beschädigt.</li><li>Die Behörden gehen von Fahrlässigkeit aus und untersuchen die Ursachen weiterhin.</li><li>Dies ist die dritte tödliche Explosion an einer afghanischen Schule innerhalb kurzer Zeit.</li><li>Am Dienstag tötete eine Explosion in der Provinz Kapisa mindestens einen Schüler; einige Tage zuvor tötete eine Explosion in der Provinz Farah vier Schüler. Lokale Behörden machten für beide Vorfälle Sprengstoffreste aus früheren Konflikten verantwortlich.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The incidents show ongoing explosion risks near schools in Afghanistan.</span><span class="de" lang="de">Die Vorfälle zeigen die anhaltende Explosionsgefahr nahe Schulen in Afghanistan.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/russia-central-asia/article/3376136/afghanistan-school-explosion-kills-7-pupils-over-90-injured" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/international/wohl-fahrlaessigkeit-zehn-schueler-bei-explosion-in-afghanistan-getoetet" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d87add7c76" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Hong Kong construction sector cyberattack may expose data of 85% of workers</span><span class="de" lang="de">Cyberangriff auf Hongkongs Bausektor könnte Daten von 85 Prozent der Beschäftigten offenlegen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/28/e981d7ec-d10f-42e0-b3bb-00643a5a1986_d2109dbf.jpg?itok=3q1-_jIT&amp;v=1795861931" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A cyberattack hit Hong Kong&#39;s construction sector. Personal data of many registered workers may have been exposed.</span><span class="de" lang="de">Ein Cyberangriff hat den Bausektor in Hongkong getroffen. Persönliche Daten vieler registrierter Beschäftigter könnten offengelegt worden sein.</span></p>
+    
+    <ul class="en"><li>The Construction Industry Council (CIC), a statutory body (an organisation set up by law), reported the attack on Saturday.</li><li>Suspicious activity on the server of its CIC APP mobile app was detected on Friday.</li><li>The council confirmed unauthorised access to personal data.</li><li>The data may cover about 85% of its registered workers, around 500,000 people.</li><li>An early investigation is under way, but the preview did not give its findings.</li><li>South China Morning Post says the attack adds to a wave of digital breaches across Hong Kong.</li><li>Caveat: only a short preview was readable, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Das Construction Industry Council (CIC), eine gesetzliche Körperschaft (eine durch Gesetz geschaffene Organisation), meldete den Angriff am Samstag.</li><li>Verdächtige Aktivitäten auf dem Server seiner mobilen App CIC APP wurden am Freitag entdeckt.</li><li>Der Rat bestätigte einen unbefugten Zugriff auf persönliche Daten.</li><li>Die Daten könnten rund 85 Prozent der registrierten Beschäftigten betreffen, also etwa 500&#39;000 Personen.</li><li>Eine erste Untersuchung läuft, die Vorschau nannte jedoch keine Ergebnisse.</li><li>Die South China Morning Post schreibt, der Angriff reihe sich in eine Welle digitaler Datenpannen in ganz Hongkong ein.</li><li>Hinweis: Nur eine kurze Vorschau war lesbar, weitere Details liegen daher nicht vor.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Registered workers may face misuse of their personal details.</span><span class="de" lang="de">Registrierte Beschäftigte könnten mit einem Missbrauch ihrer persönlichen Angaben konfrontiert sein.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/society/article/3376132/hong-kong-construction-sector-hit-cyberattack-affecting-85-registered-workers" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e9a966f913" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Ukraine peace talks produce only humanitarian decisions, expert says</span><span class="de" lang="de">Friedensgespräche zur Ukraine bringen nur humanitäre Entscheidungen, sagt Experte</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795891053_189595_big.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukrainian military expert Yuri Dudkin says Ukraine peace talks have only reached humanitarian decisions. He says the talks have not changed the fighting.</span><span class="de" lang="de">Der ukrainische Militärexperte Yuri Dudkin sagt, die Friedensgespräche zur Ukraine hätten nur humanitäre Entscheidungen erbracht. Die Gespräche hätten die Kämpfe nicht verändert.</span></p>
+    
+    <ul class="en"><li>Dudkin told BelTA, a Belarusian state news agency, that the talks produced only humanitarian decisions.</li><li>He said the talks had no effect on the fighting at the front line.</li><li>Dudkin also commented on a statement by Belarusian President Aleksandr Lukashenko.</li><li>Lukashenko said he was ready to travel to Moscow with Ukrainian President Volodymyr Zelensky for talks with Russian President Vladimir Putin.</li><li>Dudkin commented on Zelensky&#39;s response to that offer. The preview does not say what Zelensky said.</li><li>Only short previews were readable, so further details and context are not available here.</li></ul>
+    <ul class="de" lang="de"><li>Dudkin sagte BelTA, einer staatlichen belarussischen Nachrichtenagentur, die Gespräche hätten nur humanitäre Entscheidungen erbracht.</li><li>Er sagte, die Gespräche hätten keine Wirkung auf die Kämpfe an der Frontlinie gehabt.</li><li>Dudkin äusserte sich auch zu einer Aussage des belarussischen Präsidenten Aleksandr Lukashenko.</li><li>Lukashenko sagte, er sei bereit, mit dem ukrainischen Präsidenten Volodymyr Zelensky nach Moskau zu reisen, um mit dem russischen Präsidenten Vladimir Putin zu sprechen.</li><li>Dudkin äusserte sich zur Antwort von Zelensky auf dieses Angebot. Die Vorschau sagt nicht, was Zelensky geantwortet hat.</li><li>Nur kurze Vorschau-Ausschnitte waren lesbar, weitere Details und Kontext sind hier daher nicht verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The talks have produced no change on the battlefield so far, according to this expert.</span><span class="de" lang="de">Laut diesem Experten haben die Gespräche bisher keine Veränderung auf dem Schlachtfeld gebracht.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/military-expert-ukraine-talks-remain-humanitarian-with-no-impact-on-fighting-189595-2026/" target="_blank" rel="noopener">BelTA</a> · <a href="https://eng.belta.by/society/view/expert-comments-on-zelenskys-response-to-lukashenkos-offer-189590-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ea495daa1c" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Chelyabinsk governor on robotics and equipment cooperation with Belarus</span><span class="de" lang="de">Gouverneur von Chelyabinsk zu Robotik und Ausrüstungskooperation mit Belarus</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795895755_189597_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Aleksey Teksler, governor of the Chelyabinsk region in Russia, spoke to journalists about the region&#39;s cooperation with Belarus.</span><span class="de" lang="de">Aleksey Teksler, Gouverneur der Region Chelyabinsk in Russland, sprach mit Journalisten über die Zusammenarbeit der Region mit Belarus.</span></p>
+    
+    <ul class="en"><li>Teksler explained what the region&#39;s cooperation with Belarus is based on.</li><li>He also described new tasks that come up when working with Belarusian partners.</li><li>The topic is robotics and equipment, according to the headline.</li><li>The source is BelTA, a Belarusian state news agency. Only a short preview was readable, so no further details are available.</li></ul>
+    <ul class="de" lang="de"><li>Teksler erklärte, worauf die Zusammenarbeit der Region mit Belarus beruht.</li><li>Er beschrieb auch neue Aufgaben, die sich bei der Arbeit mit belarussischen Partnern ergeben.</li><li>Dem Titel zufolge geht es um Robotik und Ausrüstung.</li><li>Quelle ist BelTA, eine staatliche belarussische Nachrichtenagentur. Nur ein kurzer Vorschau-Ausschnitt war lesbar, daher sind keine weiteren Details verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/robotics-and-equipment-chelyabinsk-oblast-governor-on-cooperation-with-belarus-189597-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d40a467953" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus transport system adapts to new export geography</span><span class="de" lang="de">Das Transportsystem von Belarus passt sich an eine neue Exportgeografie an</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795887971_189594_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A BelTA article says Belarus&#39;s transport system is adapting to new export routes. It describes Belarus as a transport hub.</span><span class="de" lang="de">Ein BelTA-Artikel sagt, das Transportsystem von Belarus passe sich an neue Exportrouten an. Er beschreibt Belarus als Verkehrsdrehkreuz.</span></p>
+    
+    <ul class="en"><li>BelTA says Belarus sits where the key West-East and North-South transport corridors cross.</li><li>A corridor here means a main route for moving goods between regions.</li><li>The article says Belarus responds quickly to global turbulence, meaning sudden shifts in world markets.</li><li>It says Belarus aims to become a hub, not just a point on a route.</li><li>These are the state news agency&#39;s own claims. Only a short preview was readable, so no figures are given.</li></ul>
+    <ul class="de" lang="de"><li>BelTA schreibt, Belarus liege dort, wo sich die wichtigen Transportkorridore West-Ost und Nord-Süd kreuzen.</li><li>Ein Korridor bezeichnet hier eine Hauptroute für den Warentransport zwischen Regionen.</li><li>Der Artikel sagt, Belarus reagiere rasch auf globale Turbulenzen, also auf plötzliche Veränderungen auf den Weltmärkten.</li><li>Belarus wolle ein Drehkreuz werden und nicht nur ein Punkt auf einer Route.</li><li>Dies sind eigene Aussagen der staatlichen Nachrichtenagentur. Nur ein kurzer Vorschau-Ausschnitt war lesbar, daher werden keine Zahlen genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/corridors-of-opportunity-belarus-transport-system-adapts-to-a-new-export-geography-189594-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6f54ee6c36" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus eyes Vietnam visit to boost trade, economic ties</span><span class="de" lang="de">Belarus prüft Vietnam-Besuch zur Stärkung von Handel und Wirtschaftsbeziehungen</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795869625_189589_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">An analyst says Vietnam is a key gateway for Belarus into the Southeast Asian market. He expects an upcoming visit by Belarus&#39;s head of state to boost trade.</span><span class="de" lang="de">Ein Analyst sagt, Vietnam sei ein wichtiges Tor für Belarus zum südostasiatischen Markt. Er erwartet, dass ein bevorstehender Besuch des belarussischen Staatsoberhaupts den Handel ankurbelt.</span></p>
+    
+    <ul class="en"><li>Sergei Tomashov, an analyst at the Belarusian Institute for Strategic Research (BISR), a Minsk-based think tank, told BelTA this.</li><li>He calls Vietnam an important platform for Belarus to reach Southeast Asian markets.</li><li>He says the head of state&#39;s upcoming visit to Vietnam is meant to give extra momentum to trade and economic ties.</li><li>The preview does not give the visit date or any trade figures. It also does not name the head of state.</li></ul>
+    <ul class="de" lang="de"><li>Sergei Tomashov, Analyst am Belarusian Institute for Strategic Research (BISR), einem Thinktank mit Sitz in Minsk, sagte dies BelTA.</li><li>Er bezeichnet Vietnam als wichtige Plattform für Belarus, um südostasiatische Märkte zu erreichen.</li><li>Er sagt, der bevorstehende Vietnam-Besuch des Staatsoberhaupts solle Handel und Wirtschaftsbeziehungen zusätzlichen Schwung verleihen.</li><li>Die Vorschau nennt weder das Besuchsdatum noch Handelszahlen. Sie nennt auch das Staatsoberhaupt nicht namentlich.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/to-give-additional-impetus-expert-on-belarus-vietnam-trade-and-economic-cooperation-189589-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
