@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-11-30</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Monday, 30 November 2026</span><span class="de" lang="de">Montag, 30. November 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">29 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:15</span>
+  <audio controls preload="none" src="2026-11-30.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-a4e7c9a40e" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/b82ba49f-5e94-48b2-8d4e-1128acf9c98e_ffeecbe0.jpg?itok=bE6nS_Bk&amp;v=1796008363" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class=""><span class="rank">1</span><span class="en">Swiss voters narrowly ease arms export restrictions in referendum</span><span class="de" lang="de">Schweizer Stimmvolk lockert Kriegsmaterial-Exporte knapp</span></h3>
+    <p class=""><span class="en">Swiss voters approved amending the War Materiel Act with 54.3% in favour on 48% turnout, loosening curbs on weapons exports.</span><span class="de" lang="de">Das Stimmvolk hat die Änderung des Kriegsmaterialgesetzes mit 54,3 Prozent Ja-Stimmen bei einer Stimmbeteiligung von 48 Prozent angenommen. Damit werden die Einschränkungen für Waffenexporte gelockert.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-ef087cd4b2" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/4045c7.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Rejected AHV financing leaves 13th pension funding unresolved</span><span class="de" lang="de">Abgelehnte AHV-Finanzierung lässt 13. AHV-Rente ungeklärt</span></h3>
+    <p class="clamp3"><span class="en">Voters rejected the VAT-based financing for the 13th AHV pension, which failed the cantonal majority, leaving funding unresolved.</span><span class="de" lang="de">Das Stimmvolk lehnte die Finanzierung der 13. AHV-Rente über die Mehrwertsteuer ab. Die Vorlage scheiterte am Ständemehr, die Finanzierung bleibt ungeklärt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-8355c1baa0" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/16bcba8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Spain&#39;s Sánchez ousted as right-wing bloc wins snap election</span><span class="de" lang="de">Spaniens Sánchez verdrängt, rechter Block gewinnt vorgezogene Wahl</span></h3>
+    <p class="clamp3"><span class="en">A right-wing alliance clearly won Spain&#39;s snap parliamentary election, unseating Socialist Prime Minister Pedro Sánchez in the EU&#39;s fourth-largest economy.</span><span class="de" lang="de">Ein rechtes Bündnis hat die vorgezogene Parlamentswahl in Spanien deutlich gewonnen und verdrängt damit den sozialistischen Ministerpräsidenten Pedro Sánchez in der viertgrössten Volkswirtschaft der EU.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt, South China Morning Post</div>
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-d192224404" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/uE6GrWMhAOKr/cover/900/506/0/0/105/106/0.5/0.5/strasse-von-hormus.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">US military destroys Iranian sea drone in Strait of Hormuz</span><span class="de" lang="de">US-Militär zerstört iranische Seedrohne in der Strait of Hormuz</span></h3>
+    <p class="clamp3"><span class="en">Handelsblatt&#39;s live blog reports US forces destroyed an Iranian sea drone in the Strait of Hormuz, and that the UN mission is leaving Lebanon.</span><span class="de" lang="de">Der Live-Blog von Handelsblatt berichtet, dass US-Streitkräfte eine iranische Seedrohne in der Strait of Hormuz zerstört haben und dass die UN-Mission den Libanon verlässt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-8686710a3f" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/tfsJ0wuLbDfN/cover/900/506/0/0/353/220/0.5/0.5/file-photo-a-worker-checks-equipment-at-the-rumaila-oil-field-as-the-country-cuts-nearly-1.5-milli.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">OPEC+ weighs keeping output targets unchanged for Q1</span><span class="de" lang="de">OPEC+ erwägt, Förderziele für das erste Quartal unverändert zu lassen</span></h3>
+    <p class="clamp3"><span class="en">OPEC+ members meet this Sunday to decide future production volumes, with a key test for the alliance next year if prices keep falling.</span><span class="de" lang="de">Die OPEC+-Mitglieder treffen sich an diesem Sonntag, um künftige Fördermengen festzulegen. Für das Bündnis wird nächstes Jahr ein wichtiger Test, falls die Preise weiter fallen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-4bcc3ed70b" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/5n0IPR6tng8h/cover/900/506/0/0/46/45/0.5/0.5/industrie-in-china.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">China&#39;s industry weakens again; PMI stays below growth threshold</span><span class="de" lang="de">Chinas Industrie schwächelt erneut; PMI bleibt unter der Wachstumsschwelle</span></h3>
+    <p class="clamp3"><span class="en">China&#39;s official purchasing managers&#39; index improved slightly but remains below the 50 growth threshold, reinforcing fears of an economic slowdown.</span><span class="de" lang="de">Chinas offizieller Einkaufsmanagerindex hat sich leicht verbessert, liegt aber weiterhin unter der Wachstumsschwelle von 50. Er verstärkt die Sorgen vor einer Konjunkturabschwächung.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d593aacf2f" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/LIEejN4YdV9n/cover/900/506/0/0/107/106/0.5/0.5/parkplatz-fuer-elektroauto.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Fraunhofer: combustion phase-out proposals could mean far fewer EVs</span><span class="de" lang="de">Fraunhofer: Pläne zum Verbrenner-Aus könnten viel weniger E-Autos bedeuten</span></h3>
+    <p class="clamp3"><span class="en">Fraunhofer Institute calculations suggest EU proposals to loosen the combustion-engine phase-out could leave far fewer electric cars on the roads.</span><span class="de" lang="de">Berechnungen des Fraunhofer-Instituts deuten darauf hin, dass EU-Vorschläge zur Lockerung des Verbrenner-Aus viel weniger Elektroautos auf den Strassen bedeuten könnten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f5c8888ed9" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/wTUOzEEXZBGd/cover/900/506/0/0/124/123/0.5/0.5/r-l-friedrich-merz-cdu-bundeskanzler-und-giorgia-meloni-ministerpraesidentin-von-italien-aufgeno.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Rome courts German stake in GCAP fighter jet project</span><span class="de" lang="de">Rom wirbt um deutsche Beteiligung am Kampfjet-Projekt GCAP</span></h3>
+    <p class="clamp3"><span class="en">Italy is pressing Germany to join the GCAP fighter jet programme, a topic for Merz&#39;s Monday meeting with Meloni, while German industry is less keen.</span><span class="de" lang="de">Italien drängt Deutschland, dem GCAP-Kampfjet-Programm beizutreten. Das ist ein Thema für Merz&#39; Treffen mit Meloni am Montag, während die deutsche Industrie weniger begeistert ist.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-cb9c72bbed" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/O7lMM-bnwFLO/cover/900/506/0/0/47/478/0.5/0.5/archiv-06.09.2021-berlin-marcel-fratzscher-praesident-des-deutschen-instituts-fuer-wirtschaftsfor.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Economists warn DAX executives against engaging with AfD</span><span class="de" lang="de">Ökonomen warnen DAX-Manager vor Nähe zur AfD</span></h3>
+    <p class="clamp3"><span class="en">Economists warn DAX executives against closeness to the AfD after party leader Tino Chrupalla reported confidential meetings with board members.</span><span class="de" lang="de">Ökonomen warnen DAX-Manager vor Nähe zur AfD, nachdem Parteichef Tino Chrupalla vertrauliche Treffen mit Vorstandsmitgliedern berichtet hat.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-325ef32e77" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-08.16.06.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Blocher&#39;s SVP Backs Schnegg for Federal Council Seat</span><span class="de" lang="de">Blochers SVP unterstützt Schnegg für den Bundesratssitz</span></h3>
+    <p class="clamp3"><span class="en">Christoph Blocher reportedly wants SVP-backed Pierre Alain Schnegg elected to the Federal Council when parliament votes on December 9.</span><span class="de" lang="de">Christoph Blocher will angeblich, dass der von der SVP unterstützte Pierre Alain Schnegg in den Bundesrat gewählt wird, wenn das Parlament am 9. Dezember abstimmt.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-dc1bbcb6a6" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-13.17.32.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Asmallworld Chairman Michael Manz Resigns Abruptly</span><span class="de" lang="de">Asmallworld-Verwaltungsratspräsident Michael Manz tritt überraschend zurück</span></h3>
+    <p class="clamp3"><span class="en">Michael Manz resigned as chairman of luxury travel platform Asmallworld with immediate effect on 19 November, citing personal reasons.</span><span class="de" lang="de">Michael Manz ist am 19. November mit sofortiger Wirkung als Präsident der Luxusreise-Plattform Asmallworld zurückgetreten und nennt persönliche Gründe.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e99016d983" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-06.35.28-1024x447.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Zumikon Cuts Tax Rate to 70%; Reading Support Delayed</span><span class="de" lang="de">Zumikon senkt Steuerfuss auf 70%; Leseförderung verzögert sich</span></h3>
+    <p class="clamp3"><span class="en">Zurich municipality Zumikon lowers its tax rate to 70 percent, while introducing reading and writing support for schools is delayed by at least five years.</span><span class="de" lang="de">Die Zürcher Gemeinde Zumikon senkt ihren Steuerfuss auf 70 Prozent, während die Einführung einer Lese- und Schreibförderung an Schulen um mindestens fünf Jahre verzögert wird.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-35fb4d5d46" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/479b77.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Parliament&#39;s winter session opens with major contentious debates</span><span class="de" lang="de">Parlament startet Wintersession mit grossen umstrittenen Debatten</span></h3>
+    <p class="clamp3"><span class="en">The Swiss parliament&#39;s winter session begins with numerous contentious items on the agenda, and SRF presents the main highlights.</span><span class="de" lang="de">Die Wintersession des Schweizer Parlaments beginnt mit zahlreichen umstrittenen Geschäften auf der Traktandenliste. SRF stellt die wichtigsten Höhepunkte vor.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f08f912174" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bfb07a.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Israeli media: Netanyahu-Eisenkot talks collapse; no further meetings planned</span><span class="de" lang="de">Israelische Medien: Netanyahu-Eisenkot-Gespräche gescheitert; keine weiteren Treffen geplant</span></h3>
+    <p class="clamp3"><span class="en">Israeli media reported that talks between Netanyahu and Eisenkot were broken off with major differences remaining, and no further meetings are planned.</span><span class="de" lang="de">Israelische Medien berichteten, die Gespräche zwischen Netanyahu und Eisenkot seien abgebrochen worden, grosse Differenzen bleiben bestehen, und es sind keine weiteren Treffen geplant.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-72f13b37d0" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b3b1b0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Zelensky offers renewed ceasefire as both sides strike targets</span><span class="de" lang="de">Zelensky bietet erneuten Waffenstillstand an, während beide Seiten Ziele angreifen</span></h3>
+    <p class="clamp3"><span class="en">Zelensky again offered a ceasefire as a &#39;major compromise&#39; while Ukraine counterattacks inside Russia and Russia strikes targets across Ukraine.</span><span class="de" lang="de">Zelensky hat erneut einen Waffenstillstand angeboten und dies als «grossen Kompromiss» bezeichnet, während die Ukraine im Inneren Russlands Gegenangriffe startet und Russland Ziele in der ganzen Ukraine angreift.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-4d6302658e" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/46fdad.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Houthis attack Saudi Arabia and threaten Red Sea ports</span><span class="de" lang="de">Huthi greifen Saudi-Arabien an und drohen mit Angriffen auf Häfen am Roten Meer</span></h3>
+    <p class="clamp3"><span class="en">Houthi rebels have attacked Saudi Arabia and threaten further attacks on Saudi ports on the Red Sea.</span><span class="de" lang="de">Huthi-Rebellen haben Saudi-Arabien angegriffen und drohen mit weiteren Angriffen auf saudische Häfen am Roten Meer.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-de0787e54c" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/a21d68.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Swiss voters decide on four national proposals: live ticker</span><span class="de" lang="de">Schweizer Stimmvolk entscheidet über vier nationale Vorlagen: Live-Ticker</span></h3>
+    <p class="clamp3"><span class="en">Swiss voters decided on four national proposals on Sunday, with cantonal and municipal votes also held.</span><span class="de" lang="de">Die Schweizer Stimmberechtigten haben am Sonntag über vier nationale Vorlagen entschieden; ausserdem fanden kantonale und kommunale Abstimmungen statt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-75a083c064" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/068d8a2.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Fireworks initiative approved with 59.8 percent yes, all cantons</span><span class="de" lang="de">Feuerwerksinitiative mit 59,8 Prozent Ja angenommen, alle Kantone dafür</span></h3>
+    <p class="clamp3"><span class="en">Swiss voters and all cantons approved the fireworks initiative with 59.8 percent yes.</span><span class="de" lang="de">Das Schweizer Stimmvolk und alle Kantone haben die Feuerwerksinitiative mit 59,8 Prozent Ja angenommen.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-e5618c67d7" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/deb3bf92-8cee-46a0-9685-508ed0ba7a3d_c3544705.jpg?itok=GfJNyQVd&amp;v=1796015793" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Hong Kong police hunt two suspects after HSBC ATM card-skimming</span><span class="de" lang="de">Polizei von Hongkong sucht zwei Verdächtige nach Kartenskimming an HSBC-Geldautomat</span></h3>
+    <p class="clamp3"><span class="en">Police are seeking two men who installed a hidden card-reading chip and mini camera on an HSBC ATM, affecting several dozen customers.</span><span class="de" lang="de">Die Polizei sucht zwei Männer, die an einem HSBC-Geldautomaten einen versteckten Kartenleser-Chip und eine Mini-Kamera angebracht haben. Mehrere Dutzend Kunden sind betroffen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a591a420dd" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/2d2968f6-ee56-40bb-8eb5-3cca1379c7ec_e6d636ad.jpg?itok=J-5hyCZo&amp;v=1796010711" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Israel approves initial international stabilisation force deployment in Gaza</span><span class="de" lang="de">Israel genehmigt ersten Einsatz einer internationalen Stabilisierungstruppe in Gaza</span></h3>
+    <p class="clamp3"><span class="en">Israel&#39;s caretaker government approved the initial deployment of a multinational Gaza stabilisation force on Sunday, under a narrower mandate than the UN Security Council resolution.</span><span class="de" lang="de">Die Übergangsregierung Israels hat am Sonntag den ersten Einsatz einer multinationalen Stabilisierungstruppe für Gaza genehmigt, mit einem engeren Mandat als die Resolution des UN-Sicherheitsrats.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-24de6060a6" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/fd039eef-e43b-41c2-884d-9683bdf19f3e_e406a272.jpg?itok=i7XQgRcU&amp;v=1796000790" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Beijing says North Korea&#39;s Kim Jong-un plans state visit to China</span><span class="de" lang="de">Peking sagt, Nordkoreas Machthaber Kim Jong-un plant Staatsbesuch in China</span></h3>
+    <p class="clamp3"><span class="en">Xinhua reported Monday that Kim Jong-un will make a state visit to China at Xi Jinping&#39;s invitation, his second China trip this year, with no dates or city given.</span><span class="de" lang="de">Xinhua berichtete am Montag, dass Kim Jong-un auf Einladung von Xi Jinping einen Staatsbesuch in China machen wird, seine zweite China-Reise in diesem Jahr. Termine und Städte werden nicht genannt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-152fc59164" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/92e1bf34-2cc9-481a-9258-8f47224479fb_b451ee65.jpg?itok=ibvZrMst&amp;v=1795989787" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">White House downplays Nvidia security lapses over advanced chips</span><span class="de" lang="de">Weisses Haus spielt Sicherheitslücken bei Nvidia bei fortschrittlichen Chips herunter</span></h3>
+    <p class="clamp3"><span class="en">Economic adviser Kevin Hassett on Sunday minimised the risk that Nvidia security lapses let the most advanced US chips reach the wrong hands, without confirming China has access.</span><span class="de" lang="de">Wirtschaftsberater Kevin Hassett hat am Sonntag das Risiko heruntergespielt, dass Sicherheitslücken bei Nvidia dazu geführt haben, dass die modernsten US-Chips in falsche Hände gelangten. Er bestätigte nicht, dass China Zugang hat.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-34997461c5" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/e0c05e0b-6476-47d5-b0d4-85c782f7a5cf_821f34a7.jpg?itok=ml9aegrR&amp;v=1796002404" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">UK Department for Work and Pensions confirms deliberate cyberattack</span><span class="de" lang="de">Department for Work and Pensions (DWP) in Grossbritannien bestätigt gezielten Cyberangriff</span></h3>
+    <p class="clamp3"><span class="en">The DWP confirmed a deliberate cyberattack after taking its systems offline for two days, describing an attempt to gain unauthorised access; no attack source was disclosed.</span><span class="de" lang="de">Das DWP bestätigte einen gezielten Cyberangriff, nachdem es seine Systeme zwei Tage lang vom Netz genommen hatte. Es beschrieb einen Versuch, sich unbefugten Zugang zu verschaffen. Die Quelle des Angriffs wurde nicht offengelegt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-204b3910d1" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/ba1d38ab-9a51-4160-9618-1fc793188d1b_a220498e.jpg?itok=hf-AWjZl&amp;v=1796009366" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post Business</span>
+    <h3 class="clamp3"><span class="en">China&#39;s State Council pledges market support; CSI 300 jumps 4%</span><span class="de" lang="de">China: Staatsrat verspricht Marktunterstützung, CSI 300 steigt um 4%</span></h3>
+    <p class="clamp3"><span class="en">After a meeting chaired by Premier Li Qiang, the State Council pledged to support markets and guide long-term funds into equities, lifting the CSI 300 4% in one day.</span><span class="de" lang="de">Nach einer Sitzung unter Vorsitz von Ministerpräsident Li Qiang hat der Staatsrat zugesagt, die Märkte zu stützen und langfristiges Kapital in Aktien zu lenken. Der CSI 300 legte an einem Tag um 4% zu.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">5</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-af41e584ba" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795980603_189620_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Peskov says Russia open to talks, thanks Belarus</span><span class="de" lang="de">Peskov sagt, Russland sei zu Gesprächen bereit, und dankt Belarus</span></h3>
+    <p class="clamp3"><span class="en">Kremlin spokesman Dmitry Peskov said Putin is open to negotiations and contacts with Europeans, while expressing bafflement at European positions on peace talks.</span><span class="de" lang="de">Kremlsprecher Dmitry Peskov sagte, Putin sei offen für Verhandlungen und Kontakte mit Europäern. Gleichzeitig zeigte er sich verwundert über die europäischen Positionen zu Friedensgesprächen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-846dee4a8b" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795979907_189619_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Union State SPOT export ordinance nearly ready; no advance VAT payments</span><span class="de" lang="de">Unionsstaat-Vorschrift zum SPOT-Export fast fertig; keine Mehrwertsteuer-Vorauszahlungen</span></h3>
+    <p class="clamp3"><span class="en">Dmitry Krutoi says the Belarus-Russia Union State SPOT ordinance is virtually ready, and Belarus will not prepay VAT or excise duties on exports.</span><span class="de" lang="de">Dmitry Krutoi sagt, die Vorschrift des Unionsstaats Belarus–Russland zum SPOT-System sei praktisch fertig. Belarus wird Mehrwertsteuer und Verbrauchsteuern auf Exporte nicht im Voraus bezahlen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-be7b366397" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795952564_189610_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">New frescoes found at Krevo Castle</span><span class="de" lang="de">Neue Fresken in Krevo Castle entdeckt</span></h3>
+    <p class="clamp3"><span class="en">Belarusian archaeologists and Belrestavratsiya specialists are clearing rubble from Krevo Castle&#39;s basement tier, where new frescoes have been found.</span><span class="de" lang="de">Belarussische Archäologen und Spezialisten von Belrestavratsiya räumen den Schutt im Kellergeschoss von Krevo Castle, wo neue Fresken gefunden wurden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-609523f75c" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795982797_189622_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus Horizont plant reports 20% performance gain from robots</span><span class="de" lang="de">Computerwerk Horizont in Belarus meldet 20% Leistungsplus durch Roboter</span></h3>
+    <p class="clamp3"><span class="en">Robotic assistants are now integral to production at Horizont&#39;s computer equipment plant, which reports a 20% performance increase.</span><span class="de" lang="de">Roboterassistenten sind inzwischen fester Bestandteil der Produktion im Computerwerk von Horizont, das eine Leistungssteigerung von 20% meldet.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-eb20b04583" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795981853_189621_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus and Smolensk discuss large housing construction projects</span><span class="de" lang="de">Belarus und Smolensk besprechen grosse Wohnbauprojekte</span></h3>
+    <p class="clamp3"><span class="en">Dmitry Krutoi and Smolensk Governor Vasily Anokhin discussed several large housing sites being prepared in Smolensk Oblast, Russia.</span><span class="de" lang="de">Dmitry Krutoi und der Gouverneur von Smolensk, Vasily Anokhin, besprachen mehrere grosse Wohnbauflächen, die im Gebiet Smolensk in Russland vorbereitet werden.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:37 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-11-30.html">2026-11-30</a> · <a href="2026-11-29.html">2026-11-29</a> · <a href="2026-11-28.html">2026-11-28</a> · <a href="2026-11-27.html">2026-11-27</a> · <a href="2026-11-26.html">2026-11-26</a> · <a href="2026-11-25.html">2026-11-25</a> · <a href="2026-11-24.html">2026-11-24</a> · <a href="2026-11-23.html">2026-11-23</a> · <a href="2026-11-22.html">2026-11-22</a> · <a href="2026-11-21.html">2026-11-21</a> · <a href="2026-11-20.html">2026-11-20</a> · <a href="2026-11-19.html">2026-11-19</a> · <a href="2026-11-18.html">2026-11-18</a> · <a href="2026-11-17.html">2026-11-17</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-a4e7c9a40e" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Swiss voters narrowly ease arms export restrictions in referendum</span><span class="de" lang="de">Schweizer Stimmvolk lockert Kriegsmaterial-Exporte knapp</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/b82ba49f-5e94-48b2-8d4e-1128acf9c98e_ffeecbe0.jpg?itok=bE6nS_Bk&amp;v=1796008363" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss voters narrowly approved looser rules for arms exports in a referendum on Sunday. Supporters say it protects jobs and industry, while critics say it weakens Swiss neutrality.</span><span class="de" lang="de">Das Schweizer Stimmvolk hat am Sonntag in einer Abstimmung knapp gelockerte Regeln für Waffenexporte gutgeheissen. Befürworter sagen, dies schütze Arbeitsplätze und Industrie. Kritiker sagen, es schwäche die Schweizer Neutralität.</span></p>
+    
+    <ul class="en"><li>The change passed with 54.3% of votes in favour, and turnout was 48%. It amends the War Materiel Act (Kriegsmaterialgesetz), the Swiss law that controls military exports.</li><li>Swiss President Guy Parmelin (the rotating head of the Federal Council, the Swiss government) said the government was pleased with the result.</li><li>Since Russia&#39;s full-scale invasion of Ukraine, foreign governments have repeatedly criticised Swiss export rules. The Federal Council keeps a veto on re-exports and on exports to conflict zones.</li><li>Ukraine will not benefit. The Federal Council has ruled out supplies to Ukraine via third countries such as Germany, and requires a written promise that goods will not be re-exported.</li><li>German ambassador Markus Potzel calls the result positive but says it does not solve the basic problem.</li><li>Potzel says that under NATO&#39;s Article 5 (the mutual defence clause), Germany would automatically be a party to any conflict if a NATO country were attacked.</li><li>Seco (the Swiss state secretariat for economic affairs) says Swiss weapons may be exported but must not give any military advantage in a conflict. Potzel calls this &#39;export yes, use no&#39;.</li><li>Yes campaigners included the SVP, FDP and GLP. The SP, Greens and EVP opposed the change. SCMP frames the vote as neutrality versus security and arms industry interests; SCMP&#39;s text is only a preview.</li></ul>
+    <ul class="de" lang="de"><li>Die Änderung wurde mit 54,3 Prozent Ja-Stimmen angenommen, die Stimmbeteiligung lag bei 48 Prozent. Sie betrifft das Kriegsmaterialgesetz, das Schweizer Gesetz zur Kontrolle militärischer Exporte.</li><li>Bundespräsident Guy Parmelin (der rotierende Vorsitzende des Bundesrats, der Schweizer Regierung) sagte, die Regierung sei mit dem Ergebnis zufrieden.</li><li>Seit dem vollumfänglichen Angriff Russlands auf die Ukraine haben ausländische Regierungen die Schweizer Exportregeln wiederholt kritisiert. Der Bundesrat behält ein Vetorecht bei Weiterausfuhren und bei Exporten in Konfliktgebiete.</li><li>Die Ukraine wird nicht profitieren. Der Bundesrat schliesst Lieferungen in die Ukraine über Drittstaaten wie Deutschland aus und verlangt eine schriftliche Zusicherung, dass die Güter nicht weiterexportiert werden.</li><li>Der deutsche Botschafter Markus Potzel nennt das Ergebnis positiv, sagt aber, es löse das grundlegende Problem nicht.</li><li>Potzel sagt, nach Artikel 5 der NATO (der Beistandsklausel) wäre Deutschland automatisch Partei jedes Konflikts, falls ein NATO-Land angegriffen würde.</li><li>Seco (das Staatssekretariat für Wirtschaft der Schweiz) sagt, Schweizer Waffen dürften exportiert werden, aber in einem Konflikt keinen militärischen Vorteil bringen. Potzel nennt dies «Export ja, Einsatz nein».</li><li>Für ein Ja warben SVP, FDP und GLP. SP, Grüne und EVP lehnten die Änderung ab. SCMP stellt die Abstimmung als Neutralität gegen Sicherheit und Interessen der Rüstungsindustrie dar; der Text von SCMP ist nur eine Vorschau.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Swiss arms makers may now sell more abroad, but Ukraine is excluded from the easing.</span><span class="de" lang="de">Schweizer Rüstungsfirmen dürfen nun möglicherweise mehr ins Ausland verkaufen, die Lockerung schliesst aber die Ukraine aus.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/europe/article/3376208/neutral-switzerland-narrowly-backs-easing-arms-export-rules" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/ja-zum-kriegsmaterialgesetz-deutscher-botschafter-dies-loest-das-grundproblem-nicht" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/parteien-zu-abstimmungen-verlierer-warnen-keine-carte-blanche-fuer-ausfuhr-von-waffen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ef087cd4b2" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Rejected AHV financing leaves 13th pension funding unresolved</span><span class="de" lang="de">Abgelehnte AHV-Finanzierung lässt 13. AHV-Rente ungeklärt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/4045c7.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss voters rejected raising VAT to pay for the 13th AHV pension, the Swiss state pension. The AHV still lacks a funding plan, and the government must propose a new one.</span><span class="de" lang="de">Die Schweizer Stimmberechtigten haben eine Mehrwertsteuererhöhung zur Finanzierung der 13. AHV-Rente abgelehnt. Der AHV fehlt weiterhin ein Finanzierungsplan, die Regierung muss einen neuen vorlegen.</span></p>
+    
+    <ul class="en"><li>The AHV (Alters- und Hinterlassenenversicherung, Switzerland&#39;s old-age and survivors&#39; insurance) is the country&#39;s main state pension scheme.</li><li>Voters and cantons both rejected the VAT rise. VAT (Mehrwertsteuer) is a sales tax added to most purchases. The vote needed a majority of both voters and cantons.</li><li>Voters had approved the 13th pension on 3 March 2024. The AHV fund holds 60.4 billion francs, but 2.6 million pensioners get the extra payment from December.</li><li>The extra pension costs 4 to 5 billion francs, which drains the AHV fund. The government must find new funding.</li><li>Voters&#39; top worry is the cost of living, according to the Sorgenbarometer survey. The left also found the VAT unfair to low earners, which made it hard to back.</li><li>FDP co-president Benjamin Mühlemann wants an AHV debt brake, which would adjust the retirement age if the fund drops too low. The SVP says the state has a spending problem, not a revenue problem.</li><li>SP co-president Mattea Meyer says voters rejected the VAT, not the 13th pension, which must still be financed. The Mitte says a retirement age rise of about two years is likely; it opposes this.</li><li>Federal Councillor Elisabeth Baume-Schneider will re-examine options, and parliament will discuss them again next year. Experts say a fix could take years, while the fund shrinks each year.</li></ul>
+    <ul class="de" lang="de"><li>Die AHV (Alters- und Hinterlassenenversicherung, die Schweizer Alters- und Hinterlassenenversicherung) ist das wichtigste staatliche Rentensystem des Landes.</li><li>Stimmvolk und Kantone lehnten die Mehrwertsteuererhöhung ab. Die Mehrwertsteuer ist eine Umsatzsteuer, die auf die meisten Käufe erhoben wird. Die Vorlage brauchte die Mehrheit der Stimmenden und der Kantone.</li><li>Das Stimmvolk hatte die 13. Rente am 3. März 2024 angenommen. Der AHV-Fonds hält 60,4 Milliarden Franken, doch 2,6 Millionen Rentnerinnen und Rentner erhalten die Zusatzzahlung ab Dezember.</li><li>Die zusätzliche Rente kostet 4 bis 5 Milliarden Franken und zehrt am AHV-Fonds. Die Regierung muss neue Finanzierungsquellen finden.</li><li>Die grösste Sorge der Stimmenden sind laut der Umfrage Sorgenbarometer die Lebenshaltungskosten. Die Linke fand die Mehrwertsteuer zudem unfair für Geringverdienende, was die Unterstützung erschwerte.</li><li>FDP-Co-Präsident Benjamin Mühlemann will eine AHV-Schuldenbremse, die das Rentenalter anpassen würde, falls der Fonds zu tief sinkt. Die SVP sagt, der Staat habe ein Ausgabenproblem, kein Einnahmenproblem.</li><li>SP-Co-Präsidentin Mattea Meyer sagt, das Stimmvolk habe die Mehrwertsteuer abgelehnt, nicht die 13. Rente, die weiterhin finanziert werden muss. Die Mitte sagt, eine Erhöhung des Rentenalters um rund zwei Jahre sei wahrscheinlich; sie lehnt dies ab.</li><li>Bundesrätin Elisabeth Baume-Schneider wird Optionen erneut prüfen, und das Parlament wird sie nächstes Jahr wieder beraten. Experten sagen, eine Lösung könnte Jahre dauern, während der Fonds jedes Jahr schrumpft.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The state pension fund will shrink while parties disagree on how to pay for it.</span><span class="de" lang="de">Der AHV-Fonds wird schrumpfen, während sich die Parteien uneinig sind, wie er finanziert werden soll.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/abstimmungssonntag-das-nein-loest-das-finanzierungsproblem-der-ahv-nicht" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/abstimmungssonntag-finanzierung-der-13-ahv-rente-abgelehnt-die-reaktionen" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/nein-zu-hoeherer-mehrwertsteuer-die-schwierige-suche-nach-einem-ahv-kompromiss" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/dialog/stimmen-aus-der-community-das-sagt-die-srf-community-zur-ablehnung-der-ahv-finanzierung" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-8355c1baa0" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Spain&#39;s Sánchez ousted as right-wing bloc wins snap election</span><span class="de" lang="de">Spaniens Sánchez verdrängt, rechter Block gewinnt vorgezogene Wahl</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/16bcba8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Spain&#39;s conservative People&#39;s Party (PP) and the right-wing populist Vox won a snap election. Socialist Prime Minister Pedro Sánchez effectively lost power after 8.5 years.</span><span class="de" lang="de">Spaniens konservative Volkspartei (PP) und die rechtspopulistische Vox haben eine vorgezogene Wahl gewonnen. Der sozialistische Ministerpräsident Pedro Sánchez hat nach 8,5 Jahren faktisch die Macht verloren.</span></p>
+    
+    <ul class="en"><li>Sánchez called the early vote after two housing decrees failed in parliament. The vote was due next summer. Turnout was nearly 80%, the highest since democracy returned after Franco.</li><li>PP and Vox together win 184 seats according to SRF, or 186 per the Interior Ministry, according to Handelsblatt. A majority needs 176 seats.</li><li>PP alone won 132 seats with 33% of the vote. Sánchez&#39;s Socialists (PSOE) fell to 116 seats, five fewer than before.</li><li>PP leader Alberto Núñez Feijóo, 65, must agree details with Vox leader Santiago Abascal before parliament elects him prime minister. Sources call that deal a formality.</li><li>Vox wants closed borders, deportations and &#39;remigration&#39;, and Spanish preference for welfare. It denies climate change and plays down Franco&#39;s dictatorship.</li><li>Rents and home prices have risen faster than wages. The population grew by about 1.6 million to nearly 50 million since July 2023, but only about 330,000 homes were built.</li><li>Feijóo promises one million new homes, middle-class tax cuts and keeping nuclear power. Sánchez proposed social housing, rent freezes in tight markets and higher taxes on big landlords.</li><li>Donald Trump said Sánchez &#39;deserves to lose&#39;. Sánchez had refused Trump&#39;s demand for 5% defence spending. The PP has no firewall against Vox, unlike Germany&#39;s CDU/CSU toward the AfD.</li></ul>
+    <ul class="de" lang="de"><li>Sánchez setzte die vorgezogene Wahl an, nachdem zwei Wohnungsdekrete im Parlament gescheitert waren. Die Wahl war für nächsten Sommer vorgesehen. Die Stimmbeteiligung lag bei fast 80 Prozent, der höchste Wert seit der Rückkehr der Demokratie nach Franco.</li><li>Laut SRF gewinnen PP und Vox zusammen 184 Sitze, laut Innenministerium 186, so Handelsblatt. Für eine Mehrheit braucht es 176 Sitze.</li><li>Die PP allein gewann 132 Sitze mit 33 Prozent der Stimmen. Die Sozialisten (PSOE) von Sánchez fielen auf 116 Sitze, fünf weniger als zuvor.</li><li>PP-Chef Alberto Núñez Feijóo, 65, muss Details mit Vox-Chef Santiago Abascal abstimmen, bevor das Parlament ihn zum Ministerpräsidenten wählt. Quellen bezeichnen diese Einigung als Formalität.</li><li>Vox will geschlossene Grenzen, Abschiebungen und «Remigration» sowie einen spanischen Vorrang bei Sozialleistungen. Die Partei leugnet den Klimawandel und verharmlost die Franco-Diktatur.</li><li>Die Mieten und Immobilienpreise sind schneller gestiegen als die Löhne. Die Bevölkerung wuchs seit Juli 2023 um rund 1,6 Millionen auf knapp 50 Millionen, doch wurden nur rund 330&#39;000 Wohnungen gebaut.</li><li>Feijóo verspricht eine Million neue Wohnungen, Steuersenkungen für den Mittelstand und den Erhalt der Atomkraft. Sánchez schlug Sozialwohnungen, Mietpreisstopps in angespannten Märkten und höhere Steuern für grosse Vermieter vor.</li><li>Donald Trump sagte, Sánchez «verdiene es, zu verlieren». Sánchez hatte Trumps Forderung nach 5 Prozent Verteidigungsausgaben abgelehnt. Die PP hat keine Brandmauer gegen Vox, anders als CDU/CSU gegenüber der AfD in Deutschland.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Vox could join government for the first time since Franco, which may shift EU politics.</span><span class="de" lang="de">Vox könnte erstmals seit Franco in die Regierung einziehen, was die Politik in der EU verschieben könnte.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/rechtsruck-in-spanien-sozialist-pedro-sanchez-abgewaehlt" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.handelsblatt.com/politik/international/vorgezogene-parlamentswahl-spaniens-rechte-feiert-ende-der-aera-von-sozialist-sanchez/100273588.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/neuwahl-das-sind-die-fuenf-lehren-aus-der-wahl-in-spanien/100272721.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/parlament-rechtsbuendnis-gewinnt-wahl-in-spanien-sanchez-abgewaehlt/100273494.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/parlamentswahlen-rechtsruck-in-spanien-konservative-und-vox-vor-regierungsmehrheit/100273445.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/china/diplomacy/article/3376216/will-china-lose-key-european-backer-spain-swings-right" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d192224404" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">US military destroys Iranian sea drone in Strait of Hormuz</span><span class="de" lang="de">US-Militär zerstört iranische Seedrohne in der Strait of Hormuz</span></h2>
+    <img src="https://images.handelsblatt.com/uE6GrWMhAOKr/cover/900/506/0/0/105/106/0.5/0.5/strasse-von-hormus.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The US military destroyed an Iranian sea drone in the Strait of Hormuz, according to a Handelsblatt live blog. The blog covers the Iran war and several other developments.</span><span class="de" lang="de">Das US-Militär hat laut einem Live-Blog von Handelsblatt eine iranische Seedrohne in der Strait of Hormuz zerstört. Der Blog behandelt den Iran-Krieg und mehrere weitere Entwicklungen.</span></p>
+    
+    <ul class="en"><li>The Strait of Hormuz is a narrow sea passage between Iran and Oman, through which much of the world&#39;s oil is shipped.</li><li>Talks between Israeli politician Eisenkot and Prime Minister Benjamin Netanyahu were broken off.</li><li>Israel approved a test deployment of an international force in Gaza.</li><li>A UN mission is leaving Lebanon.</li><li>Only the headlines were readable. The details behind each item are not available.</li></ul>
+    <ul class="de" lang="de"><li>Die Strait of Hormuz ist eine enge Meerespassage zwischen Iran und Oman, über die ein grosser Teil des weltweiten Erdöls verschifft wird.</li><li>Die Gespräche zwischen dem israelischen Politiker Eisenkot und Ministerpräsident Benjamin Netanyahu wurden abgebrochen.</li><li>Israel hat einen Testeinsatz einer internationalen Truppe im Gazastreifen genehmigt.</li><li>Eine UN-Mission verlässt den Libanon.</li><li>Nur die Schlagzeilen waren lesbar. Die Details zu den einzelnen Meldungen sind nicht verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Shipping in the Strait of Hormuz affects global oil supply and prices.</span><span class="de" lang="de">Der Schiffsverkehr in der Strait of Hormuz beeinflusst das globale Ölangebot und die Ölpreise.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/iran-krieg-us-militaer-zerstoert-iranische-seedrohne-in-der-strasse-von-hormus/100136895.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-8686710a3f" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">OPEC+ weighs keeping output targets unchanged for Q1</span><span class="de" lang="de">OPEC+ erwägt, Förderziele für das erste Quartal unverändert zu lassen</span></h2>
+    <img src="https://images.handelsblatt.com/tfsJ0wuLbDfN/cover/900/506/0/0/353/220/0.5/0.5/file-photo-a-worker-checks-equipment-at-the-rumaila-oil-field-as-the-country-cuts-nearly-1.5-milli.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">OPEC+ failed to agree on oil output policy for 2027 on Sunday. Current production targets stay in place for now.</span><span class="de" lang="de">Die OPEC+ konnte sich am Sonntag nicht auf eine Ölfördermengenpolitik für 2027 einigen. Die aktuellen Förderziele bleiben vorerst bestehen.</span></p>
+    
+    <ul class="en"><li>OPEC+ is the oil group of OPEC members plus allies such as Russia. A barrel is about 159 litres.</li><li>Iraq objected to a review of production capacity, which was meant to set new output quotas.</li><li>According to Algeria, targets stay unchanged. Delegates say they run until the first quarter of 2027.</li><li>The official OPEC statement gave no quotas. Seven members that raised output monthly in 2026 are still consulting.</li><li>Those seven had reversed two rounds of output cuts by September. A third cut of 2 million barrels per day, from 2022, still applies.</li><li>The capacity review was postponed. New targets now come in June 2027, or earlier depending on the market.</li><li>Insiders said the review put Iraq&#39;s capacity at 4.9 million barrels per day. Iraq and Kazakhstan say their figures are too low and have challenged them.</li><li>The article says the Iran war and US pressure are widening the rifts. It does not say how the third cut&#39;s oil will return to the market.</li></ul>
+    <ul class="de" lang="de"><li>OPEC+ ist die Ölgruppe aus OPEC-Mitgliedern und Verbündeten wie Russland. Ein Barrel entspricht etwa 159 Litern.</li><li>Irak lehnte eine Überprüfung der Förderkapazitäten ab, die neue Fördermengenquoten festlegen sollte.</li><li>Laut Algerien bleiben die Ziele unverändert. Delegierte sagen, sie gelten bis zum ersten Quartal 2027.</li><li>Die offizielle Erklärung der OPEC enthielt keine Quoten. Sieben Mitglieder, die 2026 monatlich die Förderung erhöhten, befragen weiterhin ihre Partner.</li><li>Diese sieben hatten bis September zwei Kürzungsrunden rückgängig gemacht. Eine dritte Kürzung um 2 Millionen Fass pro Tag aus dem Jahr 2022 gilt weiterhin.</li><li>Die Überprüfung der Kapazitäten wurde verschoben. Neue Ziele kommen nun im Juni 2027 oder früher, je nach Marktlage.</li><li>Insider sagten, die Überprüfung beziffere die Kapazität des Irak auf 4,9 Millionen Fass pro Tag. Irak und Kasachstan halten ihre Zahlen für zu tief und haben sie angefochten.</li><li>Der Artikel sagt, der Iran-Krieg und der Druck der USA vertiefen die Differenzen. Er sagt nicht, wie das Öl der dritten Kürzung wieder auf den Markt kommt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Oil supply decisions affect fuel prices, and the split adds uncertainty about future supply.</span><span class="de" lang="de">Entscheide über das Ölangebot beeinflussen die Treibstoffpreise, und die Spaltung erhöht die Unsicherheit über die künftige Versorgung.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/oel-opec-plus-will-foerderziele-im-ersten-quartal-unveraendert-lassen/100273527.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4bcc3ed70b" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">China&#39;s industry weakens again; PMI stays below growth threshold</span><span class="de" lang="de">Chinas Industrie schwächelt erneut; PMI bleibt unter der Wachstumsschwelle</span></h2>
+    <img src="https://images.handelsblatt.com/5n0IPR6tng8h/cover/900/506/0/0/46/45/0.5/0.5/industrie-in-china.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">China&#39;s factory activity shrank again in November, though only slightly. The official manufacturing index rose to 49.4 from 49.3.</span><span class="de" lang="de">Die Fabrikaktivität in China ist im November erneut geschrumpft, wenn auch nur leicht. Der offizielle Industrieindex stieg auf 49,4 von 49,3.</span></p>
+    
+    <ul class="en"><li>The purchasing managers&#39; index (PMI) is a monthly survey of firms. Above 50 means growth, below 50 means shrinking.</li><li>The National Statistics Bureau published the figure on Monday. Reuters analysts had expected exactly this value.</li><li>This is the fourth drop in five months, according to the article.</li><li>Weak domestic demand and high production costs hurt companies.</li><li>The sub-indexes for new orders and export orders fell for a second month in a row.</li><li>The services and construction index stayed at 49.7. The combined index rose to 50.0 from 49.7.</li><li>Strong foreign demand for electronics and cars supports the economy. It barely offsets weak spending at home.</li></ul>
+    <ul class="de" lang="de"><li>Der Einkaufsmanagerindex (PMI) ist eine monatliche Umfrage unter Unternehmen. Werte über 50 bedeuten Wachstum, Werte unter 50 Schrumpfung.</li><li>Das Statistikamt (National Statistics Bureau) veröffentlichte die Zahl am Montag. Reuters-Analysten hatten genau diesen Wert erwartet.</li><li>Laut dem Artikel ist dies der vierte Rückgang in fünf Monaten.</li><li>Schwache Inlandnachfrage und hohe Produktionskosten belasten die Unternehmen.</li><li>Die Teilindizes für Neuaufträge und Exportaufträge sind zum zweiten Mal in Folge gefallen.</li><li>Der Index für Dienstleistungen und Bau blieb bei 49,7. Der Gesamtindex stieg auf 50,0 von 49,7.</li><li>Starke ausländische Nachfrage nach Elektronik und Autos stützt die Wirtschaft. Sie gleicht die schwache Konsumnachfrage im Inland kaum aus.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">China is the world&#39;s second-largest economy, so its slowdown affects global trade and demand.</span><span class="de" lang="de">China ist die zweitgrösste Volkswirtschaft der Welt, daher wirkt sich ihre Abschwächung auf den globalen Handel und die Nachfrage aus.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/konjunktur/asien-chinas-industrie-schwaechelt-erneut/100273601.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d593aacf2f" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Fraunhofer: combustion phase-out proposals could mean far fewer EVs</span><span class="de" lang="de">Fraunhofer: Pläne zum Verbrenner-Aus könnten viel weniger E-Autos bedeuten</span></h2>
+    <img src="https://images.handelsblatt.com/LIEejN4YdV9n/cover/900/506/0/0/107/106/0.5/0.5/parkplatz-fuer-elektroauto.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Fraunhofer researchers modelled how EU plans to loosen the 2035 petrol and diesel car ban could affect electric car sales. In the worst case, the electric share in 2035 could be 30% lower.</span><span class="de" lang="de">Forschende des Fraunhofer-Instituts haben modelliert, wie sich EU-Pläne zur Lockerung des Verbrenner-Verbots ab 2035 auf den Verkauf von Elektroautos auswirken könnten. Im schlimmsten Fall könnte der Elektro-Anteil 2035 um 30% tiefer liegen.</span></p>
+    
+    <ul class="en"><li>Fraunhofer ISI is a German research institute. It ran the models for e-mobility Europe, with input from Transport &amp; Environment.</li><li>Under current law, all new cars sold in 2035 must be electric. The EU Commission now proposes loosening this.</li><li>Under the Commission&#39;s proposal, the electric share would be between about 89% and just over 95%. It depends on the plug-in hybrid market.</li><li>Biofuel-only combustion cars, called VEEFs, play no role in that proposal. Biofuels and EU-made green steel would count instead.</li><li>A compromise backed by large European Parliament groups treats biofuel-only cars as CO2-neutral, like electric cars. The electric share could then fall to just under 70% in 2035.</li><li>Biofuel supply is limited, so these cars could cover only 7.5% to 10.5% of the fleet. The exact share depends on plug-in hybrid numbers.</li><li>Researcher Peter Hachenberger says market uptake, fuel supply and fuel prices are all uncertain. He would buy an electric car himself, not a biofuel car.</li></ul>
+    <ul class="de" lang="de"><li>Das Fraunhofer ISI ist ein deutsches Forschungsinstitut. Es hat die Modelle für e-mobility Europe berechnet, mit Angaben von Transport &amp; Environment.</li><li>Nach geltendem Recht müssen ab 2035 alle neu verkauften Autos elektrisch sein. Die EU-Kommission schlägt nun vor, dies zu lockern.</li><li>Gemäss dem Vorschlag der Kommission läge der Elektro-Anteil zwischen rund 89% und knapp über 95%. Das hängt vom Markt für Plug-in-Hybride ab.</li><li>Reine Biokraftstoff-Verbrenner, sogenannte VEEFs, spielen in diesem Vorschlag keine Rolle. Stattdessen würden Biokraftstoffe und in der EU hergestellter grüner Stahl anerkannt.</li><li>Ein Kompromiss, der von grossen Fraktionen des Europäischen Parlaments unterstützt wird, behandelt reine Biokraftstoff-Autos als CO2-neutral, wie Elektroautos. Der Elektro-Anteil könnte dann 2035 auf knapp unter 70% sinken.</li><li>Das Angebot an Biokraftstoffen ist begrenzt, daher könnten diese Autos nur 7,5% bis 10,5% der Flotte abdecken. Der genaue Anteil hängt von den Zahlen der Plug-in-Hybride ab.</li><li>Forscher Peter Hachenberger sagt, Marktakzeptanz, Treibstoffversorgung und Treibstoffpreise seien alle unsicher. Er würde selbst ein Elektroauto kaufen, kein Biokraftstoff-Auto.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The rules decide which new cars Europeans can buy from 2035 and how fast electric cars grow.</span><span class="de" lang="de">Die Regeln entscheiden, welche Neuwagen Europäer ab 2035 kaufen können und wie schnell Elektroautos wachsen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/fraunhofer-institut-was-die-vorschlaege-zum-verbrenner-aus-fuer-e-autos-bedeutet/100273598.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f5c8888ed9" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Rome courts German stake in GCAP fighter jet project</span><span class="de" lang="de">Rom wirbt um deutsche Beteiligung am Kampfjet-Projekt GCAP</span></h2>
+    <img src="https://images.handelsblatt.com/wTUOzEEXZBGd/cover/900/506/0/0/124/123/0.5/0.5/r-l-friedrich-merz-cdu-bundeskanzler-und-giorgia-meloni-ministerpraesidentin-von-italien-aufgeno.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">German Chancellor Friedrich Merz starts a state visit to Italy on Monday. Italy is pressing Germany to join its fighter jet project.</span><span class="de" lang="de">Bundeskanzler Friedrich Merz beginnt am Montag einen Staatsbesuch in Italien. Italien drängt Deutschland, sich an seinem Kampfjet-Projekt zu beteiligen.</span></p>
+    
+    <ul class="en"><li>Merz (CDU, the Christian Democratic Union) first has a private audience with Pope Leo XIV at the Vatican.</li><li>He then meets Prime Minister Giorgia Meloni in Rome for private talks on several pending issues.</li><li>Their last one-on-one meeting took place at the start of this year, at German-Italian government talks in Rome.</li><li>The project is GCAP (Global Combat Air Programme), a next-generation fighter jet built by the UK, Japan and Italy.</li><li>Germany needs new partners after FCAS, its joint fighter project with France and Spain, failed.</li><li>Italy has stepped up its efforts. Merz and his advisers believe the UK and Japan are open to Germany joining, if it causes no delays.</li><li>The article reports concrete concerns in Germany, especially from industry, but does not say what they are.</li></ul>
+    <ul class="de" lang="de"><li>Merz (CDU, Christlich Demokratische Union) hat zuerst eine Privataudienz bei Papst Leo XIV. im Vatikan.</li><li>Danach trifft er Ministerpräsidentin Giorgia Meloni in Rom zu vertraulichen Gesprächen über mehrere offene Fragen.</li><li>Ihr letztes Treffen unter vier Augen fand zu Beginn dieses Jahres statt, bei den deutsch-italienischen Regierungskonsultationen in Rom.</li><li>Das Projekt ist GCAP (Global Combat Air Programme), ein Kampfflugzeug der nächsten Generation, das von Grossbritannien, Japan und Italien gebaut wird.</li><li>Deutschland braucht neue Partner, nachdem FCAS, das gemeinsame Kampfjet-Projekt mit Frankreich und Spanien, gescheitert ist.</li><li>Italien hat seine Bemühungen verstärkt. Merz und seine Berater glauben, dass Grossbritannien und Japan offen für einen Beitritt Deutschlands sind, sofern es zu keinen Verzögerungen kommt.</li><li>Der Artikel berichtet von konkreten Bedenken in Deutschland, vor allem aus der Industrie, nennt aber nicht, worum es dabei geht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Germany&#39;s choice of partner shapes its future fighter jet and its defence industry.</span><span class="de" lang="de">Die Wahl des Partners prägt Deutschlands künftigen Kampfjet und seine Verteidigungsindustrie.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/italien-rom-wirbt-intensiv-um-deutsche-beteiligung-an-kampfjet-projekt/100272781.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-cb9c72bbed" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Economists warn DAX executives against engaging with AfD</span><span class="de" lang="de">Ökonomen warnen DAX-Manager vor Nähe zur AfD</span></h2>
+    <img src="https://images.handelsblatt.com/O7lMM-bnwFLO/cover/900/506/0/0/47/478/0.5/0.5/archiv-06.09.2021-berlin-marcel-fratzscher-praesident-des-deutschen-instituts-fuer-wirtschaftsfor.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">German economists warn DAX company bosses against getting close to the AfD (Alternative für Deutschland, a right-wing party). The warning follows AfD leader Tino Chrupalla saying he held confidential meetings with DAX board members.</span><span class="de" lang="de">Deutsche Ökonomen warnen DAX-Konzernchefs davor, sich der AfD (Alternative für Deutschland, eine rechtsgerichtete Partei) anzunähern. Die Warnung folgt auf die Aussage von AfD-Chef Tino Chrupalla, er habe vertrauliche Treffen mit DAX-Vorstandsmitgliedern abgehalten.</span></p>
+    
+    <ul class="en"><li>The DAX is Germany&#39;s main stock index, tracking its 40 largest listed companies.</li><li>Handelsblatt reports that economists urge executives to keep their distance from the AfD.</li><li>The headline calls the AfD “Gift für die deutsche Wirtschaft”, German for “poison for the German economy”.</li><li>Only a short teaser was readable, so the names, dates and details of the warnings are unknown.</li></ul>
+    <ul class="de" lang="de"><li>Der DAX ist der wichtigste Aktienindex Deutschlands und bildet die 40 grössten börsenkotierten Unternehmen ab.</li><li>Das Handelsblatt berichtet, dass Ökonomen die Manager auffordern, Abstand zur AfD zu halten.</li><li>Die Schlagzeile nennt die AfD «Gift für die deutsche Wirtschaft».</li><li>Nur ein kurzer Teaser war lesbar, daher sind die Namen, Daten und Details der Warnungen unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/afd-oekonomen-warnen-dax-chefs-vor-annaeherung-an-die-afd/100273561.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-325ef32e77" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Blocher&#39;s SVP Backs Schnegg for Federal Council Seat</span><span class="de" lang="de">Blochers SVP unterstützt Schnegg für den Bundesratssitz</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-08.16.06.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The SVP, Switzerland&#39;s biggest party, has nominated two candidates for a seat in the seven-member Federal Council (the Swiss government). Party elder Christoph Blocher and others openly question the choice, and Parliament votes on 9 December.</span><span class="de" lang="de">Die SVP, die grösste Partei der Schweiz, hat zwei Kandidaten für einen Sitz im siebenköpfigen Bundesrat (der Schweizer Regierung) nominiert. Parteivater Christoph Blocher und andere stellen die Wahl offen infrage. Das Parlament stimmt am 9. Dezember ab.</span></p>
+    
+    <ul class="en"><li>The seat belongs to Guy Parmelin, who is leaving. The official ticket is Thomas Aeschi, the SVP group leader, and Michael Graber from Valais, both National Councillors (members of the lower house).</li><li>Blocher, a billionaire and the party&#39;s elder statesman, called the ticket a “Betriebsunfall”, a mishap. He wants Bern government councillor Pierre Alain Schnegg as a “spoiler” candidate to disrupt the pair.</li><li>Roger Köppel, a former SVP National Councillor and editor of the Weltwoche magazine, also wants Schnegg. He calls the ticket “fake”. Inside Paradeplatz adds that he would also back Ticino&#39;s Marco Chiesa.</li><li>Inside Paradeplatz reports that Blocher said on his TV channel Teleblocher that Céline Amaudruz cannot do the job. Amaudruz is an SVP vice president from French-speaking Switzerland (Romandie).</li><li>Köppel warns that a wild run by Amaudruz would bring her expulsion and anger in Romandie. SVP rules expel any member who runs outside the ticket, a rule introduced 19 years ago.</li><li>Party president Marcel Dettling says the ticket came from a regular, binding process. The party&#39;s leadership committee meets Monday on voting outside the ticket. Thomas de Courten and Martin Haab, both SVP National Councillors, say Blocher should stay out.</li><li>Graber keeps his candidacy and accepts Blocher&#39;s view. He admits he “behaved wrongly” in a June 2024 scuffle with Federal Palace police, shown in newly surfaced videos.</li><li>Other parties are watching. FDP co-president Susanne Vincenz-Stauffacher wants a hearing of three candidates if Schnegg joins the ticket. SP Council of States member Franziska Roth reads Blocher&#39;s remarks as an invitation to vote outside the ticket.</li></ul>
+    <ul class="de" lang="de"><li>Der Sitz gehört Guy Parmelin, der zurücktritt. Das offizielle Ticket bilden Thomas Aeschi, der Fraktionschef der SVP, und Michael Graber aus dem Wallis, beide Nationalräte (Mitglieder der unteren Kammer).</li><li>Blocher, Milliardär und Elder Statesman der Partei, nannte das Ticket einen «Betriebsunfall». Er will den Berner Regierungsrat Pierre Alain Schnegg als «Spoiler»-Kandidaten, um das Duo zu stören.</li><li>Roger Köppel, ehemaliger SVP-Nationalrat und Chefredaktor der Weltwoche, will ebenfalls Schnegg. Er nennt das Ticket «fake». Inside Paradeplatz ergänzt, dass er auch den Tessiner Marco Chiesa unterstützen würde.</li><li>Inside Paradeplatz berichtet, dass Blocher auf seinem TV-Sender Teleblocher gesagt habe, Céline Amaudruz könne das Amt nicht ausüben. Amaudruz ist SVP-Vizepräsidentin aus der Romandie.</li><li>Köppel warnt, dass eine eigenmächtige Kandidatur von Amaudruz ihren Ausschluss und Wut in der Romandie zur Folge hätte. Die Parteiregeln schliessen jedes Mitglied aus, das ausserhalb des Tickets kandidiert. Diese Regel wurde vor 19 Jahren eingeführt.</li><li>Parteipräsident Marcel Dettling sagt, das Ticket sei in einem regulären, verbindlichen Verfahren zustande gekommen. Die Parteileitung trifft sich am Montag zur Frage, ob ausserhalb des Tickets gewählt werden darf. Thomas de Courten und Martin Haab, beide SVP-Nationalräte, sagen, Blocher solle sich heraushalten.</li><li>Graber hält an seiner Kandidatur fest und stimmt Blochers Sicht zu. Er gibt zu, dass er sich im Juni 2024 bei einem Gerangel mit der Bundespolizei «falsch verhalten» habe, wie neu aufgetauchte Videos zeigen.</li><li>Auch andere Parteien beobachten die Lage. FDP-Co-Präsidentin Susanne Vincenz-Stauffacher will eine Anhörung der drei Kandidaten, falls Schnegg ins Ticket aufgenommen wird. SP-Ständerätin Franziska Roth liest Blochers Aussagen als Einladung, ausserhalb des Tickets zu wählen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The vote fills a seat in the national government and exposes deep splits inside the SVP.</span><span class="de" lang="de">Die Wahl besetzt einen Sitz in der Landesregierung und legt tiefe Gräben innerhalb der SVP offen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/11/29/koeppel-im-overdrive-weg-mit-svp-hooligans/" target="_blank" rel="noopener">Inside Paradeplatz</a> · <a href="https://www.srf.ch/news/schweiz/unruhe-vor-bundesratswahl-er-hat-seinen-dienst-getan-kritik-an-blocher-innerhalb-der-svp" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-dc1bbcb6a6" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Asmallworld Chairman Michael Manz Resigns Abruptly</span><span class="de" lang="de">Asmallworld-Verwaltungsratspräsident Michael Manz tritt überraschend zurück</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-13.17.32.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Michael “Mischa” Manz has resigned as chairman of Asmallworld, a Swiss luxury travel platform for the very wealthy. He cited personal reasons, and his family says health problems are behind the decision.</span><span class="de" lang="de">Michael «Mischa» Manz ist als Präsident von Asmallworld zurückgetreten, einer Schweizer Luxusreise-Plattform für sehr Vermögende. Er nannte persönliche Gründe, und seine Familie sagt, dass gesundheitliche Probleme hinter dem Entscheid stehen.</span></p>
+    
+    <ul class="en"><li>Manz resigned on 19 November, effective immediately. He had chaired the board since April 2020.</li><li>Asmallworld was founded in 2004 and listed on the stock exchange in 2018. Its share fell from an opening price of CHF 12.40 to CHF 1.13 last week (CHF is the Swiss franc).</li><li>The family says Manz has had health problems for years and needs medical tests. The article says this is the main reason for his exit.</li><li>Manz and his twin brother Alexander founded the consultancy Swiss Hospitality &amp; Partners in 2009. Their mother, Ljuba Manz, runs Manz Privacy Hotels, including Hotel St. Gotthard on Zurich&#39;s Bahnhofstrasse.</li><li>Asmallworld was founded by Patrick Liotard-Vogt, who is listed among Switzerland&#39;s 300 richest by the Bilanz business magazine. Inside Paradeplatz reports that his ties with the Manz family have cooled. This is reported, not confirmed.</li><li>Liotard-Vogt lives in Dubai and is married to Kathrine Fredriksen, daughter of billionaire John Fredriksen (estimated fortune CHF 20.5 billion). Tabloids often call him a “Nestlé heir”, which the article does not confirm.</li><li>An extraordinary general meeting, a special shareholder meeting, is set for 11 January. More details are expected then.</li></ul>
+    <ul class="de" lang="de"><li>Manz ist am 19. November mit sofortiger Wirkung zurückgetreten. Er hatte den Verwaltungsrat seit April 2020 präsidiert.</li><li>Asmallworld wurde 2004 gegründet und 2018 an der Börse kotiert. Die Aktie fiel letzte Woche von einem Eröffnungskurs von CHF 12.40 auf CHF 1.13 (CHF ist der Schweizer Franken).</li><li>Die Familie sagt, Manz leide seit Jahren an gesundheitlichen Problemen und brauche medizinische Abklärungen. Laut Artikel ist dies der Hauptgrund für seinen Abgang.</li><li>Manz und sein Zwillingsbruder Alexander gründeten 2009 die Beratungsfirma Swiss Hospitality &amp; Partners. Ihre Mutter, Ljuba Manz, führt Manz Privacy Hotels, darunter das Hotel St. Gotthard an der Zürcher Bahnhofstrasse.</li><li>Asmallworld wurde von Patrick Liotard-Vogt gegründet, der laut dem Wirtschaftsmagazin Bilanz zu den 300 Reichsten der Schweiz gehört. Inside Paradeplatz berichtet, dass seine Beziehungen zur Familie Manz abgekühlt seien. Dies ist berichtet, aber nicht bestätigt.</li><li>Liotard-Vogt lebt in Dubai und ist mit Kathrine Fredriksen verheiratet, der Tochter des Milliardärs John Fredriksen (geschätztes Vermögen CHF 20,5 Milliarden). Boulevardmedien bezeichnen ihn oft als «Nestlé-Erben», was der Artikel nicht bestätigt.</li><li>Eine ausserordentliche Generalversammlung, also eine besondere Aktionärsversammlung, ist für den 11. Januar angesetzt. Weitere Details werden dann erwartet.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/11/29/sproessling-von-hotel-queen-kehrt-liotard-vogt-den-ruecken/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e99016d983" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Zumikon Cuts Tax Rate to 70%; Reading Support Delayed</span><span class="de" lang="de">Zumikon senkt Steuerfuss auf 70%; Leseförderung verzögert sich</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/11/Bildschirmfoto-2026-11-29-um-06.35.28-1024x447.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Zumikon, a wealthy town on Lake Zurich&#39;s Gold Coast, kept its tax rate at 70% and rejected a cut to 69%. Voters also limited a new reading and spelling job in schools to five years.</span><span class="de" lang="de">Zumikon, eine wohlhabende Gemeinde an der Goldküste am Zürichsee, hielt den Steuerfuss bei 70% und lehnte eine Senkung auf 69% ab. Die Stimmberechtigten begrenzten zudem eine neue Stelle für Lese- und Rechtschreibförderung an Schulen auf fünf Jahre.</span></p>
+    
+    <ul class="en"><li>Over 300 voters attended the annual budget meeting, probably the last time in the community hall. Part of the village square will become a building site during renovation.</li><li>The tax rate (Steuerfuss, a percentage of the canton&#39;s base tax) stays at 70%. The audit committee&#39;s proposal to cut it from 71% to 69% failed clearly.</li><li>Finance chief André Hartmann (SVP) confirmed a surplus this year. Budget deviation is over CHF 5 million. Officials hinted the rate could fall into the 60s once accounts allow.</li><li>Voters rejected more funding for clubs and domestic aid. They also rejected bringing back foreign aid.</li><li>Voters slowed the school board&#39;s and council&#39;s plan for reading and spelling support. They approved a 65% part-time job, but only for five years, after which voters will decide again.</li><li>A pilot will give each kindergarten and first-grade child up to 10 minutes of one-to-one support. School president Laetitia Dahl-Bünger called it a fivefold “win situation”, but voters doubted this. Results need longer confirmation.</li><li>The article links the debate to the national curriculum Lehrplan 21 and to PISA, the international school test. Both sources show concerns about weak basic skills, but people read them differently. Other towns may watch Zumikon&#39;s decision.</li></ul>
+    <ul class="de" lang="de"><li>Über 300 Stimmberechtigte besuchten die jährliche Budgetgemeinde, wohl das letzte Mal im Gemeindesaal. Ein Teil des Dorfplatzes wird während der Renovation zur Baustelle.</li><li>Der Steuerfuss (ein Prozentsatz der kantonalen Basissteuer) bleibt bei 70%. Der Antrag der Rechnungsprüfungskommission, ihn von 71% auf 69% zu senken, scheiterte deutlich.</li><li>Finanzvorstand André Hartmann (SVP) bestätigte einen Überschuss in diesem Jahr. Die Budgetabweichung beträgt über CHF 5 Millionen. Die Behörden deuteten an, dass der Steuerfuss in die 60er-Prozente sinken könnte, sobald die Rechnung es erlaubt.</li><li>Die Stimmberechtigten lehnten mehr Geld für Vereine und die Unterstützung im Inland ab. Auch die Wiedereinführung der Auslandhilfe wurde abgelehnt.</li><li>Die Stimmberechtigten verlangsamten den Plan von Schulpflege und Gemeinderat für Lese- und Rechtschreibförderung. Sie genehmigten eine Teilzeitstelle mit 65%, aber nur für fünf Jahre; danach entscheiden die Stimmberechtigten erneut.</li><li>Ein Pilotprojekt soll jedem Kindergarten- und Erstklässler bis zu 10 Minuten Einzelförderung ermöglichen. Schulpräsidentin Laetitia Dahl-Bünger sprach von einer fünffachen «Win-win-Situation», doch die Stimmberechtigten zweifelten daran. Die Ergebnisse brauchen eine längere Bestätigung.</li><li>Der Artikel verbindet die Debatte mit dem Lehrplan 21 und mit PISA, dem internationalen Schultest. Beide Quellen zeigen Sorgen über schwache Grundkompetenzen, werden aber unterschiedlich gelesen. Andere Gemeinden könnten den Entscheid von Zumikon beobachten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Other Swiss towns may follow Zumikon&#39;s approach to school support.</span><span class="de" lang="de">Andere Schweizer Gemeinden könnten sich bei der Schulförderung am Vorgehen von Zumikon orientieren.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/11/29/zumikon-geht-voraus-schluss-mit-a-gogo-schulhilfe/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-35fb4d5d46" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Parliament&#39;s winter session opens with major contentious debates</span><span class="de" lang="de">Parlament startet Wintersession mit grossen umstrittenen Debatten</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/479b77.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss parliament starts its winter session with big debates on EU deals, defence funding, UBS bank rules and the budget. Both chambers have different views on most of these issues.</span><span class="de" lang="de">Das Schweizer Parlament startet die Wintersession mit grossen Debatten über EU-Verträge, Verteidigungsfinanzierung, UBS-Bankregeln und das Budget. Beide Kammern haben bei den meisten dieser Themen unterschiedliche Positionen.</span></p>
+    
+    <ul class="en"><li>The EU package, called Bilaterals III, is a set of agreements that govern Swiss ties with the EU.</li><li>The upper house, the Council of States, approved it in autumn but changed some points. It also added a &#39;Ständemehr&#39; rule.</li><li>A Ständemehr means a majority of the cantons (Swiss states) must also approve. The lower house, the National Council, plans six session days for the debate.</li><li>The Federal Council (the Swiss government) wanted a 0.5 percentage point VAT rise to fund arms purchases. The Council of States cut this to 0.2 points.</li><li>The National Council&#39;s security committee wants no VAT rise. It proposes another way to fund the planned armaments fund, which critics also reject.</li><li>The government wanted UBS to back its foreign subsidiaries with 100% core capital, the bank&#39;s own equity buffer. This would prevent a repeat of the Credit Suisse collapse.</li><li>The Council of States settled on 90%. UBS criticised this. The National Council&#39;s economic committee backs 90%, but only by 13 votes to 12.</li><li>The government&#39;s budget projects a structural surplus of 167 million francs for next year. The National Council&#39;s finance committee surprisingly recommends rejecting it.</li></ul>
+    <ul class="de" lang="de"><li>Das EU-Paket, genannt Bilaterale III, ist eine Reihe von Abkommen, welche die Beziehungen der Schweiz zur EU regeln.</li><li>Der Ständerat hat es im Herbst angenommen, aber einzelne Punkte geändert. Er hat zudem eine «Ständemehr»-Regel eingefügt.</li><li>Ein Ständemehr bedeutet, dass auch eine Mehrheit der Kantone (Schweizer Gliedstaaten) zustimmen muss. Der Nationalrat plant sechs Sessionstage für die Debatte.</li><li>Der Bundesrat (die Schweizer Regierung) wollte eine Mehrwertsteuererhöhung um 0,5 Prozentpunkte, um Rüstungskäufe zu finanzieren. Der Ständerat hat dies auf 0,2 Punkte gekürzt.</li><li>Die Sicherheitskommission des Nationalrats will keine Mehrwertsteuererhöhung. Sie schlägt einen anderen Weg vor, um den geplanten Rüstungsfonds zu finanzieren, was auch Kritiker ablehnen.</li><li>Die Regierung wollte, dass die UBS ihre ausländischen Tochtergesellschaften mit 100 % hartem Kernkapital unterlegt, dem eigenen Eigenkapitalpolster der Bank. Dies würde eine Wiederholung des Zusammenbruchs der Credit Suisse verhindern.</li><li>Der Ständerat einigte sich auf 90 %. Die UBS kritisierte dies. Die Wirtschaftskommission des Nationalrats unterstützt 90 %, aber nur mit 13 zu 12 Stimmen.</li><li>Das Budget der Regierung sieht für nächstes Jahr einen strukturellen Überschuss von 167 Millionen Franken vor. Die Finanzkommission des Nationalrats empfiehlt überraschend, es abzulehnen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcomes will shape Swiss ties with the EU, defence spending, rules for big banks and public finances.</span><span class="de" lang="de">Die Ergebnisse prägen die Beziehungen der Schweiz zur EU, die Verteidigungsausgaben, die Regeln für Grossbanken und die Staatsfinanzen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/parlament-vor-monsterdebatten-das-sind-die-highlights-der-wintersession" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f08f912174" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Israeli media: Netanyahu-Eisenkot talks collapse; no further meetings planned</span><span class="de" lang="de">Israelische Medien: Netanyahu-Eisenkot-Gespräche gescheitert; keine weiteren Treffen geplant</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bfb07a.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Israeli Prime Minister Benjamin Netanyahu and rival Gadi Eisenkot held talks on a unity government. Both still see major differences after the meeting.</span><span class="de" lang="de">Der israelische Premierminister Benjamin Netanyahu und sein Rivale Gadi Eisenkot haben über eine Einheitsregierung gesprochen. Beide sehen nach dem Treffen weiterhin grosse Differenzen.</span></p>
+    
+    <ul class="en"><li>Netanyahu and Eisenkot, a former military chief and opposition leader, discussed a unity government. This would be one coalition across rival parties.</li><li>SCMP reports the two men met for two hours on Sunday in Tel Aviv. Eisenkot leads the centre-right Yashar party.</li><li>SCMP reports Eisenkot seems to play down a deal with Netanyahu. Analysts expect him to join parties seeking to remove Netanyahu.</li><li>The October 27 election produced no clear result. Netanyahu&#39;s bloc did not win a clear majority, according to the reports.</li><li>The Arab party Raam publicly labelled Hamas a terrorist organisation. This removes an obstacle to Raam joining a new government.</li><li>An Israeli army attack killed two staff members of Médecins Sans Frontières (Doctors Without Borders), the aid group. The group reacted with outrage.</li><li>The Israeli army says the two helpers were terrorists. The aid group has not accepted this claim.</li></ul>
+    <ul class="de" lang="de"><li>Netanyahu und Eisenkot, ein früherer Armeechef und Oppositionsführer, haben über eine Einheitsregierung diskutiert. Dies wäre eine Koalition über rivalisierende Parteien hinweg.</li><li>Laut SCMP trafen sich die beiden am Sonntag zwei Stunden lang in Tel Aviv. Eisenkot führt die zentrumsrechte Partei Yashar.</li><li>Laut SCMP scheint Eisenkot einen Deal mit Netanyahu herunterzuspielen. Analysten erwarten, dass er sich Parteien anschliesst, die Netanyahu absetzen wollen.</li><li>Die Wahl vom 27. Oktober brachte kein klares Ergebnis. Laut den Berichten erreichte das Lager Netanyahus keine klare Mehrheit.</li><li>Die arabische Partei Raam bezeichnete die Hamas öffentlich als terroristische Organisation. Damit fällt ein Hindernis für einen Eintritt von Raam in eine neue Regierung weg.</li><li>Ein Angriff der israelischen Armee tötete zwei Mitarbeiter von Médecins Sans Frontières (Ärzte ohne Grenzen), der Hilfsorganisation. Die Organisation reagierte empört.</li><li>Die israelische Armee sagt, die beiden Helfer seien Terroristen gewesen. Die Hilfsorganisation hat diese Behauptung nicht akzeptiert.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcome decides who governs Israel, which affects the war in Gaza and the region.</span><span class="de" lang="de">Das Ergebnis entscheidet, wer Israel regiert, was den Krieg im Gazastreifen und die Region beeinflusst.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-nach-gespraech-netanjahu-und-eisenkot-sehen-grosse-differenzen" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3376212/israels-eisenkot-plays-down-unity-government-option-after-meeting-netanyahu" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-72f13b37d0" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Zelensky offers renewed ceasefire as both sides strike targets</span><span class="de" lang="de">Zelensky bietet erneuten Waffenstillstand an, während beide Seiten Ziele angreifen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b3b1b0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukrainian President Volodymyr Zelensky proposed a new ceasefire along the front line. Attacks from both sides continued on the same day.</span><span class="de" lang="de">Der ukrainische Präsident Volodymyr Zelensky hat einen neuen Waffenstillstand entlang der Frontlinie vorgeschlagen. Die Angriffe beider Seiten gingen am selben Tag weiter.</span></p>
+    
+    <ul class="en"><li>Zelensky called the offer a &#39;big compromise&#39;. He has made similar ceasefire offers before, according to the reports.</li><li>Russian authorities say Ukraine launched new large counterattacks inside Russia. These are Russian claims, not independently confirmed.</li><li>Ukrainian authorities said Russian attacks in northern Ukraine killed at least four people and injured 19 others.</li><li>Russia says it shot down hundreds of Ukrainian drones. Russian drones also hit a tobacco factory in Ukraine, according to the reports.</li><li>Russia&#39;s Kremlin criticised German Foreign Minister Johann Wadephul. It said stability in Europe is only possible against Russia.</li><li>Zelensky expanded military censorship. Moscow reports attacks on energy facilities near Kyiv.</li><li>The source is a live news ticker with short summaries. It gives few details on the ceasefire terms.</li></ul>
+    <ul class="de" lang="de"><li>Zelensky nannte das Angebot einen «grossen Kompromiss». Laut den Berichten hat er ähnliche Waffenstillstandsangebote schon früher gemacht.</li><li>Die russischen Behörden sagen, die Ukraine habe im Inneren Russlands neue grosse Gegenangriffe gestartet. Dies sind russische Behauptungen, die nicht unabhängig bestätigt sind.</li><li>Ukrainische Behörden sagten, russische Angriffe in der Nordukraine hätten mindestens vier Menschen getötet und 19 weitere verletzt.</li><li>Russland sagt, es habe Hunderte ukrainischer Drohnen abgeschossen. Russische Drohnen hätten laut den Berichten auch eine Tabakfabrik in der Ukraine getroffen.</li><li>Der Kreml kritisierte den deutschen Aussenminister Johann Wadephul. Er erklärte, Stabilität in Europa sei nur gegen Russland möglich.</li><li>Zelensky hat die militärische Zensur ausgeweitet. Moskau meldet Angriffe auf Energieanlagen nahe Kyiv.</li><li>Die Quelle ist ein Live-Ticker mit kurzen Zusammenfassungen. Er enthält wenige Details zu den Bedingungen des Waffenstillstands.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-grosser-kompromiss-selenski-bietet-erneut-waffenruhe-an" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4d6302658e" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Houthis attack Saudi Arabia and threaten Red Sea ports</span><span class="de" lang="de">Huthi greifen Saudi-Arabien an und drohen mit Angriffen auf Häfen am Roten Meer</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/46fdad.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Houthi rebels attacked Saudi Arabia and threatened more strikes on Red Sea ports. Saudi Arabia&#39;s military coalition also struck Houthi targets.</span><span class="de" lang="de">Huthi-Rebellen haben Saudi-Arabien angegriffen und weitere Schläge auf Häfen am Roten Meer angedroht. Die von Saudi-Arabien angeführte Militärkoalition hat ebenfalls Huthi-Ziele getroffen.</span></p>
+    
+    <ul class="en"><li>The Houthis are an Iran-backed rebel group in Yemen. The Saudi-led coalition is a military alliance fighting them in Yemen.</li><li>On Sunday, both sides traded strikes. Hours earlier, the coalition warned civilians to leave a Houthi-held Yemeni Red Sea port.</li><li>The Houthis say they targeted a port in Jeddah, a Saudi Red Sea city. They also say they hit gas and military targets across Saudi Arabia.</li><li>The Houthis say these attacks were revenge for strikes in Yemen.</li><li>The two sides have exchanged strikes for weeks. Yemen&#39;s civil war, which had been quiet, flared up again earlier this year.</li><li>These are short previews only. Full details, casualties and damage were not available.</li></ul>
+    <ul class="de" lang="de"><li>Die Huthi sind eine vom Iran unterstützte Rebellengruppe im Jemen. Die von Saudi-Arabien angeführte Koalition ist ein Militärbündnis, das sie im Jemen bekämpft.</li><li>Am Sonntag tauschten beide Seiten Angriffe aus. Einige Stunden zuvor hatte die Koalition die Zivilbevölkerung aufgefordert, einen von den Huthi kontrollierten jemenitischen Hafen am Roten Meer zu verlassen.</li><li>Die Huthi sagen, sie hätten einen Hafen in Jeddah angegriffen, einer saudischen Stadt am Roten Meer. Sie sagen ausserdem, sie hätten Gas- und Militärziele in ganz Saudi-Arabien getroffen.</li><li>Die Huthi sagen, diese Angriffe seien Vergeltung für Schläge im Jemen.</li><li>Die beiden Seiten tauschen seit Wochen Angriffe aus. Der Bürgerkrieg im Jemen, der zuvor ruhig war, ist Anfang dieses Jahres wieder aufgeflammt.</li><li>Dies sind nur kurze Vorschauen. Vollständige Details, Opferzahlen und Schäden waren nicht verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Red Sea ports handle major global shipping, so wider fighting could disrupt trade.</span><span class="de" lang="de">Häfen am Roten Meer wickeln wichtigen globalen Schiffsverkehr ab, daher könnte ein weitergehender Kampf den Handel stören.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-huthis-drohen-mit-angriffen-auf-saudische-haefen" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3376214/houthis-say-they-struck-jeddah-port-saudi-gas-and-military-targets" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-de0787e54c" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Swiss voters decide on four national proposals: live ticker</span><span class="de" lang="de">Schweizer Stimmvolk entscheidet über vier nationale Vorlagen: Live-Ticker</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/a21d68.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss voters approved fireworks limits and a change to the war material law. They rejected the financing plan for the 13th AHV pension and a plan to end the marriage penalty.</span><span class="de" lang="de">Die Stimmberechtigten haben Einschränkungen für Feuerwerk und eine Änderung des Kriegsmaterialgesetzes angenommen. Sie lehnten die Finanzierung der 13. AHV-Rente und eine Vorlage zur Abschaffung der Heiratsstrafe ab.</span></p>
+    
+    <ul class="en"><li>Voters rejected the way to pay for the 13th AHV pension, by 55.2 percent. AHV is Switzerland&#39;s state old-age pension.</li><li>The 13th AHV pension is an extra month&#39;s pension, paid once a year on top of the usual twelve.</li><li>Voters rejected the initiative against the marriage penalty by 58.9 percent. Married couples can pay more tax than two single people.</li><li>Voters approved the fireworks initiative by 59.8 percent. The war material law change passed with 54.3 percent yes.</li><li>Gerhard Andrey, a Green politician, called the war material change a “gift to the arms industry”.</li><li>Voter turnout was 48 percent, slightly above average, according to the ticker.</li><li>In Fribourg canton, a second round filled the last four seats in the cantonal government.</li><li>In Thun, voters re-elected the city government and parliament. The city government is centre-right again.</li></ul>
+    <ul class="de" lang="de"><li>Das Stimmvolk lehnte die Finanzierungsweise für die 13. AHV-Rente mit 55,2 Prozent ab. Die AHV ist die staatliche Altersvorsorge der Schweiz.</li><li>Die 13. AHV-Rente ist eine zusätzliche Monatsrente, die einmal im Jahr zusätzlich zu den üblichen zwölf ausbezahlt wird.</li><li>Das Stimmvolk lehnte die Initiative gegen die Heiratsstrafe mit 58,9 Prozent ab. Verheiratete Paare können mehr Steuern zahlen als zwei Alleinstehende.</li><li>Die Feuerwerksinitiative wurde mit 59,8 Prozent angenommen. Die Änderung des Kriegsmaterialgesetzes wurde mit 54,3 Prozent Ja angenommen.</li><li>Gerhard Andrey, ein Politiker der Grünen, nannte die Änderung beim Kriegsmaterial ein «Geschenk an die Rüstungsindustrie».</li><li>Die Stimmbeteiligung lag laut dem Ticker bei 48 Prozent, leicht über dem Durchschnitt.</li><li>Im Kanton Freiburg besetzte ein zweiter Wahlgang die letzten vier Sitze in der Kantonsregierung.</li><li>In Thun wurden Stadtregierung und Parlament wiedergewählt. Die Stadtregierung ist wieder zentrumsrechts.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The votes settle four national questions on pensions, taxes, fireworks and arms rules.</span><span class="de" lang="de">Die Abstimmungen entscheiden vier nationale Fragen zu Renten, Steuern, Feuerwerk und Rüstungsregeln.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/abstimmungen-und-wahlen-das-schweizer-stimmvolk-hat-entschieden-der-ticker-zum-nachlesen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-75a083c064" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Fireworks initiative approved with 59.8 percent yes, all cantons</span><span class="de" lang="de">Feuerwerksinitiative mit 59,8 Prozent Ja angenommen, alle Kantone dafür</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/068d8a2.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Swiss voters backed a ban on loud private fireworks, by 59.8 percent. All cantons (Switzerland&#39;s 26 states) also accepted it.</span><span class="de" lang="de">Die Stimmberechtigten haben ein Verbot von lauten privaten Feuerwerken mit 59,8 Prozent angenommen. Alle Kantone (die 26 Schweizer Gliedstaaten) haben es ebenfalls angenommen.</span></p>
+    
+    <ul class="en"><li>The result was 59.8 percent yes and 40.2 percent no. Constitutional changes need a majority of voters and of cantons.</li><li>The initiative bans selling and using loud fireworks, with a few exceptions. Quieter fireworks, such as sparklers and volcano fountains, stay allowed.</li><li>Cantons can still allow loud fireworks at events of supra-regional importance, such as 1 August. Private people are explicitly barred from setting off loud fireworks.</li><li>Parliament and the Federal Council have two years to define details. This includes which fireworks count as loud and which events qualify.</li><li>Federal Councillor Albert Rösti said noise and environmental harm were the main reasons for the yes vote.</li><li>Animal welfare groups led the campaign. Environmental groups, game wardens, parts of farming, the SP, Greens, GLP and EVP supported it.</li><li>The Federal Council, parliament, SVP, FDP, Die Mitte, the trade association and the fireworks industry opposed it. They called a national ban disproportionate.</li><li>Opponents warned that 300 to 350 full-time jobs in the fireworks industry are at risk. Political scientist Lukas Golder called the result a “resounding defeat” for the centre-right parliament.</li></ul>
+    <ul class="de" lang="de"><li>Das Ergebnis lautet 59,8 Prozent Ja und 40,2 Prozent Nein. Verfassungsänderungen brauchen die Mehrheit der Stimmenden und der Kantone.</li><li>Die Initiative verbietet den Verkauf und die Verwendung lauter Feuerwerkskörper, mit wenigen Ausnahmen. Leisere Feuerwerkskörper, etwa Wunderkerzen und Vulkanfontänen, bleiben erlaubt.</li><li>Die Kantone dürfen bei Anlässen von überregionaler Bedeutung, etwa am 1. August, weiterhin laute Feuerwerke erlauben. Privatpersonen ist das Abbrennen lauter Feuerwerke ausdrücklich verboten.</li><li>Parlament und Bundesrat haben zwei Jahre Zeit, um die Details festzulegen. Dazu gehört, welche Feuerwerke als laut gelten und welche Anlässe infrage kommen.</li><li>Bundesrat Albert Rösti sagte, Lärm und Umweltschäden seien die Hauptgründe für das Ja gewesen.</li><li>Tierschutzorganisationen führten die Kampagne an. Umweltorganisationen, Wildhüter, Teile der Landwirtschaft sowie SP, Grüne, GLP und EVP unterstützten sie.</li><li>Der Bundesrat, das Parlament, SVP, FDP, Die Mitte, der Branchenverband und die Feuerwerksindustrie lehnten sie ab. Sie bezeichneten ein landesweites Verbot als unverhältnismässig.</li><li>Gegner warnten, 300 bis 350 Vollzeitstellen in der Feuerwerksindustrie seien gefährdet. Der Politologe Lukas Golder nannte das Ergebnis eine «deutliche Niederlage» für das zentrumsrechte Parlament.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Private loud fireworks will be banned across Switzerland, with details to be set within two years.</span><span class="de" lang="de">Private laute Feuerwerke werden in der ganzen Schweiz verboten, die Details sind innert zwei Jahren festzulegen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/abstimmungssonntag-volk-und-staende-nehmen-feuerwerksinitiative-deutlich-an" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/ja-zur-feuerwerksinitiative-keine-lauten-boeller-mehr-fuer-privatpersonen-die-reaktionen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e5618c67d7" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Hong Kong police hunt two suspects after HSBC ATM card-skimming</span><span class="de" lang="de">Polizei von Hongkong sucht zwei Verdächtige nach Kartenskimming an HSBC-Geldautomat</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/deb3bf92-8cee-46a0-9685-508ed0ba7a3d_c3544705.jpg?itok=GfJNyQVd&amp;v=1796015793" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hong Kong police are hunting two men. A hidden card-reading device was fitted to an HSBC cash machine, affecting dozens of customers.</span><span class="de" lang="de">Die Polizei von Hongkong jagt zwei Männer. An einem HSBC-Geldautomaten war ein verstecktes Kartenlesegerät angebracht worden. Dutzende Kunden sind betroffen.</span></p>
+    
+    <ul class="en"><li>A card-reading chip, which copies card data, was inserted into the card slot. A tiny camera was mounted above the keypad to record PINs.</li><li>The devices were installed early on Sunday, hours before the machine triggered an alert, a source told the South China Morning Post.</li><li>Several dozen customers used the compromised machine at an HSBC Express branch. The article is cut off, so the full details are unclear.</li><li>This is a preview only. The article text is incomplete, and no further details are available here.</li></ul>
+    <ul class="de" lang="de"><li>Ein Kartenleser-Chip, der Kartendaten kopiert, wurde in den Kartenschlitz eingesetzt. Über dem Tastenfeld war eine winzige Kamera montiert, um PIN-Codes aufzuzeichnen.</li><li>Die Geräte wurden am frühen Sonntag installiert, Stunden bevor der Automat einen Alarm auslöste, wie eine Quelle der South China Morning Post sagte.</li><li>Mehrere Dutzend Kunden benutzten den manipulierten Automaten in einer HSBC-Express-Filiale. Der Artikel ist abgeschnitten, daher sind die vollständigen Details nicht klar.</li><li>Dies ist nur eine Vorschau. Der Artikeltext ist unvollständig, und hier sind keine weiteren Details verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/law-and-crime/article/3376252/hong-kong-police-hunt-2-suspects-who-planted-card-reading-chip-hsbc-atm" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a591a420dd" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Israel approves initial international stabilisation force deployment in Gaza</span><span class="de" lang="de">Israel genehmigt ersten Einsatz einer internationalen Stabilisierungstruppe in Gaza</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/2d2968f6-ee56-40bb-8eb5-3cca1379c7ec_e6d636ad.jpg?itok=J-5hyCZo&amp;v=1796010711" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Israel&#39;s caretaker government approved a first deployment of an international force to Gaza. The force will have a narrower task than the UN mandate.</span><span class="de" lang="de">Die Übergangsregierung Israels hat einen ersten Einsatz einer internationalen Truppe in Gaza genehmigt. Die Truppe soll eine engere Aufgabe haben als das UN-Mandat.</span></p>
+    
+    <ul class="en"><li>The caretaker government (an interim government still in office) approved the initial deployment on Sunday. The South China Morning Post reports a narrower mandate than the UN Security Council resolution from a year ago.</li><li>Handelsblatt says the pilot&#39;s only task is to disarm Hamas, the armed group that governs Gaza.</li><li>The decision followed weeks of US pressure. Trump&#39;s “Board of Peace”, a body he created to run his Gaza plan, pushed Israel to act.</li><li>Netanyahu had rejected the Board&#39;s plan to rebuild Gaza. Israel had approved the deployment in July, but suspended it soon after.</li><li>The force will be led by US General Jasper Jeffers. Up to 20,000 soldiers are planned long term. Morocco, Indonesia, Albania and Uganda have offered troops.</li><li>No start date has been set. Israel&#39;s foreign ministry says its goal is still the complete disarmament of Hamas.</li><li>Hamas agreed in summer to hand over its weapons, to be stored under Palestinian control. Netanyahu rejects this and demands full removal.</li><li>Netanyahu lost his majority in the 27 October election. The caretaker government stays in office and keeps its security powers until a new coalition is sworn in.</li></ul>
+    <ul class="de" lang="de"><li>Die Übergangsregierung (eine noch amtierende Zwischenregierung) genehmigte den ersten Einsatz am Sonntag. Laut der South China Morning Post ist das Mandat enger gefasst als die UN-Sicherheitsratsresolution von vor einem Jahr.</li><li>Handelsblatt schreibt, die einzige Aufgabe des Pilot-Einsatzes sei die Entwaffnung der Hamas, der bewaffneten Gruppe, die Gaza regiert.</li><li>Die Entscheidung folgte auf wochenlangen Druck der USA. Trumps «Board of Peace», ein von ihm geschaffenes Gremium zur Umsetzung seines Gaza-Plans, drängte Israel zum Handeln.</li><li>Netanjahu hatte den Plan des Boards zum Wiederaufbau Gazas abgelehnt. Israel hatte den Einsatz im Juli genehmigt, ihn aber kurz darauf wieder ausgesetzt.</li><li>Die Truppe wird vom US-General Jasper Jeffers geführt. Langfristig sind bis zu 20&#39;000 Soldaten geplant. Marokko, Indonesien, Albanien und Uganda haben Truppen angeboten.</li><li>Ein Starttermin steht noch nicht fest. Das israelische Aussenministerium sagt, das Ziel bleibe die vollständige Entwaffnung der Hamas.</li><li>Die Hamas hat im Sommer zugestimmt, ihre Waffen abzugeben, die unter palästinensischer Kontrolle gelagert werden sollen. Netanjahu lehnt dies ab und fordert eine vollständige Entfernung.</li><li>Netanjahu hat bei der Wahl vom 27. Oktober seine Mehrheit verloren. Die Übergangsregierung bleibt im Amt und behält ihre Sicherheitsbefugnisse, bis eine neue Koalition vereidigt ist.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Gaza&#39;s future depends on whether Hamas disarms and whether Israel&#39;s politics allow the plan to move forward.</span><span class="de" lang="de">Die Zukunft Gazas hängt davon ab, ob die Hamas entwaffnet wird und ob die israelische Politik den Plan vorantreiben lässt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3376235/israel-approves-international-stabilisation-force-enter-gaza" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/gaza-krieg-israel-billigt-entsendung-einer-friedenstruppe-nach-gaza/100273602.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-24de6060a6" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Beijing says North Korea&#39;s Kim Jong-un plans state visit to China</span><span class="de" lang="de">Peking sagt, Nordkoreas Machthaber Kim Jong-un plant Staatsbesuch in China</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/fd039eef-e43b-41c2-884d-9683bdf19f3e_e406a272.jpg?itok=i7XQgRcU&amp;v=1796000790" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Beijing announced that North Korean leader Kim Jong-un plans to visit China. No date or city has been given.</span><span class="de" lang="de">Peking hat angekündigt, dass Nordkoreas Machthaber Kim Jong-un einen Besuch in China plant. Ein Datum oder eine Stadt wurde nicht genannt.</span></p>
+    
+    <ul class="en"><li>China&#39;s government announced the plan on Monday, according to state media.</li><li>Xinhua, China&#39;s official news agency, says Kim will make a state visit at President Xi Jinping&#39;s invitation.</li><li>The report cited an unnamed spokesperson for the Communist Party&#39;s International Department.</li><li>It would be Kim&#39;s second China visit this year, after a one-day trip.</li><li>The preview cuts off there, so details of the earlier trip are not given.</li></ul>
+    <ul class="de" lang="de"><li>Chinas Regierung hat den Plan am Montag laut Staatsmedien bekanntgegeben.</li><li>Xinhua, Chinas offizielle Nachrichtenagentur, schreibt, Kim werde auf Einladung von Präsident Xi Jinping einen Staatsbesuch machen.</li><li>Der Bericht zitierte einen nicht namentlich genannten Sprecher der Internationalen Abteilung der Kommunistischen Partei.</li><li>Es wäre Kims zweiter Besuch in China in diesem Jahr, nach einer eintägigen Reise.</li><li>Die Vorschau bricht an dieser Stelle ab, daher werden Details zur früheren Reise nicht genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/china/diplomacy/article/3376218/north-korean-leader-kim-jong-un-visit-china" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-152fc59164" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">White House downplays Nvidia security lapses over advanced chips</span><span class="de" lang="de">Weisses Haus spielt Sicherheitslücken bei Nvidia bei fortschrittlichen Chips herunter</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/92e1bf34-2cc9-481a-9258-8f47224479fb_b451ee65.jpg?itok=ibvZrMst&amp;v=1795989787" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Trump&#39;s top economic adviser played down a security risk at Nvidia, the US chipmaker. He did not confirm that China now has the most advanced US chips.</span><span class="de" lang="de">Trumps oberster Wirtschaftsberater hat ein Sicherheitsrisiko beim US-Chiphersteller Nvidia heruntergespielt. Er bestätigte nicht, dass China nun Zugang zu den modernsten US-Chips hat.</span></p>
+    
+    <ul class="en"><li>Kevin Hassett, the White House economic adviser, spoke on two TV programmes on Sunday.</li><li>He said the risk that top US AI chips reached the wrong hands was small.</li><li>The risk stems from possible security lapses at Nvidia.</li><li>He defended the administration&#39;s actions and stopped short of confirming that China has access to the technology.</li><li>The headline refers to Jensen Huang, Nvidia&#39;s CEO and a Trump ally, being reinstated and an “affair”. The preview cuts off before explaining either.</li></ul>
+    <ul class="de" lang="de"><li>Kevin Hassett, der Wirtschaftsberater des Weissen Hauses, trat am Sonntag in zwei Fernsehsendungen auf.</li><li>Er sagte, das Risiko, dass wichtige US-KI-Chips in falsche Hände gelangten, sei gering.</li><li>Das Risiko geht auf mögliche Sicherheitslücken bei Nvidia zurück.</li><li>Er verteidigte das Vorgehen der Regierung und bestätigte nicht, dass China Zugang zu der Technologie hat.</li><li>Die Schlagzeile bezieht sich darauf, dass Jensen Huang, CEO von Nvidia und Verbündeter Trumps, wieder eingesetzt wurde und dass es eine «Affäre» gab. Die Vorschau bricht ab, bevor eines davon erklärt wird.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3376215/white-house-downplays-security-risk-nvidia-ceo-jensen-huangs-affair" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-34997461c5" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">UK Department for Work and Pensions confirms deliberate cyberattack</span><span class="de" lang="de">Department for Work and Pensions (DWP) in Grossbritannien bestätigt gezielten Cyberangriff</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/e0c05e0b-6476-47d5-b0d4-85c782f7a5cf_821f34a7.jpg?itok=ml9aegrR&amp;v=1796002404" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Britain&#39;s Department for Work and Pensions (DWP) confirmed that a cyber incident was a deliberate cyberattack. It took its systems offline for a couple of days.</span><span class="de" lang="de">Das britische Department for Work and Pensions (DWP) hat bestätigt, dass ein Cybervorfall ein gezielter Cyberangriff war. Die Systeme waren für ein paar Tage offline.</span></p>
+    
+    <ul class="en"><li>The DWP is Britain&#39;s biggest-spending government department, according to the source.</li><li>It pays benefits to millions of people, including retirees and those needing welfare support.</li><li>It confirmed the attack at the weekend.</li><li>A statement said there was “an attempt to gain unauthorised access to our systems”.</li><li>No further details about the source of the attack were given in the preview.</li></ul>
+    <ul class="de" lang="de"><li>Laut der Quelle ist das DWP das ausgabenstärkste Ministerium der britischen Regierung.</li><li>Es zahlt Leistungen an Millionen Menschen, darunter Rentnerinnen und Rentner sowie Menschen, die auf Sozialhilfe angewiesen sind.</li><li>Die Behörde bestätigte den Angriff am Wochenende.</li><li>In einer Mitteilung hiess es, es habe «einen Versuch gegeben, sich unbefugten Zugang zu unseren Systemen zu verschaffen».</li><li>Weitere Details zur Quelle des Angriffs werden in der Vorschau nicht genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/europe/article/3376213/uks-biggest-spending-government-department-confirms-it-was-hit-cyberattack" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-204b3910d1" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post Business</span></div>
+    <h2><span class="en">China&#39;s State Council pledges market support; CSI 300 jumps 4%</span><span class="de" lang="de">China: Staatsrat verspricht Marktunterstützung, CSI 300 steigt um 4%</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/11/30/ba1d38ab-9a51-4160-9618-1fc793188d1b_a220498e.jpg?itok=hf-AWjZl&amp;v=1796009366" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">China&#39;s State Council pledged to support stock markets. The CSI 300 index then jumped 4% in one day.</span><span class="de" lang="de">Chinas Staatsrat hat versprochen, die Aktienmärkte zu stützen. Danach stieg der CSI 300 an einem Tag um 4%.</span></p>
+    
+    <ul class="en"><li>Premier Li Qiang chaired the State Council meeting on Friday. The State Council is China&#39;s cabinet.</li><li>The meeting pledged to improve policies that guide long-term funds into shares.</li><li>The statement came out at noon, which is unusual, according to state media.</li><li>It used the term “national team” for state investment funds, the first time that term appears in an official State Council announcement.</li><li>The CSI 300 tracks the 300 largest stocks listed in Shanghai and Shenzhen.</li><li>Its 4% jump was its biggest one-day gain in a long time. The preview cuts off before stating the period.</li></ul>
+    <ul class="de" lang="de"><li>Ministerpräsident Li Qiang leitete die Sitzung des Staatsrats am Freitag. Der Staatsrat ist Chinas Kabinett.</li><li>Die Sitzung sagte zu, die Richtlinien zu verbessern, die langfristiges Kapital in Aktien lenken.</li><li>Die Erklärung kam laut Staatsmedien um Mittag, was ungewöhnlich ist.</li><li>Sie verwendete für staatliche Anlagefonds den Begriff «Nationalteam». Es ist das erste Mal, dass dieser Begriff in einer offiziellen Mitteilung des Staatsrats auftaucht.</li><li>Der CSI 300 bildet die 300 grössten Aktien ab, die in Shanghai und Shenzhen gelistet sind.</li><li>Der Anstieg um 4% war der grösste Tagesgewinn seit langem. Die Vorschau bricht ab, bevor der Zeitraum genannt wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It signals that Beijing is acting directly to support its stock market.</span><span class="de" lang="de">Es zeigt, dass Peking direkt eingreift, um den eigenen Aktienmarkt zu stützen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/plus/business/markets/article/3376230/state-council-statement-market-support" target="_blank" rel="noopener">South China Morning Post Business</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-af41e584ba" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Peskov says Russia open to talks, thanks Belarus</span><span class="de" lang="de">Peskov sagt, Russland sei zu Gesprächen bereit, und dankt Belarus</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795980603_189620_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Kremlin spokesman Dmitry Peskov said Russia wants peace and is open to talks. He said he is puzzled by the European stance on the Russia-Ukraine peace talks.</span><span class="de" lang="de">Kremlsprecher Dmitry Peskov sagte, Russland wolle Frieden und sei offen für Gespräche. Er zeigte sich verwundert über die europäische Haltung zu den Friedensgesprächen zwischen Russland und der Ukraine.</span></p>
+    
+    <ul class="en"><li>Peskov is the spokesman for the Kremlin, the Russian presidential office.</li><li>He said President Vladimir Putin is open to negotiations and contacts.</li><li>He specifically said Russia is open to contacts with Europeans.</li><li>The headline also says Peskov was grateful to Belarus. The preview does not give the reason.</li><li>Only a short preview was readable. The full article is not available, so details are limited.</li></ul>
+    <ul class="de" lang="de"><li>Peskov ist der Sprecher des Kremls, des russischen Präsidialamts.</li><li>Er sagte, Präsident Vladimir Putin sei offen für Verhandlungen und Kontakte.</li><li>Er betonte ausdrücklich, Russland sei offen für Kontakte mit Europäern.</li><li>Die Schlagzeile erwähnt zudem, Peskov sei Belarus dankbar. Der Anriss nennt den Grund nicht.</li><li>Nur ein kurzer Anriss war lesbar. Der vollständige Artikel ist nicht verfügbar, daher sind die Details begrenzt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/peskov-baffled-by-europeans-stance-on-russia-ukraine-peace-talks-grateful-to-belarus-189620-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-846dee4a8b" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Union State SPOT export ordinance nearly ready; no advance VAT payments</span><span class="de" lang="de">Unionsstaat-Vorschrift zum SPOT-Export fast fertig; keine Mehrwertsteuer-Vorauszahlungen</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795979907_189619_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Dmitry Krutoi says a Union State rule on the SPOT system is almost ready. The rule would spare Belarus advance tax payments on exports.</span><span class="de" lang="de">Dmitry Krutoi sagt, eine Regel des Unionsstaats zum SPOT-System sei fast fertig. Sie würde Belarus Steuervorauszahlungen auf Exporte ersparen.</span></p>
+    
+    <ul class="en"><li>The Union State is the political and economic alliance of Belarus and Russia.</li><li>Krutoi said the two presidents decided Belarus will not pay advance VAT and excise duties.</li><li>VAT is a sales tax. Excise duties are taxes on specific goods, such as fuel or alcohol.</li><li>Under the decision, Belarus pays nothing before its goods are shipped for export.</li><li>The preview does not explain what the SPOT system is. Only a short preview was readable.</li></ul>
+    <ul class="de" lang="de"><li>Der Unionsstaat ist das politische und wirtschaftliche Bündnis von Belarus und Russland.</li><li>Krutoi sagte, die beiden Präsidenten hätten entschieden, dass Belarus keine Mehrwertsteuer und Verbrauchsteuern im Voraus zahlt.</li><li>Die Mehrwertsteuer ist eine Umsatzsteuer. Verbrauchsteuern sind Steuern auf bestimmte Waren, etwa Treibstoff oder Alkohol.</li><li>Nach dem Beschluss zahlt Belarus nichts, bevor seine Waren für den Export verschickt werden.</li><li>Der Anriss erklärt nicht, was das SPOT-System ist. Nur ein kurzer Anriss war lesbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/belarus-russia-union-state-ordinance-on-spot-system-virtually-ready-189619-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-be7b366397" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">New frescoes found at Krevo Castle</span><span class="de" lang="de">Neue Fresken in Krevo Castle entdeckt</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1795952564_189610_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Archaeologists are clearing the rubble of Krevo Castle in Belarus. They have found new frescoes, which are wall paintings.</span><span class="de" lang="de">Archäologen räumen den Schutt von Krevo Castle in Belarus. Sie haben neue Fresken gefunden, also Wandmalereien.</span></p>
+    
+    <ul class="en"><li>Researchers from the Institute of History of the National Academy of Sciences of Belarus are doing the work.</li><li>They are working with specialists from Belrestavratsiya, a restoration company.</li><li>The team is clearing the rubble from the castle&#39;s basement tier.</li><li>Only a short preview was readable. The article does not give dates or details of the paintings.</li></ul>
+    <ul class="de" lang="de"><li>Forschende des Instituts für Geschichte der Nationalen Akademie der Wissenschaften von Belarus führen die Arbeiten durch.</li><li>Sie arbeiten mit Spezialisten von Belrestavratsiya zusammen, einem Restaurierungsunternehmen.</li><li>Das Team räumt den Schutt aus dem Kellergeschoss der Burg.</li><li>Nur ein kurzer Anriss war lesbar. Der Artikel nennt keine Daten und keine Details zu den Malereien.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/new-frescoes-found-at-krevo-castle-189610-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-609523f75c" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus Horizont plant reports 20% performance gain from robots</span><span class="de" lang="de">Computerwerk Horizont in Belarus meldet 20% Leistungsplus durch Roboter</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795982797_189622_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian computer maker Horizont says smart robots raised its output by 20%. Robotic assistants now work in its production process.</span><span class="de" lang="de">Der belarussische Computerhersteller Horizont sagt, intelligente Roboter hätten seine Leistung um 20% gesteigert. Roboterassistenten arbeiten nun in seinem Produktionsprozess.</span></p>
+    
+    <ul class="en"><li>Horizont is a holding company. The plant makes computer equipment.</li><li>Robotic assistants are now a built-in part of production at the plant.</li><li>The company says the site now works as one well-coordinated system.</li><li>Only a short preview was readable. The article does not describe which robots or how the 20% was measured.</li></ul>
+    <ul class="de" lang="de"><li>Horizont ist eine Holdinggesellschaft. Das Werk stellt Computergeräte her.</li><li>Roboterassistenten sind inzwischen ein fester Bestandteil der Produktion im Werk.</li><li>Das Unternehmen sagt, der Standort funktioniere nun als ein gut abgestimmtes System.</li><li>Nur ein kurzer Anriss war lesbar. Der Artikel beschreibt nicht, welche Roboter eingesetzt werden und wie die 20% gemessen wurden.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/belarusian-horizont-ups-performance-by-20-thanks-to-smart-robots-189622-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-eb20b04583" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus and Smolensk discuss large housing construction projects</span><span class="de" lang="de">Belarus und Smolensk besprechen grosse Wohnbauprojekte</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1795981853_189621_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian official Dmitry Krutoi met Vasily Anokhin, governor of Russia&#39;s Smolensk region, to discuss construction. Belarus plans projects in Smolensk.</span><span class="de" lang="de">Der belarussische Beamte Dmitry Krutoi traf Vasily Anokhin, Gouverneur der russischen Region Smolensk, um über Bauvorhaben zu sprechen. Belarus plant Projekte in Smolensk.</span></p>
+    
+    <ul class="en"><li>Dmitry Krutoi and Vasily Anokhin, governor of the Smolensk Oblast (a Russian region), discussed construction projects.</li><li>The source says Smolensk is being actively used for construction projects.</li><li>Several large sites are being prepared for housing construction.</li><li>The headline also mentions the first Mak.by restaurant and Belarus implementing projects in Smolensk. The teaser gives no details on these.</li><li>Only a short teaser was readable, so the full scope and timelines are unknown.</li></ul>
+    <ul class="de" lang="de"><li>Dmitry Krutoi und Vasily Anokhin, Gouverneur des Gebiets Smolensk (einer russischen Region), besprachen Bauprojekte.</li><li>Die Quelle sagt, Smolensk werde für Bauprojekte aktiv genutzt.</li><li>Mehrere grosse Flächen werden für den Wohnungsbau vorbereitet.</li><li>Die Schlagzeile erwähnt ausserdem das erste Restaurant Mak.by und die Umsetzung von Projekten von Belarus in Smolensk. Der Teaser gibt dazu keine Details.</li><li>Nur ein kurzer Teaser war lesbar, daher sind Umfang und Zeitplan unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/housing-construction-first-makby-restaurant-belarus-to-implement-projects-in-russian-smolensk-189621-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
