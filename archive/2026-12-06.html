@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-12-06</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Sunday, 6 December 2026</span><span class="de" lang="de">Sonntag, 6. Dezember 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">29 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:19</span>
+  <audio controls preload="none" src="2026-12-06.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-51ea034136" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/4d34a008-cd3d-4f87-b944-9054eae7a524_235616d7.jpg?itok=TVTmMb1K&amp;v=1796375241" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post Business</span>
+    <h3 class=""><span class="rank">1</span><span class="en">Crypto assets lose $200B after NSA warning on AI threats to encryption</span><span class="de" lang="de">Krypto-Werte verlieren 200 Milliarden Dollar nach NSA-Warnung vor KI-Gefahren für Verschlüsselung</span></h3>
+    <p class=""><span class="en">Following an NSA warning on AI threats to encryption, digital assets lost about US$200 billion, prompting crypto firms to upgrade security systems.</span><span class="de" lang="de">Nach einer Warnung der NSA vor KI-Bedrohungen für die Verschlüsselung haben digitale Vermögenswerte rund 200 Milliarden US-Dollar verloren. Krypto-Firmen rüsten deshalb ihre Sicherheitssysteme auf.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0920e1bc92" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b4c211.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Federal Council candidate Thomas Aeschi courts votes four days before election</span><span class="de" lang="de">Bundesratskandidat Thomas Aeschi wirbt vier Tage vor der Wahl um Stimmen</span></h3>
+    <p class="clamp3"><span class="en">Frontrunner Thomas Aeschi is softening his image with apologies and diplomatic statements, including on asylum policy, four days before the Federal Council vote.</span><span class="de" lang="de">Favorit Thomas Aeschi poliert sein Image mit Entschuldigungen und diplomatischen Aussagen auf, unter anderem zur Asylpolitik, vier Tage vor der Bundesratswahl.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-bd3d7c440b" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/ulubn8IMXDU7/cover/900/506/0/0/107/107/0.5/0.5/ki-apps-smartphone.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">OpenAI and Anthropic accelerate move to post-quantum encryption</span><span class="de" lang="de">OpenAI und Anthropic beschleunigen Umstieg auf Post-Quanten-Verschlüsselung</span></h3>
+    <p class="clamp3"><span class="en">OpenAI and Anthropic plan to tighten model security by the end of H1 2027 and move to post-quantum cryptography after tests revealed cryptographic weaknesses.</span><span class="de" lang="de">OpenAI und Anthropic wollen die Sicherheit ihrer Modelle bis Ende des ersten Halbjahrs 2027 verschärfen und auf Post-Quanten-Kryptografie umsteigen, nachdem Tests kryptografische Schwächen aufgedeckt haben.</span></p>
+    
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-cd4d865f1c" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/jS5WjBei7ye1/cover/900/506/0/0/38/38/0.5/0.5/export-container.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">German exports forecast to hit record level in 2026</span><span class="de" lang="de">Deutsche Exporte sollen 2026 Rekordniveau erreichen</span></h3>
+    <p class="clamp3"><span class="en">German companies are expected to achieve a historically strong export year in 2026, driven mainly by European demand and a recovery in US trade.</span><span class="de" lang="de">Deutsche Unternehmen dürften 2026 ein historisch starkes Exportjahr erreichen, vor allem dank der europäischen Nachfrage und einer Erholung im US-Handel.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ab86dd3151" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/QsVe27sg9Dzn/cover/900/506/0/0/150/150/0.5/0.5/archiv-30.04.2026-baden-wuerttemberg-sindelfingen-karosserien-fuer-mercedes-benz-fahrzeuge-der-lu.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Mercedes temporarily drops 35-hour week, staff to work 37.5 hours</span><span class="de" lang="de">Mercedes streicht vorübergehend die 35-Stunden-Woche, Belegschaft arbeitet 37,5 Stunden</span></h3>
+    <p class="clamp3"><span class="en">Mercedes-Benz staff will work 37.5 hours a week without wage compensation for a limited period, in exchange for the company guaranteeing its German plants.</span><span class="de" lang="de">Mercedes-Benz-Beschäftigte arbeiten für begrenzte Zeit 37,5 Stunden pro Woche ohne Lohnausgleich. Im Gegenzug garantiert das Unternehmen seine deutschen Werke.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-cd257c4ab3" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/YsbkMF3D47l7/cover/900/506/0/0/0/0/0.5/0.5/bitcoin-darstellung.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Bitcoin Briefly Falls Below $41,000 Amid Crypto Market Panic</span><span class="de" lang="de">Bitcoin fällt kurzzeitig unter 41&#39;000 Dollar inmitten von Panik am Kryptomarkt</span></h3>
+    <p class="clamp3"><span class="en">Bitcoin temporarily dropped below $41,000 in the crypto market&#39;s sharpest unease in years, with its store-of-value pitch now questioned.</span><span class="de" lang="de">Bitcoin ist vorübergehend unter 41&#39;000 Dollar gefallen, in der bislang stärksten Verunsicherung am Kryptomarkt seit Jahren. Das Versprechen als Wertspeicher wird nun infrage gestellt.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Inside Paradeplatz</div>
+  </div>
+</a><a class="card" href="#s-8d859d4e2d" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/JpkKp3-7NCh1/cover/900/506/0/0/107/106/0.5/0.5/ukraine-krieg-kiew.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Kyiv Mourns Dead as New Russian Attacks Cause More Casualties</span><span class="de" lang="de">Kyiv trauert um Tote, als neue russische Angriffe weitere Opfer fordern</span></h3>
+    <p class="clamp3"><span class="en">Kyiv observed a day of mourning after deadly Russian attacks, and new strikes have since killed and injured more people.</span><span class="de" lang="de">Kyiv hat einen Tag der Trauer begangen nach tödlichen russischen Angriffen. Neue Schläge haben seither weitere Menschen getötet und verletzt.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-968f5ab92c" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/pF4lhvtXNeiw/cover/900/506/0/0/107/106/0.5/0.5/praesident-des-landtages-von-sachsen-anhalt.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">AfD state parliament president in Magdeburg wants to keep party post</span><span class="de" lang="de">AfD-Landtagspräsident in Magdeburg will Parteiamt behalten</span></h3>
+    <p class="clamp3"><span class="en">Tobias Rausch, Saxony-Anhalt&#39;s AfD state parliament president, sees no conflict in also serving as AfD general secretary.</span><span class="de" lang="de">Tobias Rausch, AfD-Landtagspräsident in Sachsen-Anhalt, sieht keinen Konflikt darin, zugleich AfD-Generalsekretär zu sein.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-56563df7e8" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/RcFJnba7G4jR/cover/900/506/0/0/91/90/0.5/0.5/tor-zum-all-europa-will-bis-2036-selbst-astronauten-fliegen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Europe plans to launch its own astronauts by 2036, ESA says</span><span class="de" lang="de">Europa will bis 2036 eigene Astronauten ins All bringen, sagt die ESA</span></h3>
+    <p class="clamp3"><span class="en">The European Space Agency plans to enable European crewed spaceflight by 2036, since Europe currently cannot launch humans independently.</span><span class="de" lang="de">Die ESA plant, bis 2036 bemannte Raumfahrt aus europäischer Eigenständigkeit zu ermöglichen, da Europa derzeit keine Menschen selbst ins All bringen kann.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">5</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-6e9731f394" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-08.32.27-1024x344.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Finma reportedly investigating Vontobel&#39;s wealth management business</span><span class="de" lang="de">Finma soll Vermögensverwaltung von Vontobel untersuchen</span></h3>
+    <p class="clamp3"><span class="en">Bloomberg reports Swiss regulator Finma is investigating Vontobel&#39;s wealth management business, which is moving from Zurich to Zug.</span><span class="de" lang="de">Bloomberg berichtet, die Finma untersuche das Vermögensverwaltungsgeschäft von Vontobel, das von Zürich nach Zug verlagert wird.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-394c80fa78" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-04-um-06.53.56-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Finma risk monitor warns AI heightens threat to Swiss financial sector</span><span class="de" lang="de">Finma-Risikomonitor warnt: KI verschärft Bedrohung für den Schweizer Finanzsektor</span></h3>
+    <p class="clamp3"><span class="en">Finma&#39;s current risk monitor warns modern AI systems sharply raise threats to the financial sector, while SRF&#39;s Tagesschau takes a calmer view.</span><span class="de" lang="de">Der aktuelle Risikomonitor der Finma warnt, moderne KI-Systeme verschärften die Bedrohungen für den Finanzsektor deutlich. Die «Tagesschau» von SRF urteilt gelassener.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d0c255b816" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-09.11.47-1024x640.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Maurer, Köppel, Blocher, Aeschi: SVP Infighting Escalates Publicly</span><span class="de" lang="de">Maurer, Köppel, Blocher, Aeschi: Interne Machtkämpfe der SVP eskalieren öffentlich</span></h3>
+    <p class="clamp3"><span class="en">Former Federal Councillor Ueli Maurer publicly attacked the Weltwoche&#39;s Roger Köppel, while Christoph Blocher backed a Jura candidacy amid open SVP infighting.</span><span class="de" lang="de">Alt-Bundesrat Ueli Maurer hat den Weltwoche-Chefredaktor Roger Köppel öffentlich attackiert. Christoph Blocher unterstützt inmitten offener SVP-Machtkämpfe eine Kandidatur aus dem Jura.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-36799e573b" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-07.11.19.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Berne SVP politician demands harder crackdown on asylum seekers</span><span class="de" lang="de">Berner SVP-Politikerin fordert härtere Gangart gegen Asylsuchende</span></h3>
+    <p class="clamp3"><span class="en">Bern SVP cantonal councillor Stephanie Gartenmann argues Switzerland must act much harder on asylum, saying open borders aid smugglers.</span><span class="de" lang="de">Die Berner SVP-Kantonsrätin Stephanie Gartenmann argumentiert, die Schweiz müsse beim Asyl viel entschiedener handeln. Offene Grenzen würden Schlepper begünstigen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0c49ab2f14" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Opinion: Stay Away From IPOs</span><span class="de" lang="de">Meinung: Finger weg von Börsengängen</span></h3>
+    <p class="clamp3"><span class="en">This opinion column argues IPOs enrich insiders at the expense of retail &#39;dumb money&#39;, using Anthropic as an example of the pattern.</span><span class="de" lang="de">Diese Meinungskolumne argumentiert, dass IPOs Insider auf Kosten von Kleinanlegern, dem sogenannten «dummen Geld», bereichern. Als Beispiel für dieses Muster nennt sie Anthropic.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-3ead8124e4" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/634192.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Nvidia CEO&#39;s Senate hearing scrutinised over Trump administration ties</span><span class="de" lang="de">Nvidia-Chef im US-Senat: Verbindungen zur Trump-Regierung stehen in der Kritik</span></h3>
+    <p class="clamp3"><span class="en">SRF&#39;s US expert Cathryn Clüver Ashbrook says the President and Commerce Secretary profit from Nvidia, following CEO Jensen Huang&#39;s Senate hearing.</span><span class="de" lang="de">SRF-USA-Expertin Cathryn Clüver Ashbrook sagt, der Präsident und der Handelsminister profitierten von Nvidia. Sie äussert sich nach der Senatsanhörung von CEO Jensen Huang.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-2508b70b28" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/938785.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">First 13th AHV pension payments are being made this month</span><span class="de" lang="de">Die ersten 13. AHV-Renten werden diesen Monat ausbezahlt</span></h3>
+    <p class="clamp3"><span class="en">The 13th AHV pension is paid out for the first time in these days, and SRF asked retirees how they plan to spend it.</span><span class="de" lang="de">Die 13. AHV-Rente wird in diesen Tagen erstmals ausbezahlt. SRF hat Rentnerinnen und Rentner gefragt, wie sie das Geld ausgeben wollen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-7a238f7c8c" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/71d6bb.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Swiss national team eliminated after 1-1 draw with Austria in playoff</span><span class="de" lang="de">Schweizer Nationalteam nach 1:1 gegen Österreich in der Barrage ausgeschieden</span></h3>
+    <p class="clamp3"><span class="en">Switzerland&#39;s 1-1 draw with Austria in the playoff second leg was not enough to advance, and Sydney Schertenleib missed a penalty.</span><span class="de" lang="de">Das 1:1 der Schweiz gegen Österreich im Rückspiel der Barrage reichte nicht zum Weiterkommen. Sydney Schertenleib verschoss einen Penalty.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0be3566175" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/5af0f9.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Odermatt second in Beaver Creek super-G, blocking Austrian triple</span><span class="de" lang="de">Odermatt Zweiter im Super-G von Beaver Creek und verhindert österreichischen Dreifacherfolg</span></h3>
+    <p class="clamp3"><span class="en">Marco Odermatt finished second behind first-time winner Raphael Haaser, preventing an Austrian podium sweep in the Beaver Creek super-G.</span><span class="de" lang="de">Marco Odermatt wurde hinter dem erstmaligen Sieger Raphael Haaser Zweiter. Damit verhinderte er im Super-G von Beaver Creek einen österreichischen Dreifachsieg auf dem Podest.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-3a11a33287" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/a84300.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Solothurn start-up Dental Robotics packs dental practice into rolling suitcase</span><span class="de" lang="de">Solothurner Start-up Dental Robotics packt Zahnarztpraxis in Rollkoffer</span></h3>
+    <p class="clamp3"><span class="en">Dental Robotics from Gossliwil SO aims to make dental practice visits unnecessary with a rolling-suitcase system.</span><span class="de" lang="de">Dental Robotics aus Gossliwil SO will Zahnarztbesuche mit einem Rollkoffer-System überflüssig machen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-25d72883d6" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/6d8687.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Syria&#39;s Alawite survivors struggle with trauma and fear of new attacks</span><span class="de" lang="de">Syriens überlebende Alawiten kämpfen mit Trauma und Angst vor neuen Angriffen</span></h3>
+    <p class="clamp3"><span class="en">A year after massacres of Alawites in Syria, survivors live with trauma and fear of renewed violence, SRF reports.</span><span class="de" lang="de">Ein Jahr nach den Massakern an Alawiten in Syrien leben Überlebende mit traumatischen Erlebnissen und der Angst vor neuer Gewalt, berichtet SRF.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-2d58e73d16" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/348f3f6f-d260-44e5-b580-86386c746078_27c3f787.jpg?itok=yk6rVPEJ&amp;v=1796528004" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">CIA chief: Putin plans another winter offensive against Ukraine</span><span class="de" lang="de">CIA-Chef: Putin plant eine weitere Winteroffensive gegen die Ukraine</span></h3>
+    <p class="clamp3"><span class="en">CIA Director John Ratcliffe said Putin is banking on another winter offensive, that Russia is unlikely to end its war this winter, and that Trump is applying &#39;strategic patience&#39; on Iran.</span><span class="de" lang="de">CIA-Direktor John Ratcliffe sagte, Putin setze auf eine weitere Winteroffensive, Russland werde den Krieg diesen Winter wohl nicht beenden, und Trump wende im Umgang mit dem Iran «strategische Geduld» an.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-20ccc0f726" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/12f5e63a-c7eb-4d88-8937-b28865be1930_c2abc96a.jpg?itok=p-gAb821&amp;v=1796500381" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">US executes Nidal Hasan by firing squad at Fort Hood</span><span class="de" lang="de">USA vollstrecken Todesurteil an Nidal Hasan per Erschiessungskommando in Fort Hood</span></h3>
+    <p class="clamp3"><span class="en">Former Army major Nidal Hasan was executed by firing squad at Fort Hood on Saturday, the first military execution since 1961, for the 2009 shooting that killed 13.</span><span class="de" lang="de">Der frühere Armeemajor Nidal Hasan wurde am Samstag in Fort Hood durch ein Erschiessungskommando hingerichtet, die erste Militärhinrichtung seit 1961. Er war für die Schiesserei von 2009 verurteilt worden, bei der 13 Menschen starben.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-c47559b276" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/944eadca-afd4-4178-9ee7-39712bac7a79_fae635cf.jpg?itok=X4iSbge5&amp;v=1796492562" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Pakistan says all seven gunmen killed after mining camp attack</span><span class="de" lang="de">Pakistan meldet Tod aller sieben Bewaffneten nach Angriff auf Minencamp</span></h3>
+    <p class="clamp3"><span class="en">Pakistani security forces killed all seven attackers who killed eight hostages, including three foreign employees, at a copper and gold mining camp in Balochistan.</span><span class="de" lang="de">Pakistanische Sicherheitskräfte haben alle sieben Angreifer getötet, die in einem Kupfer- und Goldminencamp in Balochistan acht Geiseln töteten, darunter drei ausländische Angestellte.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-115bb6d613" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/bfd432b5-eb8a-4550-849f-b012f8af2dcb_6fa40b38.jpg?itok=_6r9DlGJ&amp;v=1796476590" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">China&#39;s Tianwen-2 probe collects first samples from asteroid 2016 HO3</span><span class="de" lang="de">Chinas Sonde Tianwen-2 sammelt erste Proben vom Asteroiden 2016 HO3</span></h3>
+    <p class="clamp3"><span class="en">The CNSA said Tianwen-2 touched down briefly on near-Earth quasi-satellite asteroid 2016 HO3 on Saturday and collected its first samples.</span><span class="de" lang="de">Die CNSA teilte mit, dass Tianwen-2 am Samstag kurz auf dem erdnahen Asteroiden und Quasi-Satelliten 2016 HO3 aufgesetzt und erste Proben gesammelt hat.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-472ec78655" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/4a751397-f046-41e3-80cd-d312de1e4fb2_e3832939.jpg?itok=R3X_FLF7&amp;v=1796472692" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">UK spy chief says over 600,000 Russian troops killed in Ukraine</span><span class="de" lang="de">Britischer Geheimdienstchef: Über 600&#39;000 russische Soldaten in der Ukraine getötet</span></h3>
+    <p class="clamp3"><span class="en">MI6 chief Blaise Metreweli said at the Doha Forum that more than 600,000 Russian troops have died in Ukraine, with 1.6 million total Russian casualties.</span><span class="de" lang="de">MI6-Chefin Blaise Metreweli sagte am Doha Forum, dass mehr als 600&#39;000 russische Soldaten in der Ukraine gestorben seien, bei insgesamt 1.6 Millionen russischen Verlusten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-709ba51583" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/0b94ecc2-df9a-4872-9cfb-2ea263b6411f_8ea8c20b.jpg?itok=S7C_4Sw-&amp;v=1796463183" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Bar chief urges sentiment in Wang Fuk Court compulsory purchases</span><span class="de" lang="de">Anwaltskammer-Chef fordert Rücksicht auf Gefühle bei Zwangskäufen im Wang Fuk Court</span></h3>
+    <p class="clamp3"><span class="en">Bar Association chairman Jose-Antonio Maurellet urged the government to consider homeowners&#39; feelings if it compulsorily buys flats at Tai Po&#39;s fire-hit Wang Fuk Court, where a blaze killed 168.</span><span class="de" lang="de">Der Vorsitzende der Bar Association, Jose-Antonio Maurellet, forderte die Regierung auf, die Gefühle der Eigentümer zu berücksichtigen, falls sie Wohnungen im brandgeschädigten Wang Fuk Court in Tai Po zwangsweise kauft. Bei einem Brand dort starben 168 Menschen.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-115852f21a" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796492349_189927_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus&#39; Falei reaches 2026 Open Angers final</span><span class="de" lang="de">Belarussin Falei erreicht den Final des Open Angers 2026</span></h3>
+    <p class="clamp3"><span class="en">Belarus&#39; world No. 200 Falei beat China&#39;s Zhang Shuai 7-5, 6-3 in the semifinal to reach the Open Angers final.</span><span class="de" lang="de">Die Belarussin Falei, Weltnummer 200, schlug die Chinesin Zhang Shuai im Halbfinal mit 7-5, 6-3 und erreichte den Final des Open Angers.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f9617753ff" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1796483354_189922_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Ukrainian MP says no structure yet to lead Ukraine to peace</span><span class="de" lang="de">Ukrainischer Abgeordneter sagt, es gebe noch keine Struktur, die zum Frieden führt</span></h3>
+    <p class="clamp3"><span class="en">Ukrainian MP Artyom Dmitruk told BelTA that Ukraine lacks a force capable of leading to peace, and that destroying Ukraine would not end the war.</span><span class="de" lang="de">Der ukrainische Abgeordnete Artyom Dmitruk sagte gegenüber BelTA, der Ukraine fehle eine Kraft, die zum Frieden führen könne, und die Zerstörung der Ukraine würde den Krieg nicht beenden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a6317eb06e" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1796484573_189923_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus deputy PM sees Togo as promising partner</span><span class="de" lang="de">Belarus’ Vizepremierminister sieht Togo als vielversprechenden Partner</span></h3>
+    <p class="clamp3"><span class="en">Belarusian Deputy Prime Minister held talks with Togolese Prime Minister Faure Essozimna Gnassingbé on bilateral cooperation.</span><span class="de" lang="de">Der belarussische Vizepremierminister führte Gespräche mit dem togoischen Premierminister Faure Essozimna Gnassingbé über die bilaterale Zusammenarbeit.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:37 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-12-06.html">2026-12-06</a> · <a href="2026-12-05.html">2026-12-05</a> · <a href="2026-12-04.html">2026-12-04</a> · <a href="2026-12-03.html">2026-12-03</a> · <a href="2026-12-02.html">2026-12-02</a> · <a href="2026-12-01.html">2026-12-01</a> · <a href="2026-11-30.html">2026-11-30</a> · <a href="2026-11-29.html">2026-11-29</a> · <a href="2026-11-28.html">2026-11-28</a> · <a href="2026-11-27.html">2026-11-27</a> · <a href="2026-11-26.html">2026-11-26</a> · <a href="2026-11-25.html">2026-11-25</a> · <a href="2026-11-24.html">2026-11-24</a> · <a href="2026-11-23.html">2026-11-23</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-51ea034136" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post Business</span></div>
+    <h2><span class="en">Crypto assets lose $200B after NSA warning on AI threats to encryption</span><span class="de" lang="de">Krypto-Werte verlieren 200 Milliarden Dollar nach NSA-Warnung vor KI-Gefahren für Verschlüsselung</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/4d34a008-cd3d-4f87-b944-9054eae7a524_235616d7.jpg?itok=TVTmMb1K&amp;v=1796375241" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Crypto firms are rushing to upgrade their security after warnings that AI could threaten encryption. Digital assets lost US$200 billion in value.</span><span class="de" lang="de">Krypto-Firmen beeilen sich, ihre Sicherheit aufzurüsten, nachdem davor gewarnt wurde, dass KI die Verschlüsselung gefährden könnte. Digitale Vermögenswerte haben 200 Milliarden US-Dollar an Wert verloren.</span></p>
+    
+    <ul class="en"><li>Encryption is the code that protects data and payments. Crypto depends on it.</li><li>Industry executives say AI is not an immediate threat to crypto assets. They still urge &#39;immediate action&#39; to prepare for stronger attacks.</li><li>Brian Armstrong, CEO (chief executive) of Coinbase, the largest US crypto exchange, is quoted in the article.</li><li>The headline cites an NSA (US National Security Agency) warning. The readable text does not give its details.</li><li>Only a short preview was readable, so the full picture is limited.</li></ul>
+    <ul class="de" lang="de"><li>Verschlüsselung ist der Code, der Daten und Zahlungen schützt. Krypto hängt davon ab.</li><li>Branchenvertreter sagen, KI sei keine unmittelbare Gefahr für Krypto-Werte. Sie drängen trotzdem auf «sofortiges Handeln», um sich auf stärkere Angriffe vorzubereiten.</li><li>Brian Armstrong, CEO (Geschäftsführer) von Coinbase, der grössten Krypto-Börse der USA, wird im Artikel zitiert.</li><li>Die Schlagzeile verweist auf eine Warnung der NSA (US National Security Agency). Der lesbare Text nennt dazu keine Details.</li><li>Nur ein kurzer Anriss war lesbar, daher ist das Gesamtbild begrenzt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Crypto holders may face security upgrades, and the sector&#39;s value has already dropped sharply.</span><span class="de" lang="de">Krypto-Halter könnten Sicherheits-Upgrades erwarten, und der Wert der Branche ist bereits stark gefallen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/business/cryptocurrency/article/3376870/extreme-panic-over-code-red-crypto-sector-assets-lose-us200b-nsa-warning" target="_blank" rel="noopener">South China Morning Post Business</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0920e1bc92" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Federal Council candidate Thomas Aeschi courts votes four days before election</span><span class="de" lang="de">Bundesratskandidat Thomas Aeschi wirbt vier Tage vor der Wahl um Stimmen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b4c211.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Bundesrat election on 9 December could break Switzerland&#39;s usual ticket system. Blocher&#39;s support for Schnegg has raised the chances of a surprise result.</span><span class="de" lang="de">Die Bundesratswahl am 9. Dezember könnte das übliche Ticket-System der Schweiz durchbrechen. Blochers Unterstützung für Schnegg hat die Chancen auf ein überraschendes Ergebnis erhöht.</span></p>
+    
+    <ul class="en"><li>The ticket system means parties nominate two candidates, and parliament usually picks one of them. The SVP ticket is Thomas Aeschi and Michael Graber.</li><li>Schnegg narrowly missed the SVP ticket. Blocher, a senior SVP figure, has since put him back in play.</li><li>A winner needs an absolute majority: 124 of 246 votes if all members vote. The vote is secret, and each member decides alone.</li><li>If the SVP group votes as a block, a wild candidate needs 71% of the remaining votes.</li><li>The Greens and GLP (Green Liberals) will not vote for the SVP ticket. The Greens have their own candidate, Delphine Klopfenstein Broggini. Pollster Michael Hermann (Sotomo) says she has no chance.</li><li>Hermann says the Greens might back Schnegg as a way to block Aeschi and Graber. Schnegg is a French-speaking Swiss, which Hermann says helps him.</li><li>The FDP (Free Democrats) will vote for the SVP ticket. Hermann thinks the Mitte party will likely follow after its hearings. Mitte and FDP are rivals for a seat next year.</li><li>Hermann says the chance of parliament breaking the ticket since 2008 has never been higher. Blocher&#39;s support lowers the political cost of such a break.</li></ul>
+    <ul class="de" lang="de"><li>Das Ticket-System bedeutet, dass Parteien zwei Kandidierende nominieren und das Parlament meist eine davon wählt. Das SVP-Ticket besteht aus Thomas Aeschi und Michael Graber.</li><li>Schnegg hat das SVP-Ticket knapp verpasst. Blocher, eine führende SVP-Figur, hat ihn inzwischen wieder ins Spiel gebracht.</li><li>Gewählt ist, wer das absolute Mehr erreicht: 124 von 246 Stimmen, wenn alle Mitglieder abstimmen. Die Wahl ist geheim, und jedes Mitglied entscheidet allein.</li><li>Wenn die SVP-Fraktion geschlossen stimmt, braucht ein wilder Kandidat 71 Prozent der übrigen Stimmen.</li><li>Grüne und GLP (Grünliberale) werden das SVP-Ticket nicht wählen. Die Grünen haben mit Delphine Klopfenstein Broggini eine eigene Kandidatin. Meinungsforscher Michael Hermann (Sotomo) sagt, sie habe keine Chance.</li><li>Hermann sagt, die Grünen könnten Schnegg unterstützen, um Aeschi und Graber zu verhindern. Schnegg ist französischsprachig, was ihm laut Hermann hilft.</li><li>Die FDP (Freisinnig-Demokratische Partei) wird das SVP-Ticket wählen. Hermann denkt, dass die Mitte nach ihren Anhörungen wohl folgt. Mitte und FDP sind nächstes Jahr Konkurrenten um einen Sitz.</li><li>Hermann sagt, die Chance, dass das Parlament seit 2008 vom Ticket abweicht, war noch nie so hoch. Blochers Unterstützung senkt die politischen Kosten eines solchen Bruchs.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A surprise result would be the first major break from the ticket system since 2008.</span><span class="de" lang="de">Ein überraschendes Ergebnis wäre der erste grössere Bruch mit dem Ticket-System seit 2008.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/bundesratswahl/kronfavorit-unter-druck-die-charmeoffensive-von-bundesratskandidat-thomas-aeschi" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/bundesratswahl-vom-9-dezember-parmelin-zeigt-sich-enttaeuscht-ueber-ticket-seiner-partei" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/bundesratswahl/bundesratswahl-wie-stehen-die-chancen-von-schnegg" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-bd3d7c440b" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">OpenAI and Anthropic accelerate move to post-quantum encryption</span><span class="de" lang="de">OpenAI und Anthropic beschleunigen Umstieg auf Post-Quanten-Verschlüsselung</span></h2>
+    <img src="https://images.handelsblatt.com/ulubn8IMXDU7/cover/900/506/0/0/107/107/0.5/0.5/ki-apps-smartphone.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">OpenAI and Anthropic, two AI companies, say their researchers found weaknesses in internet encryption. They reported them to the US government.</span><span class="de" lang="de">OpenAI und Anthropic, zwei KI-Unternehmen, sagen, ihre Forschenden hätten Schwachstellen in der Internetverschlüsselung gefunden. Sie haben diese der US-Regierung gemeldet.</span></p>
+    
+    <ul class="en"><li>In a joint statement on Saturday, the firms said the flaws pose no immediate danger to the public.</li><li>The companies will not publish the details of the weaknesses.</li><li>Both firms are also tightening safeguards on their commercial and internal AI models. The goal is to stop the models helping build attacks on common encryption.</li><li>Amazon, Cloudflare, Google, Microsoft and Oracle have made similar statements. They back US government demands to fundamentally rework how encryption works.</li><li>The article links the push to threats created by artificial intelligence.</li><li>The article does not say what the weaknesses are, or how serious they are.</li></ul>
+    <ul class="de" lang="de"><li>In einer gemeinsamen Erklärung am Samstag schrieben die Firmen, die Schwachstellen stellten keine unmittelbare Gefahr für die Öffentlichkeit dar.</li><li>Die Unternehmen werden die Details der Schwachstellen nicht veröffentlichen.</li><li>Beide Firmen verschärfen auch die Schutzmassnahmen für ihre kommerziellen und internen KI-Modelle. Ziel ist es, zu verhindern, dass die Modelle beim Bauen von Angriffen auf gängige Verschlüsselung helfen.</li><li>Amazon, Cloudflare, Google, Microsoft und Oracle haben ähnliche Erklärungen abgegeben. Sie unterstützen Forderungen der US-Regierung, die Funktionsweise der Verschlüsselung grundlegend zu überarbeiten.</li><li>Der Artikel bringt den Vorstoss mit Bedrohungen in Verbindung, die durch künstliche Intelligenz entstehen.</li><li>Der Artikel sagt nicht, worin die Schwachstellen bestehen oder wie gravierend sie sind.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">AI risks are pushing major tech firms to rebuild how the internet protects data.</span><span class="de" lang="de">KI-Risiken drängen grosse Technologiefirmen dazu, neu zu gestalten, wie das Internet Daten schützt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/ki/kuenstliche-intelligenz-openai-und-anthropic-beschleunigen-wechsel-zu-post-quanten-verschluesselung/100275362.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-cd4d865f1c" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">German exports forecast to hit record level in 2026</span><span class="de" lang="de">Deutsche Exporte sollen 2026 Rekordniveau erreichen</span></h2>
+    <img src="https://images.handelsblatt.com/jS5WjBei7ye1/cover/900/506/0/0/38/38/0.5/0.5/export-container.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">German exports are forecast to hit a record 1.645 trillion euros in 2026. The growth comes mainly from Europe, while China sales fall.</span><span class="de" lang="de">Die deutschen Exporte sollen 2026 mit 1,645 Billionen Euro einen Rekord erreichen. Das Wachstum kommt vor allem aus Europa, während die Verkäufe nach China sinken.</span></p>
+    
+    <ul class="en"><li>GTAI (Germany Trade &amp; Invest, a federal government business agency) expects exports to rise 4.6%, or 72.5 billion euros.</li><li>The forecast extrapolates Federal Statistics Office data for the first nine months of 2025 to the full year.</li><li>Exports to the USA are forecast to rise 3.4% to 152 billion euros. France rises 5.8% to 125.7 billion. The Netherlands rises 7.5% to almost 122 billion.</li><li>Exports to Poland, Austria, the UK and Switzerland are also expected to grow strongly.</li><li>Exports to China are forecast to fall almost 13% to 70.8 billion euros. This drops China to ninth place, behind Switzerland.</li><li>Imports from China rise to 192.6 billion euros. The trade deficit with China is set to hit a record 121.8 billion euros.</li><li>US exports are recovering despite Trump&#39;s tariffs. Roland Rohde of GTAI says US firms are restocking because tariffs are now more predictable.</li><li>The government forecasts German economic growth of 1.3% for 2026. Exports to the EU single market should pass one trillion euros.</li></ul>
+    <ul class="de" lang="de"><li>GTAI (Germany Trade &amp; Invest, eine staatliche Wirtschaftsagentur des Bundes) erwartet einen Anstieg der Exporte um 4,6 Prozent bzw. 72,5 Milliarden Euro.</li><li>Die Prognose rechnet die Daten des Statistischen Bundesamts für die ersten neun Monate 2025 auf das ganze Jahr hoch.</li><li>Für die Exporte in die USA wird ein Anstieg um 3,4 Prozent auf 152 Milliarden Euro erwartet. Frankreich steigt um 5,8 Prozent auf 125,7 Milliarden Euro. Die Niederlande steigen um 7,5 Prozent auf knapp 122 Milliarden Euro.</li><li>Auch die Exporte nach Polen, Österreich, Grossbritannien und in die Schweiz dürften stark wachsen.</li><li>Die Exporte nach China sollen um fast 13 Prozent auf 70,8 Milliarden Euro sinken. China fällt damit auf Platz neun, hinter die Schweiz.</li><li>Die Importe aus China steigen auf 192,6 Milliarden Euro. Das Handelsdefizit mit China dürfte mit 121,8 Milliarden Euro einen Rekordwert erreichen.</li><li>Die US-Exporte erholen sich trotz Trumps Zöllen. Roland Rohde von GTAI sagt, US-Firmen füllen ihre Lager wieder auf, weil die Zölle nun besser planbar sind.</li><li>Die Regierung prognostiziert für 2026 ein deutsches Wirtschaftswachstum von 1,3 Prozent. Die Exporte in den EU-Binnenmarkt sollten die Marke von einer Billion Euro überschreiten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Strong exports support German growth, but car sales and China trade remain weak spots.</span><span class="de" lang="de">Starke Exporte stützen das deutsche Wachstum, doch der Autoabsatz und der China-Handel bleiben Schwachstellen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/prognose-saeule-europa-deutsche-exporte-steuern-2026-auf-rekord-zu/100275385.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ab86dd3151" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Mercedes temporarily drops 35-hour week, staff to work 37.5 hours</span><span class="de" lang="de">Mercedes streicht vorübergehend die 35-Stunden-Woche, Belegschaft arbeitet 37,5 Stunden</span></h2>
+    <img src="https://images.handelsblatt.com/QsVe27sg9Dzn/cover/900/506/0/0/150/150/0.5/0.5/archiv-30.04.2026-baden-wuerttemberg-sindelfingen-karosserien-fuer-mercedes-benz-fahrzeuge-der-lu.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Mercedes-Benz staff in Germany will work 37.5 hours a week instead of 35, with no extra pay. In return, the carmaker promises to keep all its German plants and invest over 7 billion euros.</span><span class="de" lang="de">Die Mercedes-Benz-Belegschaft in Deutschland arbeitet statt 35 nun 37,5 Stunden pro Woche, ohne zusätzlichen Lohn. Im Gegenzug verspricht der Autobauer, alle seine deutschen Werke zu erhalten und über 7 Milliarden Euro zu investieren.</span></p>
+    
+    <ul class="en"><li>The deal was reached Saturday by Mercedes, its works council, the union IG Metall and the employers&#39; group Südwestmetall.</li><li>Staff work 2.5 extra hours a week without pay compensation. From 2027, parts of their special annual payments are also cut.</li><li>The measures last until the end of 2031 at most. The works council and union bodies must still approve the deal, but all sides recommend it.</li><li>Mercedes is in crisis. Sales, revenue and profit are falling, hit by the collapse of its China business and US import tariffs.</li><li>Handelsblatt reports that management mistakes have added to the pressure on Mercedes.</li><li>CEO Ola Källenius plans a productivity drive to save about 800 million euros, according to Handelsblatt.</li><li>In mid-November, Mercedes had stopped all new investment in German plants to increase pressure. Production chief Michael Schiebe had earlier threatened to close two German plants.</li><li>In late November, metal-industry unions and employers agreed a nationwide option for time-limited exceptions to the 35-hour week. The cap is 8% of tariff pay.</li></ul>
+    <ul class="de" lang="de"><li>Die Einigung wurde am Samstag von Mercedes, dem Betriebsrat, der Gewerkschaft IG Metall und dem Arbeitgeberverband Südwestmetall erzielt.</li><li>Die Beschäftigten arbeiten 2,5 zusätzliche Stunden pro Woche ohne Lohnausgleich. Ab 2027 werden ausserdem Teile ihrer Sonderzahlungen gekürzt.</li><li>Die Massnahmen gelten höchstens bis Ende 2031. Betriebsrat und Gewerkschaftsgremien müssen der Einigung noch zustimmen, doch alle Seiten empfehlen sie.</li><li>Mercedes steckt in der Krise. Absatz, Umsatz und Gewinn sinken, belastet durch den Zusammenbruch des China-Geschäfts und US-Importzölle.</li><li>Laut Handelsblatt haben Managementfehler den Druck auf Mercedes zusätzlich erhöht.</li><li>Laut Handelsblatt plant CEO Ola Källenius eine Produktivitätsoffensive, um rund 800 Millionen Euro einzusparen.</li><li>Mitte November hatte Mercedes alle neuen Investitionen in deutsche Werke gestoppt, um den Druck zu erhöhen. Produktionschef Michael Schiebe hatte zuvor mit der Schliessung zweier deutscher Werke gedroht.</li><li>Ende November vereinbarten die Gewerkschaften der Metall-Industrie und die Arbeitgeber eine landesweite Option für zeitlich begrenzte Ausnahmen von der 35-Stunden-Woche. Die Obergrenze liegt bei 8 Prozent des Tariflohns.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how German carmakers are cutting costs to keep factories open at home.</span><span class="de" lang="de">Es zeigt, wie deutsche Autobauer Kosten senken, um ihre Werke im Inland offen zu halten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/unternehmen/industrie/autobranche-mercedes-verabschiedet-sich-voruebergehend-von-der-35-stunden-woche/100275302.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/stuttgarter-autobauer-einigung-zu-arbeitskosten-mercedes-benz-will-werke-erhalten/100275347.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-cd257c4ab3" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Bitcoin Briefly Falls Below $41,000 Amid Crypto Market Panic</span><span class="de" lang="de">Bitcoin fällt kurzzeitig unter 41&#39;000 Dollar inmitten von Panik am Kryptomarkt</span></h2>
+    <img src="https://images.handelsblatt.com/YsbkMF3D47l7/cover/900/506/0/0/0/0/0.5/0.5/bitcoin-darstellung.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Bitcoin crashed within hours overnight, at one point falling below 41,000 dollars. Elon Musk&#39;s recent posts about security risks added to the panic, according to Inside Paradeplatz.</span><span class="de" lang="de">Bitcoin ist über Nacht innert weniger Stunden eingebrochen und fiel zeitweise unter 41&#39;000 Dollar. Laut Inside Paradeplatz haben auch jüngste Posts von Elon Musk zu Sicherheitsrisiken zur Panik beigetragen.</span></p>
+    
+    <ul class="en"><li>Handelsblatt&#39;s teaser says Bitcoin briefly fell below 41,000 dollars amid the biggest crypto market unease in a long time. The full article was not readable.</li><li>Inside Paradeplatz is a Swiss finance site. Its piece is a columnist&#39;s opinion, not a news report.</li><li>The columnist says investors are selling before next week&#39;s interest rate decision by the central bank.</li><li>Bitcoin is a digital currency with no central bank. Its price swings are often driven by large investors and sentiment.</li><li>Musk wrote this week that &#39;the inevitable&#39; was coming, referring to security risks and weaknesses in the technology. The column says no hack occurred.</li><li>In 2021, Musk backed Dogecoin, another crypto token. The column says Bitcoin then lost more than 30% in a short time.</li><li>The columnist cut his Bitcoin price forecast to 19,000 dollars, from 38,000. He warns of a longer crypto downturn and possible stock market correction.</li></ul>
+    <ul class="de" lang="de"><li>Der Anriss von Handelsblatt besagt, Bitcoin sei inmitten der grössten Verunsicherung am Kryptomarkt seit langer Zeit kurzzeitig unter 41&#39;000 Dollar gefallen. Der vollständige Artikel war nicht lesbar.</li><li>Inside Paradeplatz ist eine Schweizer Finanzseite. Der Beitrag ist die Meinung eines Kolumnisten und kein Nachrichtenbericht.</li><li>Der Kolumnist schreibt, Anleger verkauften vor dem Zinsentscheid der Zentralbank in der kommenden Woche.</li><li>Bitcoin ist eine digitale Währung ohne Zentralbank. Seine Kursschwankungen werden oft von Grossanlegern und der Stimmung getrieben.</li><li>Musk schrieb diese Woche, «das Unvermeidliche» komme, und meinte damit Sicherheitsrisiken und Schwachstellen in der Technologie. Die Kolumne sagt, es sei kein Hack passiert.</li><li>2021 unterstützte Musk Dogecoin, einen weiteren Krypto-Token. Laut der Kolumne verlor Bitcoin damals innert kurzer Zeit mehr als 30 Prozent.</li><li>Der Kolumnist senkte seine Bitcoin-Prognose von 38&#39;000 auf 19&#39;000 Dollar. Er warnt vor einem längeren Krypto-Abschwung und einer möglichen Korrektur an der Börse.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Crypto prices can swing sharply after a single public comment from a well-known figure.</span><span class="de" lang="de">Krypto-Kurse können nach einer einzelnen öffentlichen Äusserung einer bekannten Persönlichkeit stark schwanken.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/bitcoin-wie-sicher-ist-die-kryptowaehrung-wirklich/100275016.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://insideparadeplatz.ch/2026/12/05/musk-schuert-bitcoin-panik/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-8d859d4e2d" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Kyiv Mourns Dead as New Russian Attacks Cause More Casualties</span><span class="de" lang="de">Kyiv trauert um Tote, als neue russische Angriffe weitere Opfer fordern</span></h2>
+    <img src="https://images.handelsblatt.com/JpkKp3-7NCh1/cover/900/506/0/0/107/106/0.5/0.5/ukraine-krieg-kiew.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Russian drone and missile attacks killed at least two people and injured 17 in Kyiv. Russia also hit bridges and a dam, and Ukraine says it pushed Russian forces back in the southeast.</span><span class="de" lang="de">Russische Drohnen- und Raketenangriffe haben in Kyiv mindestens zwei Menschen getötet und 17 verletzt. Russland traf zudem Brücken und einen Damm. Die Ukraine sagt, sie habe russische Truppen im Südosten zurückgedrängt.</span></p>
+    
+    <ul class="en"><li>Kyiv mayor Vitali Klitschko said several explosions hit the capital on Thursday evening and overnight. Residential buildings were damaged and fires broke out.</li><li>One strike landed near Maidan, the central Independence Square.</li><li>Kyiv Independent reporters say air-raid warnings reached phones only about a minute before impacts. Sirens began only after the first explosions.</li><li>President Volodymyr Zelensky says Ukraine&#39;s Patriot air-defence systems lack interceptor missiles. He asks Western partners, especially the US, to deliver faster.</li><li>Ballistic missiles fly fast and fall steeply, which makes them hard to intercept. Ukraine has fought for almost five years since Russia&#39;s full-scale invasion.</li><li>Russian air attacks killed more than 20 people in recent days, Handelsblatt reports.</li><li>A drone hit near the German embassy in Kyiv and set cars on fire. Berlin protested and condemned Russian aggression.</li><li>Russian glide bombs hit a school shelter in Balabyne near Zaporizhzhia, killing two. Two more people died in Merefa in the Kharkiv region, per local officials.</li></ul>
+    <ul class="de" lang="de"><li>Kyivs Bürgermeister Vitali Klitschko sagte, am Donnerstagabend und in der Nacht hätten mehrere Explosionen die Hauptstadt getroffen. Wohnhäuser wurden beschädigt, und es brachen Brände aus.</li><li>Ein Einschlag traf nahe beim Maidan, dem zentralen Unabhängigkeitsplatz.</li><li>Reporter des Kyiv Independent berichten, dass Luftalarm-Warnungen die Handys erst etwa eine Minute vor den Einschlägen erreichten. Die Sirenen setzten erst nach den ersten Explosionen ein.</li><li>Präsident Volodymyr Zelensky sagt, den Patriot-Luftabwehrsystemen der Ukraine fehlen Abfangraketen. Er bittet die westlichen Partner, insbesondere die USA, um schnellere Lieferungen.</li><li>Ballistische Raketen fliegen schnell und fallen steil herab, was sie schwer abfangbar macht. Die Ukraine kämpft seit fast fünf Jahren, seit Russlands vollumfänglichem Angriffskrieg.</li><li>Russische Luftangriffe haben laut Handelsblatt in den vergangenen Tagen mehr als 20 Menschen getötet.</li><li>Eine Drohne schlug nahe der deutschen Botschaft in Kyiv ein und setzte Autos in Brand. Berlin protestierte und verurteilte die russische Aggression.</li><li>Russische Gleitbomben trafen einen Schutzraum einer Schule in Balabyne nahe Zaporizhzhia und töteten zwei Menschen. Zwei weitere starben in Merefa in der Region Kharkiv, laut lokalen Behörden.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Ukraine&#39;s shortage of air-defence missiles leaves cities exposed to deadly attacks.</span><span class="de" lang="de">Der Mangel der Ukraine an Luftabwehrraketen lässt Städte tödlichen Angriffen schutzlos ausgesetzt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/ukraine-krieg-kiew-tote-und-verletzte-bei-neuen-russischen-angriffen/100275268.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-russland-beschiesst-verstaerkt-bruecken-und-staudaemme" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-968f5ab92c" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">AfD state parliament president in Magdeburg wants to keep party post</span><span class="de" lang="de">AfD-Landtagspräsident in Magdeburg will Parteiamt behalten</span></h2>
+    <img src="https://images.handelsblatt.com/pF4lhvtXNeiw/cover/900/506/0/0/107/106/0.5/0.5/praesident-des-landtages-von-sachsen-anhalt.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Tobias Rausch, the AfD president of Saxony-Anhalt&#39;s state parliament, says he will keep his AfD general-secretary post too. He told the Tagesspiegel he sees no real problem with holding both roles.</span><span class="de" lang="de">Tobias Rausch, AfD-Präsident des Landtags von Sachsen-Anhalt, sagt, er werde auch sein Amt als AfD-Generalsekretär behalten. Dem Tagesspiegel sagte er, er sehe kein echtes Problem darin, beide Rollen zu innezuhaben.</span></p>
+    
+    <ul class="en"><li>Rausch says the AfD state leader Martin Reichardt and colleague Ulrich Siegmund have no objection to him staying on.</li><li>Rausch, 36, is a trained property clerk. He has sat in the state parliament, the Landtag, since 2016.</li><li>The parliament&#39;s legal service found no violation of rules but saw a conflict of interest, according to the report.</li><li>Rausch expects Siegmund to be elected state premier (Ministerpräsident) at Tuesday&#39;s session. He says a third vote could take place the same day.</li><li>The AfD lacks the absolute majority needed to win in the first round. In a third round, a simple majority of votes cast is enough.</li><li>Rausch calls the state domestic intelligence agency&#39;s (Verfassungsschutz) classification of the AfD as confirmed right-wing extremist politically motivated. He now chairs the committee that oversees that agency.</li><li>He says the AfD is disadvantaged by changed laws and quorums, and that the Bundestag does the same. He says the party will not retaliate in kind.</li><li>Rausch says the AfD must become a &#39;new people&#39;s party&#39;. He says it must back NATO and accept that Germany cannot leave the euro, while the EU must reform.</li></ul>
+    <ul class="de" lang="de"><li>Rausch sagt, der AfD-Landesvorsitzende Martin Reichardt und Kollege Ulrich Siegmund hätten nichts dagegen, dass er bleibt.</li><li>Rausch, 36, ist ausgebildeter Immobilienkaufmann. Seit 2016 sitzt er im Landtag.</li><li>Der juristische Dienst des Landtags fand keinen Regelverstoss, sah aber einen Interessenkonflikt, wie der Bericht schreibt.</li><li>Rausch erwartet, dass Siegmund am Dienstag in der Sitzung zum Ministerpräsidenten gewählt wird. Er sagt, ein dritter Wahlgang könnte am selben Tag stattfinden.</li><li>Der AfD fehlt die absolute Mehrheit, die für einen Sieg im ersten Wahlgang nötig ist. Im dritten Wahlgang genügt die einfache Mehrheit der abgegebenen Stimmen.</li><li>Rausch bezeichnet die Einstufung der AfD durch den Verfassungsschutz des Landes als bestätigt rechtsextremistisch und politisch motiviert. Er leitet nun das Gremium, das diese Behörde kontrolliert.</li><li>Er sagt, die AfD werde durch geänderte Gesetze und Quoren benachteiligt, der Bundestag tue dasselbe. Die Partei werde nicht gleich zurückschlagen.</li><li>Rausch sagt, die AfD müsse eine «neue Volkspartei» werden. Sie müsse sich zur NATO bekennen und akzeptieren, dass Deutschland den Euro nicht verlassen kann, während die EU sich reformieren muss.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how the AfD&#39;s dual role and its extremism label are shaping politics in Saxony-Anhalt.</span><span class="de" lang="de">Es zeigt, wie die doppelte Rolle der AfD und ihre Extremismus-Einstufung die Politik in Sachsen-Anhalt prägen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/parlament-und-partei-afd-landtagspraesident-in-magdeburg-will-parteiamt-behalten/100275383.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-56563df7e8" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Europe plans to launch its own astronauts by 2036, ESA says</span><span class="de" lang="de">Europa will bis 2036 eigene Astronauten ins All bringen, sagt die ESA</span></h2>
+    <img src="https://images.handelsblatt.com/RcFJnba7G4jR/cover/900/506/0/0/91/90/0.5/0.5/tor-zum-all-europa-will-bis-2036-selbst-astronauten-fliegen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The European Space Agency (ESA, Europe&#39;s joint space body) wants a European astronaut to fly from European soil by 2036. It would stop relying on the US for crew flights.</span><span class="de" lang="de">Die Europäische Weltraumorganisation (ESA, gemeinsame Weltraumbehörde Europas) will, dass ein europäischer Astronaut bis 2036 von europäischem Boden aus fliegt. Damit wäre sie bei Crew-Flügen nicht mehr auf die USA angewiesen.</span></p>
+    
+    <ul class="en"><li>ESA director Daniel Neuenschwander set the 2036 goal. ESA is the joint space agency of European countries.</li><li>Europe has a spaceport in Kourou, French Guiana, and the Vega C and Ariane 6 rockets. None are approved for crewed flights.</li><li>ESA currently sends its astronauts up on US rockets, through NASA, the US space agency.</li><li>Neuenschwander cites two reasons: rising and shifting prices, and doubt that Europe would still get a seat. He points to the less reliable US under Donald Trump.</li><li>Europe still needs its own crew capsule. The rocket and ground systems also need changes.</li><li>Ariane 6 is the reference point, but a launch system decision is due only in five years.</li><li>Preparation work starts at the ministers&#39; meeting in Rome on 15 December. Final funding decisions come at the next ministers&#39; meeting in two years.</li><li>Space transport is expected to cost about 9 billion euros until 2036. ESA will first shift 260 million euros from other budgets, partly from US-cancelled projects.</li></ul>
+    <ul class="de" lang="de"><li>ESA-Direktor Daniel Neuenschwander setzte das Ziel 2036. Die ESA ist die gemeinsame Raumfahrtagentur europäischer Länder.</li><li>Europa hat einen Weltraumbahnhof in Kourou in Französisch-Guayana sowie die Raketen Vega C und Ariane 6. Keine davon ist für bemannte Flüge zugelassen.</li><li>Die ESA schickt ihre Astronauten derzeit mit US-Raketen ins All, über die NASA, die US-Raumfahrtbehörde.</li><li>Neuenschwander nennt zwei Gründe: steigende und sich verschiebende Preise sowie Zweifel, ob Europa überhaupt noch einen Platz bekäme. Er verweist auf die unzuverlässiger gewordenen USA unter Donald Trump.</li><li>Europa braucht weiterhin eine eigene Crew-Kapsel. Auch Rakete und Bodensysteme müssen angepasst werden.</li><li>Die Ariane 6 dient als Referenz, doch eine Entscheidung über das Startsystem fällt erst in fünf Jahren.</li><li>Die Vorbereitungsarbeiten beginnen an der Ministerkonferenz in Rom am 15. Dezember. Die endgültigen Finanzierungsentscheide fallen an der nächsten Ministerkonferenz in zwei Jahren.</li><li>Der Weltraumtransport dürfte bis 2036 rund 9 Milliarden Euro kosten. Die ESA verschiebt zunächst 260 Millionen Euro aus anderen Budgets, teilweise aus Projekten, die die USA gestrichen haben.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">If it works, Europe could send its own astronauts without depending on the US.</span><span class="de" lang="de">Gelingt das, könnte Europa seine eigenen Astronauten schicken, ohne von den USA abhängig zu sein.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/forschung-innovation/raumfahrt-tor-zum-all-europa-will-bis-2036-selbst-astronauten-fliegen/100275384.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6e9731f394" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Finma reportedly investigating Vontobel&#39;s wealth management business</span><span class="de" lang="de">Finma soll Vermögensverwaltung von Vontobel untersuchen</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-08.32.27-1024x344.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Bloomberg reports that Swiss regulator Finma is investigating private bank Vontobel. The probe reportedly concerns its wealth management arm and Eastern European clients.</span><span class="de" lang="de">Bloomberg berichtet, dass die Schweizer Finanzmarktaufsicht Finma die Privatbank Vontobel untersucht. Die Untersuchung betreffe angeblich deren Vermögensverwaltung und osteuropäische Kunden.</span></p>
+    
+    <ul class="en"><li>Finma (the Swiss financial market regulator) is reportedly probing Vontobel, a Zurich family-owned private bank.</li><li>Bloomberg, a financial news service, cited unnamed people. The matter is described as private, and Vontobel&#39;s response is not in the text.</li><li>The probe reportedly relates to Vontobel&#39;s Eastern European client book. Wealth management means managing money for rich private clients.</li><li>It is unclear if the probe covers clients taken on in the purchase of Notenstein La Roche about 10 years ago.</li><li>Vontobel bought Notenstein, formerly Wegelin Bank, which collapsed in the US over clients hiding money. It also bought Finter Bank, which took on Italian clients.</li><li>Star fund manager Rajiv Jain built Vontobel&#39;s asset management arm. He earned up to 80 million a year before leaving.</li><li>Co-CEO Christel Rendu is now seen as trailing competitors. Co-CEO Georg Schubiger had performed well until this report.</li><li>Inside Paradeplatz, a Swiss finance gossip column, also says Vontobel is moving from Zurich to Zug for tax reasons. This is the column&#39;s claim, not confirmed elsewhere in the text.</li></ul>
+    <ul class="de" lang="de"><li>Die Finma (die Schweizer Finanzmarktaufsicht) soll die im Familienbesitz befindliche Privatbank Vontobel aus Zürich untersuchen.</li><li>Bloomberg, ein Finanznachrichtendienst, beruft sich auf nicht namentlich genannte Personen. Die Angelegenheit wird als vertraulich beschrieben. Eine Reaktion von Vontobel wird im Text nicht wiedergegeben.</li><li>Die Untersuchung betreffe angeblich das osteuropäische Kundenportfolio von Vontobel. Vermögensverwaltung heisst, Geld für vermögende Privatkunden zu verwalten.</li><li>Unklar ist, ob die Untersuchung auch Kunden erfasst, die beim Kauf der Notenstein La Roche vor rund zehn Jahren übernommen wurden.</li><li>Vontobel kaufte Notenstein, früher Wegelin Bank. Diese brach in den USA zusammen, wegen Kunden, die dort Geld versteckt hatten. Ausserdem kaufte Vontobel die Finter Bank, die italienische Kundschaft übernahm.</li><li>Der Starfondsmanager Rajiv Jain baute die Asset-Management-Sparte von Vontobel auf. Vor seinem Abgang verdiente er bis zu 80 Millionen pro Jahr.</li><li>Co-CEO Christel Rendu gilt nun als gegenüber der Konkurrenz zurückgefallen. Co-CEO Georg Schubiger hatte bis zu diesem Bericht gute Leistungen gezeigt.</li><li>Der Schweizer Finanzklatsch-Kolumne «Inside Paradeplatz» zufolge verlagert Vontobel zudem aus steuerlichen Gründen den Sitz von Zürich nach Zug. Dies ist die Behauptung der Kolumne und wird im Text nicht anderweitig bestätigt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A regulator probe could hurt a major Swiss bank&#39;s reputation and its wealth clients.</span><span class="de" lang="de">Eine Untersuchung durch die Aufsicht könnte dem Ruf einer grossen Schweizer Bank und ihren vermögenden Kunden schaden.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/05/vontobel-im-elend-finma-im-haus/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-394c80fa78" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Finma risk monitor warns AI heightens threat to Swiss financial sector</span><span class="de" lang="de">Finma-Risikomonitor warnt: KI verschärft Bedrohung für den Schweizer Finanzsektor</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-04-um-06.53.56-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Finma warns that modern AI makes cyber threats to Swiss banks much worse. A Tagesschau news broadcast sounded calmer, saying careful users have little to fear.</span><span class="de" lang="de">Die Finma warnt, dass moderne KI die Cyberbedrohungen für Schweizer Banken stark verschärft. Die «Tagesschau» klang gelassener und sagte, vorsichtige Nutzer hätten wenig zu befürchten.</span></p>
+    
+    <ul class="en"><li>Finma&#39;s latest risk report says modern AI systems sharply raise threats to the financial sector. Encryption and protection tools are under growing pressure.</li><li>The main Tagesschau evening news said careful users have little to fear. It said banks&#39; defences have held so far.</li><li>Its advice: install only official apps, and type the bank web address directly rather than searching Google.</li><li>The column calls this advice outdated against modern attacks. It compares it to locking the front door after dark.</li><li>Scammers now use AI-cloned voices, convincing emails and SMS traps. Online marketplaces are also a major hunting ground for fraud.</li><li>Many banks depend on complex, often outsourced IT systems. The column says absolute security is an illusion.</li><li>The phone is often the main entry point. Sharing your number widely, for example through the Swiss payment app Twint, helps criminals.</li><li>WhatsApp now hides phone numbers behind anonymous usernames.</li></ul>
+    <ul class="de" lang="de"><li>Der neueste Risikobericht der Finma sagt, moderne KI-Systeme verschärften die Bedrohungen für den Finanzsektor deutlich. Verschlüsselungs- und Schutzwerkzeuge stehen zunehmend unter Druck.</li><li>Die Hauptausgabe der «Tagesschau» sagte, vorsichtige Nutzer hätten wenig zu befürchten. Die Abwehrmassnahmen der Banken hätten bisher gehalten.</li><li>Ihr Rat: nur offizielle Apps installieren und die Web-Adresse der Bank direkt eingeben, statt bei Google zu suchen.</li><li>Die Kolumne nennt diesen Rat gegenüber modernen Angriffen veraltet. Sie vergleicht ihn damit, die Haustür erst abzuschliessen, wenn es dunkel wird.</li><li>Betrüger verwenden heute mit KI geklonte Stimmen, täuschend echte E-Mails und SMS-Fallen. Auch Online-Marktplätze sind ein grosses Jagdrevier für Betrug.</li><li>Viele Banken sind auf komplexe, oft ausgelagerte IT-Systeme angewiesen. Die Kolumne sagt, absolute Sicherheit sei eine Illusion.</li><li>Das Telefon ist oft der wichtigste Einstiegspunkt. Wer seine Nummer breit streut, etwa über die Zahlungs-App Twint, hilft Kriminellen.</li><li>WhatsApp verbirgt inzwischen Telefonnummern hinter anonymen Benutzernamen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Scams using AI voices and fake messages are rising, so basic habits now matter more.</span><span class="de" lang="de">Betrügereien mit KI-Stimmen und gefälschten Nachrichten nehmen zu, daher zählen Grundgewohnheiten heute mehr.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/05/leutschenbach-mit-vodoo-gegen-ki-super-hacking/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d0c255b816" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Maurer, Köppel, Blocher, Aeschi: SVP Infighting Escalates Publicly</span><span class="de" lang="de">Maurer, Köppel, Blocher, Aeschi: Interne Machtkämpfe der SVP eskalieren öffentlich</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-09.11.47-1024x640.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Swiss People&#39;s Party (SVP) is in open infighting before the Federal Council election. Ueli Maurer, a former Federal Councillor, attacked Roger Köppel and Christoph Blocher over a rival candidate.</span><span class="de" lang="de">Die SVP steckt vor der Bundesratswahl in offenen internen Machtkämpfen. Alt-Bundesrat Ueli Maurer griff Roger Köppel und Christoph Blocher wegen eines Gegenkandidaten an.</span></p>
+    
+    <ul class="en"><li>The Federal Council is Switzerland&#39;s seven-member government. Its election is in four days, to replace Guy Parmelin&#39;s seat.</li><li>The SVP&#39;s official ticket is Thomas Aeschi, the parliamentary group leader, and Michael Graber, a Valais lawyer and National Council member.</li><li>Christoph Blocher, age 86, and Weltwoche editor Roger Köppel want to replace this ticket. They back Pierre Alain Schnegg, Bern&#39;s health director from the Jura.</li><li>Schnegg is reportedly willing to run. He would count as a French-speaking candidate, and he and Blocher are both Protestant.</li><li>Blocher was ousted from the Federal Council 19 years ago, after the Eveline Widmer-Schlumpf affair.</li><li>Köppel first praised the official ticket, then called Aeschi and Graber a hooligan duo. Party president Marcel Dettling is seen as having little real power.</li><li>Ueli Maurer criticised Köppel on the CH Media show Schweiz heute. He said Köppel had completely lost his bearings.</li><li>Graber could benefit from the chaos, although few expected him to win. The text does not say how the vote is expected to go.</li></ul>
+    <ul class="de" lang="de"><li>Der Bundesrat ist die siebenköpfige Regierung der Schweiz. Die Wahl findet in vier Tagen statt, um den Sitz von Guy Parmelin zu ersetzen.</li><li>Das offizielle SVP-Ticket besteht aus Thomas Aeschi, dem Fraktionschef, und Michael Graber, einem Walliser Anwalt und Nationalrat.</li><li>Christoph Blocher, 86, und Weltwoche-Chefredaktor Roger Köppel wollen dieses Ticket ersetzen. Sie unterstützen Pierre Alain Schnegg, den Berner Gesundheitsdirektor aus dem Jura.</li><li>Schnegg soll zu einer Kandidatur bereit sein. Er würde als französischsprachiger Kandidat gelten, und er und Blocher sind beide reformiert.</li><li>Blocher wurde vor 19 Jahren nach der Affäre Eveline Widmer-Schlumpf aus dem Bundesrat abgewählt.</li><li>Köppel lobte zunächst das offizielle Ticket, nannte dann Aeschi und Graber ein Hooligan-Duo. Parteipräsident Marcel Dettling gilt als kaum einflussreich.</li><li>Ueli Maurer kritisierte Köppel in der Sendung «Schweiz heute» von CH Media. Er sagte, Köppel habe komplett die Orientierung verloren.</li><li>Graber könnte vom Chaos profitieren, obwohl ihm kaum jemand den Sieg zutraute. Der Text sagt nicht, wie die Wahl voraussichtlich ausgehen wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The result could decide which candidate shapes Swiss government policy and which faction controls the SVP.</span><span class="de" lang="de">Das Ergebnis könnte entscheiden, welcher Kandidat die Schweizer Regierungspolitik prägt und welcher Flügel die SVP kontrolliert.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/05/maurer-koeppel-blocher-aeschi-super-svp-explodiert/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-36799e573b" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Berne SVP politician demands harder crackdown on asylum seekers</span><span class="de" lang="de">Berner SVP-Politikerin fordert härtere Gangart gegen Asylsuchende</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-05-um-07.11.19.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Stephanie Gartenmann, a Bern politician from the right-wing SVP, calls for much tougher action against mass asylum seekers. Only a short teaser of the article was readable.</span><span class="de" lang="de">Stephanie Gartenmann, Berner Politikerin der rechtsbürgerlichen SVP, fordert ein viel härteres Vorgehen gegen Asylsuchende in grosser Zahl. Nur ein kurzer Teaser des Artikels war lesbar.</span></p>
+    
+    <ul class="en"><li>Gartenmann sits in the Bern cantonal council, the regional parliament, for the SVP (Swiss People&#39;s Party).</li><li>She is the daughter of the managing director of Pro Schweiz, a group that campaigns for Swiss independence from the EU.</li><li>She says open borders help criminal people smugglers.</li><li>She also says young strikers complain at a high level, and that US students start working life in debt.</li><li>The teaser gives no more detail, so her full reasoning and any evidence are unclear.</li></ul>
+    <ul class="de" lang="de"><li>Gartenmann sitzt für die SVP (Schweizerische Volkspartei) im Berner Kantonsrat, dem kantonalen Parlament.</li><li>Sie ist die Tochter des Geschäftsführers von Pro Schweiz, einer Gruppe, die sich für die Unabhängigkeit der Schweiz von der EU einsetzt.</li><li>Sie sagt, offene Grenzen hülfen kriminellen Schleppern.</li><li>Zudem sagt sie, junge Streikende klagten auf hohem Niveau, und US-Studierende starteten verschuldet ins Berufsleben.</li><li>Der Teaser enthält keine weiteren Details. Ihre vollständige Begründung und allfällige Belege bleiben daher unklar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/wir-muessen-viel-haerter-gegen-massen-asylanten-vorgehen/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0c49ab2f14" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Opinion: Stay Away From IPOs</span><span class="de" lang="de">Meinung: Finger weg von Börsengängen</span></h2>
+    
+    
+    <p class="gist"><span class="en">US AI company Anthropic, which makes the Claude chatbot, had the largest stock market debut (IPO) in history. Its share price then fell below the offer price&#39;s first-day close.</span><span class="de" lang="de">Das US-KI-Unternehmen Anthropic, das den Chatbot Claude entwickelt, hatte das grösste Börsendebüt (IPO) der Geschichte. Danach fiel der Aktienkurs unter den Schlusskurs des ersten Handelstags zum Ausgabepreis.</span></p>
+    
+    <ul class="en"><li>An IPO (initial public offering) is the first sale of a company&#39;s shares to the public on a stock exchange.</li><li>Anthropic raised about 107 billion dollars, the biggest IPO ever, according to the column.</li><li>The company was founded six years ago. At one point its value reached about 1,500 billion; the column does not name the currency.</li><li>That value roughly equals the six most valuable companies on the Swiss stock exchange, from Roche to Richemont, combined.</li><li>Two-thirds of its 5,300 staff are now millionaires, and at least seven are billionaires.</li><li>Shares opened at 111.50 dollars, rose a few percent, then closed the first day at 97 dollars.</li><li>The Financial Times reports that people allocated shares at 83 dollars made 17%, while early buyers at market price are down 16%.</li><li>Two trading days later, the price was about 10% lower, at 87 dollars. The column is an opinion piece, and it warns small investors to avoid IPOs.</li></ul>
+    <ul class="de" lang="de"><li>Ein IPO (Initial Public Offering) ist der erste Verkauf von Aktien eines Unternehmens an die Öffentlichkeit an einer Börse.</li><li>Anthropic nahm laut der Kolumne rund 107 Milliarden Dollar ein, den bisher grössten IPO überhaupt.</li><li>Das Unternehmen wurde vor sechs Jahren gegründet. Zeitweise erreichte sein Wert rund 1&#39;500 Milliarden. Die Kolumne nennt die Währung nicht.</li><li>Dieser Wert entspricht ungefähr den sechs wertvollsten Unternehmen der Schweizer Börse zusammen, von Roche bis Richemont.</li><li>Zwei Drittel seiner 5&#39;300 Mitarbeitenden sind heute Millionäre, und mindestens sieben sind Milliardäre.</li><li>Die Aktien eröffneten bei 111,50 Dollar, stiegen um einige Prozent und schlossen den ersten Handelstag bei 97 Dollar.</li><li>Laut der Financial Times machten Personen, denen Aktien zu 83 Dollar zugeteilt wurden, 17 Prozent Gewinn. Frühe Käufer zum Marktpreis liegen dagegen 16 Prozent im Minus.</li><li>Zwei Handelstage später lag der Kurs rund 10 Prozent tiefer, bei 87 Dollar. Die Kolumne ist ein Meinungsbeitrag und warnt Kleinanleger davor, IPOs zu meiden.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Small investors who buy after the price has risen can lose money quickly.</span><span class="de" lang="de">Kleinanleger, die nach einem Kursanstieg kaufen, können rasch Geld verlieren.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/05/haende-weg-von-ipos/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3ead8124e4" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Nvidia CEO&#39;s Senate hearing scrutinised over Trump administration ties</span><span class="de" lang="de">Nvidia-Chef im US-Senat: Verbindungen zur Trump-Regierung stehen in der Kritik</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/634192.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Nvidia&#39;s chief executive Jensen Huang faces US scrutiny over an affair with an alleged Chinese spy. An expert says the probe now reaches the US trade minister and President Trump.</span><span class="de" lang="de">Nvidia-Chef Jensen Huang steht in den USA wegen einer Affäre mit einer mutmasslichen chinesischen Spionin unter Druck. Eine Expertin sagt, die Untersuchung reiche nun bis zum US-Handelsminister und zu Präsident Trump.</span></p>
+    
+    <ul class="en"><li>Huang is again chief executive of Nvidia, a US maker of AI chips. The affair scandal is not over.</li><li>This week Huang testified before a US congressional committee.</li><li>Huang says he had no idea his lover could be a Chinese spy. Expert Cathryn Clüver Ashbrook of the Bertelsmann Foundation finds this hard to believe.</li><li>Both Republicans and Democrats say Huang endangered US national security. Republicans plan an official summons for Commerce Secretary Howard Lutnik.</li><li>After a visit in Asia, Nvidia&#39;s own staff concluded that the firm Megaspeed was not a reliable customer. The affair continued for over half a year more.</li><li>The expert says Trump and Lutnik profit from their Nvidia shares. She says &#39;insider trading&#39; could describe this.</li><li>In a 12-hour closed hearing in the House of Representatives, Trump reportedly urged Huang to give the US 50% of certain chip sales to China.</li><li>Trump says he still sees Huang as the right leader for Nvidia, but could change his mind. The expert says pressure on Trump is growing, and Republicans lost ground in the midterm elections.</li></ul>
+    <ul class="de" lang="de"><li>Huang ist wieder Chef von Nvidia, einem US-Hersteller von KI-Chips. Der Affärenskandal ist noch nicht ausgestanden.</li><li>Diese Woche sagte Huang vor einem Ausschuss des US-Kongresses aus.</li><li>Huang sagt, er habe keine Ahnung gehabt, dass seine Geliebte eine chinesische Spionin sein könnte. Expertin Cathryn Clüver Ashbrook von der Bertelsmann Stiftung findet das kaum glaubwürdig.</li><li>Sowohl Republikaner als auch Demokraten sagen, Huang habe die nationale Sicherheit der USA gefährdet. Die Republikaner planen eine offizielle Vorladung von Handelsminister Howard Lutnik.</li><li>Nach einem Besuch in Asien kam das eigene Personal von Nvidia zum Schluss, dass die Firma Megaspeed kein verlässlicher Kunde sei. Die Affäre dauerte danach noch über ein halbes Jahr an.</li><li>Die Expertin sagt, Trump und Lutnik profitierten von ihren Nvidia-Aktien. «Insiderhandel» könnte dies beschreiben, sagt sie.</li><li>In einer zwölfstündigen nichtöffentlichen Anhörung im Repräsentantenhaus soll Trump Huang Berichten zufolge gedrängt haben, den USA 50 Prozent bestimmter Chipverkäufe nach China zukommen zu lassen.</li><li>Trump sagt, er sehe Huang weiterhin als den richtigen Chef für Nvidia, könnte aber seine Meinung ändern. Die Expertin sagt, der Druck auf Trump wachse. Die Republikaner hätten bei den Zwischenwahlen an Boden verloren.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/usa/usa-unter-trump-der-praesident-und-der-handelsminister-profitieren-von-nvidia" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-2508b70b28" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">First 13th AHV pension payments are being made this month</span><span class="de" lang="de">Die ersten 13. AHV-Renten werden diesen Monat ausbezahlt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/938785.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">About 2.7 million people in Switzerland and abroad receive the 13th AHV pension for the first time. Payment dates vary, and pensioners have mixed plans for the money.</span><span class="de" lang="de">Rund 2,7 Millionen Menschen in der Schweiz und im Ausland erhalten die 13. AHV-Rente erstmals. Die Auszahlungstermine unterscheiden sich, und die Rentnerinnen und Rentner haben unterschiedliche Pläne für das Geld.</span></p>
+    
+    <ul class="en"><li>AHV is Switzerland&#39;s state old-age pension. The 13th AHV pension is an extra payment on top of the regular monthly pension.</li><li>Many compensation funds (Ausgleichskassen, the offices that pay pensions) make the payments, so the exact date differs.</li><li>In a street poll in Arbon on Lake Constance, pensioners gave different plans, from saving and small treats to donating.</li><li>Foundations and charities urge well-off pensioners to donate their extra pension, because the law does not allow simply waiving it.</li><li>One couple says they donate part of their pension each year, but will not give this payment away.</li><li>One retiree says he needs the money for doctor visits and would prefer more money each month.</li><li>Another couple has not decided yet. Another retiree says people should simply enjoy the money while they can.</li></ul>
+    <ul class="de" lang="de"><li>Die AHV ist die staatliche Altersvorsorge der Schweiz. Die 13. AHV-Rente ist eine Zusatzzahlung zur regulären Monatsrente.</li><li>Viele Ausgleichskassen (Stellen, die Renten auszahlen) überweisen das Geld. Deshalb unterscheidet sich das genaue Datum.</li><li>In einer Umfrage auf der Strasse in Arbon am Bodensee nannten Rentnerinnen und Rentner unterschiedliche Pläne, vom Sparen über kleine Freuden bis zum Spenden.</li><li>Stiftungen und Hilfswerke fordern wohlhabende Rentnerinnen und Rentner auf, ihre zusätzliche Rente zu spenden. Das Gesetz erlaubt keinen einfachen Verzicht.</li><li>Ein Ehepaar sagt, es spende jedes Jahr einen Teil seiner Rente. Diese Zusatzzahlung wolle es aber nicht verschenken.</li><li>Ein Rentner sagt, er brauche das Geld für Arztbesuche und hätte lieber monatlich mehr.</li><li>Ein anderes Ehepaar hat sich noch nicht entschieden. Ein weiterer Rentner sagt, man solle das Geld einfach geniessen, solange man es noch kann.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Payment dates depend on each pension fund, so pensioners may see the money on different days.</span><span class="de" lang="de">Die Auszahlungstermine hängen von der jeweiligen Ausgleichskasse ab. Rentnerinnen und Rentner sehen das Geld daher möglicherweise an verschiedenen Tagen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/erstmalige-auszahlung-13-ahv-was-tun-mit-dem-unverhofften-geldsegen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7a238f7c8c" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Swiss national team eliminated after 1-1 draw with Austria in playoff</span><span class="de" lang="de">Schweizer Nationalteam nach 1:1 gegen Österreich in der Barrage ausgeschieden</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/71d6bb.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Switzerland&#39;s women drew 1-1 with Austria in the second leg of a World Cup qualifying playoff. They miss the 2027 World Cup in Brazil.</span><span class="de" lang="de">Die Schweizer Frauen spielten im Rückspiel der WM-Qualifikations-Barrage 1:1 gegen Österreich. Sie verpassen die WM 2027 in Brasilien.</span></p>
+    
+    <ul class="en"><li>A playoff is a two-match knockout round. Switzerland had lost the first leg 0-1 to Austria.</li><li>Xhemaili scored a penalty in the 68th minute, after a video review (VAR) showed a foul on Seraina Piubel.</li><li>Austria&#39;s Eileen Campbell headed in a free-kick cross in the 81st minute, levelling the score at 1-1.</li><li>Switzerland won a second penalty late on. Sydney Schertenleib, 19, shot weakly and Mariella El Sherif saved it.</li><li>Switzerland had about 70% of the ball at times. They lacked finishing and creative ideas in attack.</li><li>Iman Beney hit a post, and Austria also hit the woodwork twice in the second half.</li><li>About 4,000 fans attended the 15,000-seat Franz-Horr-Stadion in Vienna, in near-freezing temperatures.</li></ul>
+    <ul class="de" lang="de"><li>Eine Barrage ist eine Ausscheidungsrunde über zwei Spiele. Die Schweiz hatte das Hinspiel 0:1 gegen Österreich verloren.</li><li>Xhemaili verwandelte in der 68. Minute einen Penalty. Der Video-Assistent (VAR) hatte zuvor ein Foul an Seraina Piubel gezeigt.</li><li>Eileen Campbell von Österreich köpfte in der 81. Minute eine Freistossflanke ein und glich zum 1:1 aus.</li><li>Gegen Ende erhielt die Schweiz einen zweiten Penalty. Sydney Schertenleib, 19, schoss schwach, und Mariella El Sherif hielt.</li><li>Die Schweiz hatte phasenweise rund 70 Prozent Ballbesitz. Im Angriff fehlte es ihr aber an Abschlussstärke und kreativen Ideen.</li><li>Iman Beney traf den Pfosten. Österreich traf in der zweiten Halbzeit ebenfalls zweimal das Gebälk.</li><li>Rund 4&#39;000 Fans besuchten das Franz-Horr-Stadion in Wien, das 15&#39;000 Plätze bietet. Die Temperaturen lagen nahe dem Gefrierpunkt.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/sport/fussball/frauen-nationalteam/playoff-rueckspiel-wm-quali-brasilien-traum-geplatzt-campbells-kopfball-ins-schweizer-herz" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0be3566175" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Odermatt second in Beaver Creek super-G, blocking Austrian triple</span><span class="de" lang="de">Odermatt Zweiter im Super-G von Beaver Creek und verhindert österreichischen Dreifacherfolg</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/5af0f9.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Raphael Haaser of Austria won the men&#39;s super-G at Beaver Creek, USA. Marco Odermatt of Switzerland finished second, 0.17 seconds behind.</span><span class="de" lang="de">Raphael Haaser aus Österreich gewann den Super-G der Männer in Beaver Creek (USA). Marco Odermatt aus der Schweiz wurde Zweiter, 0,17 Sekunden zurück.</span></p>
+    
+    <ul class="en"><li>A super-G is a fast ski race with fewer gates than a giant slalom. Beaver Creek&#39;s course is nicknamed the &#39;Birds of Prey&#39;.</li><li>Haaser finished in 1:09.76 minutes. It was his first win in his 111th World Cup start, at age 29.</li><li>Haaser is the 2025 giant slalom world champion. Vincent Kriechmayr of Austria was third, 0.24 seconds back.</li><li>Odermatt won the downhill the day before. He has now taken six super-G podiums at Beaver Creek, including three wins.</li><li>Franjo von Allmen, the Olympic champion, was 5th. Stefan Rogentin was 9th and Alexis Monney 12th.</li><li>Christof Innerhofer, almost 42, made his 356th World Cup start. No Italian has more.</li><li>Lucas Pinheiro Braathen, the overall World Cup leader, did not finish. Odermatt trails him by 28 points.</li><li>Next, the men race a giant slalom in Beaver Creek on Sunday. Then the tour moves to Val d&#39;Isère, France.</li></ul>
+    <ul class="de" lang="de"><li>Ein Super-G ist ein schnelles Skirennen mit weniger Toren als ein Riesenslalom. Die Strecke in Beaver Creek trägt den Übernamen «Birds of Prey».</li><li>Haaser fuhr in 1:09,76 Minuten. Es war sein erster Sieg, bei seinem 111. Weltcupstart, im Alter von 29 Jahren.</li><li>Haaser ist Riesenslalom-Weltmeister 2025. Der Österreicher Vincent Kriechmayr wurde Dritter, 0,24 Sekunden zurück.</li><li>Odermatt hatte am Vortag die Abfahrt gewonnen. Er hat nun sechs Super-G-Podeste in Beaver Creek erreicht, darunter drei Siege.</li><li>Franjo von Allmen, der Olympiasieger, wurde Fünfter. Stefan Rogentin belegte Platz 9 und Alexis Monney Platz 12.</li><li>Christof Innerhofer, bald 42 Jahre alt, absolvierte seinen 356. Weltcupstart. Kein Italiener hat mehr.</li><li>Lucas Pinheiro Braathen, der Führende im Gesamtweltcup, kam nicht ins Ziel. Odermatt liegt 28 Punkte hinter ihm.</li><li>Als Nächstes fahren die Männer am Sonntag in Beaver Creek einen Riesenslalom. Danach zieht die Tour weiter nach Val d&#39;Isère in Frankreich.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/sport/ski-alpin/weltcup-maenner/super-g-in-beaver-creek-odermatt-verhindert-als-zweiter-oesterreichischen-dreifachsieg" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3a11a33287" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Solothurn start-up Dental Robotics packs dental practice into rolling suitcase</span><span class="de" lang="de">Solothurner Start-up Dental Robotics packt Zahnarztpraxis in Rollkoffer</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/a84300.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Swiss start-up called Dental Robotics is building a portable dental kit. It packs a dental chair and treatment unit into a suitcase.</span><span class="de" lang="de">Ein Schweizer Start-up namens Dental Robotics entwickelt eine transportable Zahnarzt-Ausrüstung. Sie packt einen Behandlungsstuhl und eine Behandlungseinheit in einen Koffer.</span></p>
+    
+    <ul class="en"><li>Founder Dr. Arthur Sebestény, 31, runs the firm from Gossliwil, a village in the Solothurn canton.</li><li>He was born in Budapest and grew up in Frankfurt. He moved to Gossliwil three years ago with his wife Kinga, the co-founder.</li><li>The idea came from a student party. Friends asked him to check their teeth, and he had no practice with him.</li><li>The system is called &#39;Claire&#39;. It has a folding chair, stool, camera, iPad and treatment unit in one case under 20 kilograms.</li><li>Dental hygienists would use the camera and send images to dentists anywhere in real time.</li><li>The firm&#39;s motto is &#39;Dental Care Anywhere&#39;. It aims at prevention, to avoid costly repairs later.</li><li>In June, the firm won the W.A. de Vigier prize, worth 120,000 Swiss francs. About three in ten winners later fail, the article notes.</li><li>Claire exists so far only as a laptop design. Regional partners from Biel and Grenchen are helping with a prototype. It should be ready in twelve months.</li></ul>
+    <ul class="de" lang="de"><li>Gründer Dr. Arthur Sebestény, 31, führt die Firma aus Gossliwil, einem Dorf im Kanton Solothurn.</li><li>Er wurde in Budapest geboren und wuchs in Frankfurt auf. Vor drei Jahren zog er mit seiner Frau Kinga nach Gossliwil, die Mitgründerin ist.</li><li>Die Idee entstand an einer Studentenparty. Freunde baten ihn, ihre Zähne zu kontrollieren, doch er hatte keine Praxis dabei.</li><li>Das System heisst «Claire». Es besteht aus einem Klappstuhl, Hocker, Kamera, iPad und Behandlungseinheit in einem Koffer, der weniger als 20 Kilogramm wiegt.</li><li>Dentalhygienikerinnen würden die Kamera bedienen und Bilder in Echtzeit an Zahnärzte irgendwo senden.</li><li>Das Motto der Firma lautet «Dental Care Anywhere». Sie setzt auf Prävention, um später teure Reparaturen zu vermeiden.</li><li>Im Juni gewann die Firma den W.A.-de-Vigier-Preis, der mit 120&#39;000 Franken dotiert ist. Etwa drei von zehn Gewinnern scheitern danach, schreibt der Artikel.</li><li>Claire existiert bisher nur als Laptop-Entwurf. Regionale Partner aus Biel und Grenchen helfen bei einem Prototyp. Er soll in zwölf Monaten fertig sein.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/jungunternehmer-aus-provinz-dieses-start-up-packt-die-zahnarztpraxis-in-den-rollkoffer" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-25d72883d6" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Syria&#39;s Alawite survivors struggle with trauma and fear of new attacks</span><span class="de" lang="de">Syriens überlebende Alawiten kämpfen mit Trauma und Angst vor neuen Angriffen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/6d8687.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Syria&#39;s Alawite minority still lives in fear. Two families describe losses from a March 2025 wave of violence in coastal Syria.</span><span class="de" lang="de">Syriens alawitische Minderheit lebt weiterhin in Angst. Zwei Familien berichten von Verlusten bei der Gewaltwelle im März 2025 an der syrischen Küste.</span></p>
+    
+    <ul class="en"><li>The Alawites are a religious minority. The toppled Assad family, who ruled Syria, also belonged to this group.</li><li>Violence against Alawites broke out in March 2025 around the coastal town of Dschabla. Attackers often targeted people with no link to the Assads.</li><li>Amira, a pseudonym, lost her husband and two sons. Masked men shot her husband on the pavement and killed her sons on the stairs.</li><li>Amira now lives alone in a small flat. She has packed her family&#39;s photos away in boxes because she cannot look at them.</li><li>Maher, also a pseudonym, lives in the port city of Banjas. His brother was killed about a year and a half ago.</li><li>Maher says killings of Alawites continue. Alawite girls are abducted, and some families no longer send daughters to school.</li><li>Maher survived because a Sunni friend hid him and his wife in a van. Sunnis are the largest branch of Islam.</li><li>Maher is a trained teacher but cannot work. The Assads banned many Alawites from jobs, and his ID card was confiscated. He risks arrest at checkpoints.</li></ul>
+    <ul class="de" lang="de"><li>Die Alawiten sind eine religiöse Minderheit. Auch die gestürzte Familie Assad, die Syrien regierte, gehörte dieser Gruppe an.</li><li>Gewalt gegen Alawiten brach im März 2025 rund um die Küstenstadt Dschabla aus. Die Angreifer nahmen oft Menschen ins Visier, die nichts mit den Assads zu tun hatten.</li><li>Amira, ein Pseudonym, verlor ihren Mann und zwei Söhne. Maskierte Männer erschossen ihren Mann auf dem Trottoir und töteten ihre Söhne auf der Treppe.</li><li>Amira lebt heute allein in einer kleinen Wohnung. Die Fotos ihrer Familie hat sie in Kartons verpackt, weil sie sie nicht ansehen kann.</li><li>Maher, ebenfalls ein Pseudonym, lebt in der Hafenstadt Banjas. Sein Bruder wurde vor etwa eineinhalb Jahren getötet.</li><li>Maher sagt, die Tötungen von Alawiten gehen weiter. Alawitische Mädchen werden entführt, und manche Familien schicken ihre Töchter nicht mehr zur Schule.</li><li>Maher überlebte, weil ein sunnitischer Freund ihn und seine Frau in einem Lieferwagen versteckte. Sunniten sind der grösste Zweig des Islams.</li><li>Maher ist ausgebildeter Lehrer, kann aber nicht arbeiten. Die Assads hatten vielen Alawiten Stellen untersagt, und sein Ausweis wurde eingezogen. An Checkpoints riskiert er eine Verhaftung.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/verfolgt-in-syrien-die-alawiten-werden-den-horror-im-kopf-nicht-mehr-los" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-2d58e73d16" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">CIA chief: Putin plans another winter offensive against Ukraine</span><span class="de" lang="de">CIA-Chef: Putin plant eine weitere Winteroffensive gegen die Ukraine</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/348f3f6f-d260-44e5-b580-86386c746078_27c3f787.jpg?itok=yk6rVPEJ&amp;v=1796528004" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">CIA Director John Ratcliffe gave a wide-ranging interview. He said Russia is unlikely to end its war on Ukraine this winter.</span><span class="de" lang="de">CIA-Direktor John Ratcliffe gab ein breit angelegtes Interview. Er sagte, Russland werde seinen Krieg gegen die Ukraine diesen Winter wahrscheinlich nicht beenden.</span></p>
+    
+    <ul class="en"><li>Ratcliffe is the head of the CIA, the US foreign intelligence agency.</li><li>He said US President Donald Trump is using economic pressure on Iran and showing &#39;strategic patience&#39;.</li><li>Ratcliffe said he personally gave Cuba&#39;s leaders a warning of possible US military action from Trump.</li><li>He said US intelligence knows exactly what Iran is doing with its nuclear programme.</li><li>He also said he does not trust the word of an unnamed party. The preview cuts off there, so details are missing.</li><li>Only a short preview of this interview was available, so the full context is unclear.</li></ul>
+    <ul class="de" lang="de"><li>Ratcliffe leitet die CIA, den US-Auslandsgeheimdienst.</li><li>Er sagte, US-Präsident Donald Trump setze wirtschaftlichen Druck auf den Iran und zeige «strategische Geduld».</li><li>Ratcliffe sagte, er habe den Führungspersonen Kubas persönlich eine Warnung vor möglichen militärischen Aktionen der USA überbracht, die von Trump ausgehen könnten.</li><li>Er sagte, die US-Geheimdienste wüssten genau, was der Iran mit seinem Atomprogramm mache.</li><li>Er sagte zudem, dass er dem Wort einer nicht genannten Partei nicht traue. Die Vorschau bricht an dieser Stelle ab, daher fehlen Details.</li><li>Nur eine kurze Vorschau dieses Interviews war verfügbar, daher ist der vollständige Zusammenhang unklar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/russia-central-asia/article/3377000/patient-putin-banking-another-winter-offensive-break-ukraine-cia-chief" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-20ccc0f726" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">US executes Nidal Hasan by firing squad at Fort Hood</span><span class="de" lang="de">USA vollstrecken Todesurteil an Nidal Hasan per Erschiessungskommando in Fort Hood</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/12f5e63a-c7eb-4d88-8937-b28865be1930_c2abc96a.jpg?itok=p-gAb821&amp;v=1796500381" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The US military executed Nidal Hasan by firing squad on Saturday at Fort Hood, Texas. He was convicted of a 2009 shooting that killed 13 people.</span><span class="de" lang="de">Das US-Militär hat Nidal Hasan am Samstag in Fort Hood, Texas, durch ein Erschiessungskommando hingerichtet. Er war für eine Schiesserei verurteilt worden, bei der 2009 13 Menschen starben.</span></p>
+    
+    <ul class="en"><li>Hasan, 56, was a former US Army major and psychiatrist. He shot soldiers preparing for deployment at Fort Hood in November 2009.</li><li>Thirteen people died: twelve soldiers and one civilian. Dozens more were wounded, and Hasan was shot and arrested.</li><li>A military court sentenced him to death in 2013. He had shouted &#39;Allahu Akbar&#39; (&#39;God is great&#39;) during the attack.</li><li>A 14-soldier firing squad carried out the execution. The army said the soldiers volunteered for the task.</li><li>About 55 people witnessed it, including victims&#39; relatives and survivors. Two selected journalists were also present.</li><li>It was the first US military execution in 65 years. It was also the first firing-squad execution since 1945.</li><li>The US Supreme Court refused to halt the execution about ten minutes before it was due. A Handelsblatt news list also mentions an earlier court pause, but the sources do not explain how that ended.</li><li>Defence Secretary Pete Hegseth wanted a livestream. After bipartisan criticism, Trump cancelled it, but he backed the execution as an &#39;act of justice&#39;.</li></ul>
+    <ul class="de" lang="de"><li>Hasan, 56, war ein früherer US-Armeemajor und Psychiater. Im November 2009 erschoss er in Fort Hood Soldaten, die sich auf einen Einsatz vorbereiteten.</li><li>Dreizehn Menschen starben: zwölf Soldaten und ein Zivilist. Dutzende weitere wurden verletzt, Hasan wurde angeschossen und verhaftet.</li><li>Ein Militärgericht verurteilte ihn 2013 zum Tod. Während des Angriffs hatte er «Allahu Akbar» («Gott ist gross») gerufen.</li><li>Ein Erschiessungskommando aus 14 Soldaten vollzog die Hinrichtung. Die Armee erklärte, die Soldaten hätten sich freiwillig für die Aufgabe gemeldet.</li><li>Rund 55 Personen waren Zeugen, darunter Angehörige der Opfer und Überlebende. Zwei ausgewählte Journalisten waren ebenfalls anwesend.</li><li>Es war die erste Hinrichtung durch das US-Militär seit 65 Jahren. Zudem war es die erste Hinrichtung durch ein Erschiessungskommando seit 1945.</li><li>Der Supreme Court der USA lehnte es ab, die Hinrichtung etwa zehn Minuten vor dem geplanten Termin zu stoppen. Eine Nachrichtenübersicht des Handelsblatts erwähnt zudem eine frühere Gerichtspause, doch die Quellen erklären nicht, wie diese endete.</li><li>Verteidigungsminister Pete Hegseth wollte einen Livestream. Nach parteiübergreifender Kritik sagte Trump ihn ab, unterstützte die Hinrichtung aber als «Akt der Gerechtigkeit».</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3376993/us-firing-squad-executes-nidal-hasan-fort-hood-where-he-killed-13-people" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/todesstrafe-erschiessungskommando-des-us-militaers-richtet-attentaeter-hin/100275254.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/usa-erste-militaerhinrichtung-in-den-usa-seit-65-jahren-vollzogen/29669594.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/attentaeter-von-fort-hood-erste-militaerhinrichtung-in-den-usa-seit-65-jahren-vollzogen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c47559b276" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Pakistan says all seven gunmen killed after mining camp attack</span><span class="de" lang="de">Pakistan meldet Tod aller sieben Bewaffneten nach Angriff auf Minencamp</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/944eadca-afd4-4178-9ee7-39712bac7a79_fae635cf.jpg?itok=X4iSbge5&amp;v=1796492562" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Pakistan says its security forces killed all seven gunmen who attacked a mining camp in Balochistan. The attackers had killed eight hostages first.</span><span class="de" lang="de">Pakistan meldet, seine Sicherheitskräfte hätten alle sieben Bewaffneten getötet, die ein Minencamp in Balochistan angegriffen haben. Die Angreifer hatten zuvor acht Geiseln getötet.</span></p>
+    
+    <ul class="en"><li>The attack hit a copper and gold mining camp in Balochistan, a province in southwestern Pakistan.</li><li>The attackers killed eight hostages, including five Pakistani civilians and three foreign workers.</li><li>Sources disagree on the foreign victims&#39; nationalities. SCMP lists one Australian and two South Africans. Handelsblatt lists two Australians and one South African.</li><li>One Pakistani soldier died in the firefight that followed. The army rescued about two dozen hostages during the operation.</li><li>The government says over 1,000 workers were evacuated without casualties. Attackers filmed propaganda videos before killing the hostages.</li><li>The Balochistan Liberation Front (BLF), a separatist group seeking independence, claimed the attack.</li><li>Pakistan says a network backed by India was behind the attack. India rejects this claim.</li><li>Prime Minister Shehbaz Sharif condemned the attack and promised to prosecute everyone involved.</li></ul>
+    <ul class="de" lang="de"><li>Der Angriff traf ein Kupfer- und Goldminencamp in Balochistan, einer Provinz im Südwesten Pakistans.</li><li>Die Angreifer töteten acht Geiseln, darunter fünf pakistanische Zivilisten und drei ausländische Arbeiter.</li><li>Die Quellen sind sich über die Nationalitäten der ausländischen Opfer uneinig. Die SCMP nennt einen Australier und zwei Südafrikaner. Das Handelsblatt nennt zwei Australier und einen Südafrikaner.</li><li>Ein pakistanischer Soldat starb im anschliessenden Feuergefecht. Die Armee befreite im Einsatz rund zwei Dutzend Geiseln.</li><li>Die Regierung sagt, über 1&#39;000 Arbeiter seien ohne Verluste evakuiert worden. Die Angreifer filmten Propagandavideos, bevor sie die Geiseln töteten.</li><li>Die Balochistan Liberation Front (BLF), eine separatistische Gruppe, die Unabhängigkeit anstrebt, bekannte sich zu dem Angriff.</li><li>Pakistan sagt, hinter dem Angriff stehe ein von Indien unterstütztes Netzwerk. Indien weist diese Behauptung zurück.</li><li>Premierminister Shehbaz Sharif verurteilte den Angriff und versprach, alle Beteiligten strafrechtlich zu verfolgen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Security problems are slowing a major foreign-backed mining project in Pakistan.</span><span class="de" lang="de">Sicherheitsprobleme bremsen ein grosses, ausländisch unterstütztes Bergbauprojekt in Pakistan.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/asia/south-asia/article/3376991/pakistan-says-all-terrorists-killed-after-8-hostages-die-mining-camp-attack" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/terrorangriff-in-unruheregion-armee-beendet-geiselnahme-in-pakistan-acht-arbeiter-getoetet/100275277.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-115bb6d613" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">China&#39;s Tianwen-2 probe collects first samples from asteroid 2016 HO3</span><span class="de" lang="de">Chinas Sonde Tianwen-2 sammelt erste Proben vom Asteroiden 2016 HO3</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/bfd432b5-eb8a-4550-849f-b012f8af2dcb_6fa40b38.jpg?itok=_6r9DlGJ&amp;v=1796476590" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">China&#39;s Tianwen-2 space probe collected its first samples from an asteroid. The China National Space Administration (CNSA) announced it.</span><span class="de" lang="de">Chinas Raumsonde Tianwen-2 hat ihre ersten Proben von einem Asteroiden gesammelt. Die China National Space Administration (CNSA) gab dies bekannt.</span></p>
+    
+    <ul class="en"><li>The probe collected samples from asteroid 2016 HO3, a quasi-satellite of Earth. Such objects stay near Earth while orbiting the sun.</li><li>The probe briefly touched down on the asteroid&#39;s surface on Saturday, CNSA told the Xinhua state news agency.</li><li>The mission is part of China&#39;s push to match the US and Japan in returning pristine space rocks to Earth.</li><li>Unchanged space rocks may hold clues about how the solar system formed.</li><li>Only a short preview was available. The source does not give details on sample size or return timing.</li></ul>
+    <ul class="de" lang="de"><li>Die Sonde sammelte Proben vom Asteroiden 2016 HO3, einem Quasi-Satelliten der Erde. Solche Objekte bleiben in Erdnähe, während sie die Sonne umkreisen.</li><li>Die Sonde setzte am Samstag kurz auf der Oberfläche des Asteroiden auf, teilte die CNSA der staatlichen Nachrichtenagentur Xinhua mit.</li><li>Die Mission ist Teil von Chinas Bestreben, bei der Rückholung unberührter Weltraumgesteine zur Erde mit den USA und Japan gleichzuziehen.</li><li>Unberührte Weltraumgesteine könnten Hinweise darauf liefern, wie sich das Sonnensystem gebildet hat.</li><li>Nur eine kurze Vorschau war verfügbar. Die Quelle nennt keine Details zur Probenmenge oder zum Rückkehrzeitpunkt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/china/science/article/3376984/chinas-tianwen-2-probe-collects-first-samples-near-earth-asteroid-2016-ho3" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-472ec78655" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">UK spy chief says over 600,000 Russian troops killed in Ukraine</span><span class="de" lang="de">Britischer Geheimdienstchef: Über 600&#39;000 russische Soldaten in der Ukraine getötet</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/4a751397-f046-41e3-80cd-d312de1e4fb2_e3832939.jpg?itok=R3X_FLF7&amp;v=1796472692" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Britain&#39;s foreign intelligence chief says over 600,000 Russian soldiers have been killed in Ukraine. The claim came in a speech on Saturday.</span><span class="de" lang="de">Der britische Chef des Auslandsgeheimdiensts sagt, dass über 600&#39;000 russische Soldaten in der Ukraine getötet wurden. Die Aussage fiel in einer Rede am Samstag.</span></p>
+    
+    <ul class="en"><li>Blaise Metreweli leads the UK&#39;s foreign intelligence service, which gathers secrets abroad.</li><li>She spoke at the Doha Forum, a security conference held in Qatar.</li><li>She said Russia has suffered over 1.6 million casualties (dead or wounded) in Ukraine.</li><li>She said about 50,000 Russian troops are killed or wounded on the battlefield every month.</li><li>She said the losses include men recruited from Africa, Asia and Latin America.</li><li>The invasion began nearly five years ago, in February 2022.</li><li>The preview cuts off mid-sentence on a claim that Russia has taken just over 0.3 per cent.</li></ul>
+    <ul class="de" lang="de"><li>Blaise Metreweli leitet den britischen Auslandsgeheimdienst, der im Ausland Informationen beschafft.</li><li>Sie sprach am Doha Forum, einer Sicherheitskonferenz in Katar.</li><li>Sie sagte, Russland habe in der Ukraine über 1.6 Millionen Verluste erlitten (Tote oder Verwundete).</li><li>Sie sagte, jeden Monat würden rund 50&#39;000 russische Soldaten auf dem Schlachtfeld getötet oder verwundet.</li><li>Sie sagte, zu den Verlusten gehörten Männer, die in Afrika, Asien und Lateinamerika angeworben worden seien.</li><li>Die Invasion begann vor knapp fünf Jahren, im Februar 2022.</li><li>Die Vorschau bricht mitten im Satz ab, bei einer Aussage, dass Russland knapp über 0.3 Prozent des Gebiets erobert habe.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Casualty figures show the scale of Russia&#39;s losses and the cost of the war to both sides.</span><span class="de" lang="de">Die Verlustzahlen zeigen das Ausmass der russischen Verluste und die Kosten des Krieges für beide Seiten.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/russia-central-asia/article/3376982/over-600000-russian-troops-killed-ukraine-uk-spy-agency-boss" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-709ba51583" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Bar chief urges sentiment in Wang Fuk Court compulsory purchases</span><span class="de" lang="de">Anwaltskammer-Chef fordert Rücksicht auf Gefühle bei Zwangskäufen im Wang Fuk Court</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/0b94ecc2-df9a-4872-9cfb-2ea263b6411f_8ea8c20b.jpg?itok=S7C_4Sw-&amp;v=1796463183" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The head of the Hong Kong Bar Association asks the government to consider homeowners&#39; feelings. This applies if it forces sales of flats at fire-hit Wang Fuk Court.</span><span class="de" lang="de">Der Chef der Hongkonger Bar Association fordert die Regierung auf, die Gefühle der Eigentümer zu berücksichtigen. Das betrifft den Fall, dass sie Wohnungen im brandgeschädigten Wang Fuk Court zwangsweise kauft.</span></p>
+    
+    <ul class="en"><li>Jose-Antonio Maurellet, the Bar Association chairman, made the call in a televised interview on Saturday.</li><li>The Bar Association is the professional body for barristers, Hong Kong&#39;s trial lawyers.</li><li>The government may use legal means, known as compulsory purchase, to buy flats from owners who refuse to sell.</li><li>A deadly fire at Wang Fuk Court in Tai Po killed at least 168 people.</li><li>Maurellet also urged a leniency mechanism for whistle-blowers in proposed criminal trials for bid-rigging.</li><li>Bid-rigging is secret collusion to fix prices in tenders, such as public contracts.</li></ul>
+    <ul class="de" lang="de"><li>Jose-Antonio Maurellet, der Vorsitzende der Bar Association, machte den Aufruf am Samstag in einem Fernsehinterview.</li><li>Die Bar Association ist der Berufsverband der Barristers, also der Prozessanwälte in Hongkong.</li><li>Die Regierung kann rechtliche Mittel einsetzen, die als Zwangskauf bekannt sind, um Wohnungen von Eigentümern zu kaufen, die nicht verkaufen wollen.</li><li>Bei einem tödlichen Brand im Wang Fuk Court in Tai Po starben mindestens 168 Menschen.</li><li>Maurellet forderte zudem eine Kronzeugenregelung für Hinweisgeber in den geplanten Strafverfahren wegen Submissionsabsprachen.</li><li>Submissionsabsprachen sind geheime Absprachen, um Preise bei Ausschreibungen festzulegen, etwa bei öffentlichen Aufträgen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Forced sales would affect residents who lost homes in the fire and want to stay in their flats.</span><span class="de" lang="de">Zwangskäufe würden Bewohner treffen, die ihr Zuhause beim Brand verloren haben und in ihren Wohnungen bleiben wollen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/law-and-crime/article/3376974/put-sentiment-heart-wang-fuk-court-compulsory-purchases-bar-chief-says" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-115852f21a" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus&#39; Falei reaches 2026 Open Angers final</span><span class="de" lang="de">Belarussin Falei erreicht den Final des Open Angers 2026</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796492349_189927_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian tennis player Falei reached the final of the Open Angers tournament in France. She beat China&#39;s Zhang Shuai in the semifinal.</span><span class="de" lang="de">Die belarussische Tennisspielerin Falei hat den Final des Turniers Open Angers in Frankreich erreicht. Im Halbfinal besiegte sie die Chinesin Zhang Shuai.</span></p>
+    
+    <ul class="en"><li>Falei won 7-5, 6-3 in about an hour and a half.</li><li>Falei is ranked world number 200; Zhang Shuai is ranked world number 134.</li><li>A world ranking is a player&#39;s position based on recent tournament results, with 1 as the best.</li><li>The source is a short preview, so the rest of the match details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Falei gewann 7-5, 6-3 in rund eineinhalb Stunden.</li><li>Falei ist auf Platz 200 der Weltrangliste, Zhang Shuai auf Platz 134.</li><li>Die Weltrangliste zeigt die Position einer Spielerin aufgrund ihrer jüngsten Turnierresultate, wobei 1 die beste Position ist.</li><li>Die Quelle ist eine kurze Vorschau, daher fehlen die übrigen Details des Spiels.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/sport/view/belarus-falei-reaches-2026-open-angers-final-189927-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f9617753ff" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Ukrainian MP says no structure yet to lead Ukraine to peace</span><span class="de" lang="de">Ukrainischer Abgeordneter sagt, es gebe noch keine Struktur, die zum Frieden führt</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1796483354_189922_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukrainian MP Artyom Dmitruk says destroying Ukraine will not end the war. He says no force yet exists to lead Ukraine to peace.</span><span class="de" lang="de">Der ukrainische Abgeordnete Artyom Dmitruk sagt, die Zerstörung der Ukraine werde den Krieg nicht beenden. Er sagt, es gebe bisher keine Kraft, die die Ukraine zum Frieden führen könne.</span></p>
+    
+    <ul class="en"><li>Dmitruk made the comments in a new episode of BelTA&#39;s V Teme (On Point) project.</li><li>BelTA is Belarus&#39;s state news agency, so its reporting is state-backed.</li><li>He said no current force in Ukraine can bring peace or stop civilian deaths.</li><li>The source is a short preview, so the rest of the episode is not available.</li></ul>
+    <ul class="de" lang="de"><li>Dmitruk äusserte sich in einer neuen Folge des Projekts V Teme (On Point) von BelTA.</li><li>BelTA ist die staatliche Nachrichtenagentur Belarus. Ihre Berichterstattung ist daher staatlich gestützt.</li><li>Er sagte, keine aktuelle Kraft in der Ukraine könne Frieden bringen oder die Tötung von Zivilisten stoppen.</li><li>Die Quelle ist eine kurze Vorschau, daher ist der Rest der Folge nicht verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/ukrainian-mp-ukraine-does-not-yet-have-the-structure-that-should-lead-the-country-to-peace-189922-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a6317eb06e" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus deputy PM sees Togo as promising partner</span><span class="de" lang="de">Belarus’ Vizepremierminister sieht Togo als vielversprechenden Partner</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1796484573_189923_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus&#39;s deputy prime minister held talks with Togo&#39;s prime minister. Belarus is a country in eastern Europe; Togo is in West Africa.</span><span class="de" lang="de">Der Vizepremierminister Belarus’ hat Gespräche mit dem Premierminister Togos geführt. Belarus ist ein Land in Osteuropa; Togo liegt in Westafrika.</span></p>
+    
+    <ul class="en"><li>BelTA, the Belarusian state news agency, reports the meeting. It is the only source.</li><li>Only a short teaser was readable, so the talks&#39; content is unknown.</li><li>The report says Belarus sees Togo as a promising partner.</li><li>The Togolese prime minister is Faure Essozimna Gnassingbé.</li><li>The deputy prime minister is not named in the available text.</li></ul>
+    <ul class="de" lang="de"><li>BelTA, die staatliche Nachrichtenagentur Belarus, berichtet über das Treffen. Sie ist die einzige Quelle.</li><li>Nur ein kurzer Teaser war lesbar, daher ist der Inhalt der Gespräche unbekannt.</li><li>Der Bericht sagt, Belarus sehe Togo als vielversprechenden Partner.</li><li>Der togoische Premierminister ist Faure Essozimna Gnassingbé.</li><li>Der Vizepremierminister wird im verfügbaren Text nicht namentlich genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/deputy-pm-belarus-sees-togo-as-a-promising-partner-189923-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
