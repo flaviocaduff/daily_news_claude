@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-12-07</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Monday, 7 December 2026</span><span class="de" lang="de">Montag, 7. Dezember 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">28 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 6 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:12</span>
+  <audio controls preload="none" src="2026-12-07.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-5c66f25217" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/CAaXH9VMvgLg/cover/900/506/0/0/104/104/0.5/0.5/attendees-at-the-lg-energy-solution-co.-booth-in-the-interbattery-exhibition-in-seoul-south-korea.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class=""><span class="rank">1</span><span class="en">LG Energy Solution halts global battery production after cyberattack</span><span class="de" lang="de">LG Energy Solution stoppt weltweit Batterieproduktion nach Cyberangriff</span></h3>
+    <p class=""><span class="en">After a cyberattack, South Korea&#39;s LG Energy Solution has stopped production at all its sites, affecting one of the leading EV battery makers.</span><span class="de" lang="de">Nach einem Cyberangriff hat der südkoreanische Konzern LG Energy Solution die Produktion an allen Standorten gestoppt. Betroffen ist einer der führenden Hersteller von Batterien für Elektroautos.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-36233c58fd" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/53d467.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Michael Graber withdraws candidacy for Parmelin&#39;s Federal Council seat</span><span class="de" lang="de">Michael Graber zieht Kandidatur für Parmelins Bundesratssitz zurück</span></h3>
+    <p class="clamp3"><span class="en">Valais SVP National Councillor Michael Graber has withdrawn his candidacy for the Federal Council seat being vacated by Guy Parmelin.</span><span class="de" lang="de">Der Walliser SVP-Nationalrat Michael Graber hat seine Kandidatur für den Bundesratssitz zurückgezogen, der durch den Rücktritt von Guy Parmelin frei wird.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Inside Paradeplatz</div>
+  </div>
+</a><a class="card" href="#s-4fc65af253" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff54556e-ff3e-4351-9018-15d58a665720_f3764b33.jpg?itok=7Txam27s&amp;v=1796613063" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Eisenkot announces new government in Israel, set to unseat Netanyahu</span><span class="de" lang="de">Eisenkot kündigt neue Regierung in Israel an und will Netanyahu ablösen</span></h3>
+    <p class="clamp3"><span class="en">Gadi Eisenkot informed President Isaac Herzog he has formed a government, with a Knesset confidence vote due within a week.</span><span class="de" lang="de">Gadi Eisenkot hat Präsident Isaac Herzog mitgeteilt, dass er eine Regierung gebildet hat. Innerhalb einer Woche soll die Knesset ihr das Vertrauen aussprechen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt, SRF News</div>
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-2b2a7e941b" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/ntX2vsJws9R8/cover/900/506/0/0/107/106/0.5/0.5/aussenminister-wadephul-in-china.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Wadephul urges China to do more for Ukraine peace</span><span class="de" lang="de">Wadephul drängt China zu mehr Einsatz für Frieden in der Ukraine</span></h3>
+    <p class="clamp3"><span class="en">German Foreign Minister Wadephul travels to Beijing with clear demands that China step up its efforts toward peace in Ukraine.</span><span class="de" lang="de">Aussenminister Wadephul reist mit klaren Forderungen nach Peking: China soll sich stärker für Frieden in der Ukraine einsetzen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-83bb95a31f" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/k3-v-kNhuw3R/cover/900/506/0/0/149/148/0.5/0.5/autozulieferer.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">German auto suppliers face structural crisis from high costs</span><span class="de" lang="de">Deutsche Autozulieferer stecken wegen hoher Kosten in einer strukturellen Krise</span></h3>
+    <p class="clamp3"><span class="en">The automotive supplier industry is in a structural crisis, with high costs, location disadvantages and planned job cuts weighing on investment.</span><span class="de" lang="de">Die Zulieferindustrie der Autobranche steckt in einer strukturellen Krise. Hohe Kosten, Standortnachteile und geplante Stellenstreichungen belasten die Investitionen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-86abbb9191" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/9KJdfr8EO82e/cover/900/506/0/0/192/192/0.5/0.5/file-in-this-image-taken-from-video-provided-by-tvbs-alice-huang-attends-a-dinner-hosted-by-jensen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">FBI investigates Alice Huang; first US military execution in 65 years</span><span class="de" lang="de">FBI ermittelt gegen Alice Huang; erste US-Militärhinrichtung seit 65 Jahren</span></h3>
+    <p class="clamp3"><span class="en">The FBI is investigating Chinese businesswoman Alice Huang, the US carried out its first military execution in 65 years, and Hegseth seeks $1.5 trillion for the military.</span><span class="de" lang="de">Das FBI ermittelt gegen die chinesische Geschäftsfrau Alice Huang. Die USA haben erstmals seit 65 Jahren eine Militärhinrichtung vollstreckt. Verteidigungsminister Hegseth verlangt 1,5 Billionen Dollar für das Militär.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-963e8c6cc3" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/jHLBOtyrN9w-/cover/900/506/0/0/237/236/0.5/0.5/file-photo-a-view-shows-a-sign-with-the-name-of-vnukovo-international-airport-on-the-rooftop-of-its.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Reported US government plane lands in Moscow without announced visit</span><span class="de" lang="de">Mutmasslich US-Regierungsflugzeug in Moskau gelandet, ohne angekündigten Besuch</span></h3>
+    <p class="clamp3"><span class="en">A US government aircraft reportedly landed in Moscow although no visit had been announced, while Ukraine reports a 25% reduction in troop losses.</span><span class="de" lang="de">Ein US-Regierungsflugzeug soll in Moskau gelandet sein, obwohl kein Besuch angekündigt war. Die Ukraine meldet zugleich einen Rückgang der Truppenverluste um 25 Prozent.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ad394986bb" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/VNauxEKJsl7W/cover/900/506/0/0/300/300/0.5/0.5/soldat-in-schutzanzug-nach-nowitschok-angriff-in-england-2018-das-nervengift-ist-ein-international-geaechteter-kampfstoff..jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Authorities deem Novichok attacks in Germany possible, citing Russian intelligence</span><span class="de" lang="de">Behörden halten Nowitschok-Anschläge in Deutschland für möglich, unter Berufung auf russische Geheimdienste</span></h3>
+    <p class="clamp3"><span class="en">Germany&#39;s domestic intelligence registers more indications of Russian intelligence activity, and Thuringia&#39;s agency does not rule out nerve agent attacks.</span><span class="de" lang="de">Der deutsche Verfassungsschutz verzeichnet mehr Hinweise auf russische Geheimdienstaktivitäten, und die Behörde in Thüringen schliesst Anschläge mit Nervenkampfstoff nicht aus.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a81250c00d" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/dcOVc7J3o2ov/cover/900/506/0/0/156/157/0.5/0.5/the-us-national-security-agency-nsa-logo-and-binary-code-are-seen-in-this-illustration-taken-decem.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">NSA reportedly considers strict rules on AI cryptography research</span><span class="de" lang="de">NSA erwägt offenbar strenge Regeln für KI-Kryptografieforschung</span></h3>
+    <p class="clamp3"><span class="en">According to insiders, the NSA is considering far-reaching restrictions on AI-assisted cryptography research by AI developers over concerns about existing encryption.</span><span class="de" lang="de">Laut Insidern erwägt die NSA weitreichende Einschränkungen für KI-gestützte Kryptografieforschung durch KI-Entwickler, aus Sorge um bestehende Verschlüsselung.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-3e78a234b4" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-06-um-07.41.55-1024x593.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Crypto sentiment hits &#39;extreme fear&#39; after encryption-security warning</span><span class="de" lang="de">Krypto-Stimmung kippt in «extreme Angst» nach Warnung vor Sicherheitslücke bei Verschlüsselung</span></h3>
+    <p class="clamp3"><span class="en">Crypto sentiment reportedly reached &#39;extreme fear&#39; after warnings that encryption may be compromised, and Chrome plans warnings for affected sites from 15 March 2027.</span><span class="de" lang="de">Die Krypto-Stimmung soll «extreme Angst» erreicht haben, nachdem vor einer möglichen Kompromittierung der Verschlüsselung gewarnt wurde. Chrome plant ab dem 15. März 2027 Warnungen für betroffene Websites.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-b29b1c83e1" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Column: Federal Council vote could split SVP and Swiss language regions</span><span class="de" lang="de">Kommentar: Bundesratswahl könnte SVP und Sprachregionen spalten</span></h3>
+    <p class="clamp3"><span class="en">A commentary warns that Wednesday&#39;s Federal Council election could split the SVP and deepen the rift between French- and German-speaking Switzerland, with Thomas Aeschi possibly losing again.</span><span class="de" lang="de">Ein Kommentar warnt, dass die Bundesratswahl am Mittwoch die SVP spalten und den Graben zwischen West- und Deutschschweiz vertiefen könnte. Thomas Aeschi könnte erneut scheitern.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-eb7520d5b8" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-06-um-07.28.19.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Zurich Bahnhofquai tram stop reopens after one-year renovation</span><span class="de" lang="de">Tramhaltestelle Bahnhofquai in Zürich nach einjähriger Renovation wieder offen</span></h3>
+    <p class="clamp3"><span class="en">The Bahnhofquai tram stop at Zurich main station, closed for a year for renovation, reopens in one week, and the article questions delays at three Zurich construction sites.</span><span class="de" lang="de">Die Tramhaltestelle Bahnhofquai beim Zürcher Hauptbahnhof, ein Jahr lang wegen Renovation geschlossen, wird in einer Woche wieder eröffnet. Der Artikel hinterfragt Verzögerungen auf drei Baustellen in Zürich.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-9394488f1d" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/21b114e.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">National Council faces major debate on Swiss-EU Bilaterals III package</span><span class="de" lang="de">Nationalrat vor grosser Debatte über Bilaterale III mit der EU</span></h3>
+    <p class="clamp3"><span class="en">After the Council of States, the National Council is set to debate the new Bilaterals III treaty package between Switzerland and the EU.</span><span class="de" lang="de">Nach dem Ständerat berät nun der Nationalrat das neue Vertragspaket Bilaterale III zwischen der Schweiz und der EU.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9d7ec77df2" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d6e8c5.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Israel says it killed Hamas military chief in Gaza City airstrike</span><span class="de" lang="de">Israel sagt, es habe Hamas-Militärchef bei Luftangriff in Gaza-Stadt getötet</span></h3>
+    <p class="clamp3"><span class="en">According to the Israeli military, the Hamas military chief was killed in an airstrike in Gaza City.</span><span class="de" lang="de">Laut der israelischen Armee wurde der Militärchef der Hamas bei einem Luftangriff in Gaza-Stadt getötet.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post, Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-88f817c928" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/4165ed.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Swiss rocket propulsion from Payerne found in Ukraine war</span><span class="de" lang="de">Schweizer Raketenantrieb aus Payerne im Ukraine-Krieg gefunden</span></h3>
+    <p class="clamp3"><span class="en">Swiss weapons technology is meant to stay out of Ukraine, yet SRF documents two cases where Swiss-made technology, including a rocket propulsion unit from Payerne, reached the war despite export rules.</span><span class="de" lang="de">Schweizer Waffentechnik soll der Ukraine fernbleiben, doch das SRF dokumentiert zwei Fälle, in denen Technik aus der Schweiz trotz Exportregeln im Krieg landete, darunter ein Raketenantrieb aus Payerne.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a1df2081f4" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b1b07c.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Basel cloud outsourcing dispute heads toward court</span><span class="de" lang="de">Basler Streit um Cloud-Auslagerung steuert auf Gericht zu</span></h3>
+    <p class="clamp3"><span class="en">The Basel administration wants to move IT systems to the cloud, but the data protection commissioner is blocking it, and a court case looms.</span><span class="de" lang="de">Die Basler Verwaltung will IT-Systeme in die Cloud verlagern, doch die Datenschutzbeauftragte blockiert dies, und ein Gerichtsfall zeichnet sich ab.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-5a1bbc8fb1" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d0dcc6.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Edmundo González returns to Venezuela after Machado&#39;s return</span><span class="de" lang="de">Edmundo González kehrt nach Venezuela zurück, nachdem Machado heimgekehrt ist</span></h3>
+    <p class="clamp3"><span class="en">Opposition figurehead Edmundo González is returning to Venezuela following Machado&#39;s return, and SRF correspondent Teresa Delgado assesses prospects for real change.</span><span class="de" lang="de">Die Galionsfigur der Opposition, Edmundo González, kehrt nach Venezuela zurück, nachdem Machado heimgekehrt ist. SRF-Korrespondentin Teresa Delgado beurteilt die Aussichten auf echten Wandel.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-fe646a7b75" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/1ce172.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Odermatt wins Beaver Creek giant slalom for 56th World Cup victory</span><span class="de" lang="de">Odermatt gewinnt Riesenslalom in Beaver Creek zum 56. Weltcupsieg</span></h3>
+    <p class="clamp3"><span class="en">Marco Odermatt won the giant slalom in Beaver Creek, his 56th World Cup win, making him Switzerland&#39;s all-time record World Cup winner.</span><span class="de" lang="de">Marco Odermatt gewinnt den Riesenslalom in Beaver Creek. Es ist sein 56. Weltcupsieg, und damit wird er zum erfolgreichsten Weltcupfahrer der Schweiz aller Zeiten.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="swiss-federal-government" style="--h:120">
+  <h2>Swiss Federal Government <span class="n">1</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-55a767cb49" style="--h:120">
+  <div class="img">
+    <div class="ph">admin.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Swiss Federal Government</span>
+    <h3 class="clamp3"><span class="en">Switzerland submits fifth periodic report to UN Human Rights Committee</span><span class="de" lang="de">Schweiz reicht fünften Staatenbericht beim UNO-Menschenrechtsausschuss ein</span></h3>
+    <p class="clamp3"><span class="en">On 30 November Switzerland submitted its fifth periodic report, adopted by the Federal Council on 25 November, which will form the basis of the UN&#39;s next review.</span><span class="de" lang="de">Am 30. November reichte die Schweiz ihren fünften periodischen Bericht ein, den der Bundesrat am 25. November verabschiedet hatte. Er bildet die Grundlage für die nächste Überprüfung durch die UNO.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-25d793236c" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/bc8131c1-a1ca-44c2-9690-dfd66e3d8d31_9591bdc9.jpg?itok=LGut0MVD&amp;v=1796605984" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Houthis strike Riyadh skyscraper and Saudi power plant as conflict escalates</span><span class="de" lang="de">Huthi greifen Hochhaus in Riad und Kraftwerk in Saudi-Arabien an, während der Konflikt eskaliert</span></h3>
+    <p class="clamp3"><span class="en">Houthis struck Riyadh&#39;s Faisaliah Tower, the fifth Houthi strike on a Riyadh office tower since November, and a power plant on Farasan Island.</span><span class="de" lang="de">Die Huthi haben den Faisaliah-Turm in Riad getroffen, den fünften Angriff der Huthi auf ein Bürohochhaus in Riad seit November, sowie ein Kraftwerk auf der Farasan-Insel.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0b528016dc" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&amp;v=1796610619" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">US F-16 near Iran likely hit by own side; pilot rescued</span><span class="de" lang="de">US-F-16 nahe Iran wohl von eigener Seite getroffen; Pilot gerettet</span></h3>
+    <p class="clamp3"><span class="en">CENTCOM&#39;s preliminary assessment says the F-16 pilot ejected on December 4 after incorrect targeting by another US aircraft, without confirming whether the jet was shot down.</span><span class="de" lang="de">Die vorläufige Einschätzung des CENTCOM besagt, dass der Pilot der F-16 am 4. Dezember nach falscher Zielerfassung durch ein anderes US-Flugzeug ausstieg. Ob der Jet abgeschossen wurde, ist nicht bestätigt.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-5f9976ab3d" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/06df631c-1953-4389-9f45-08680aeefa66_87cc9314.jpg?itok=yQf1ZoaI&amp;v=1796592436" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Zelensky questions Trump&#39;s stance on Putin after G20 snub</span><span class="de" lang="de">Selenskyj stellt Trumps Haltung zu Putin infrage nach Nichteinladung zum G20-Gipfel</span></h3>
+    <p class="clamp3"><span class="en">Zelensky confirmed he was not invited to the US-hosted G20 summit and asked whether Trump or Putin is &#39;the boss in the room&#39;, in a Sunday interview.</span><span class="de" lang="de">Selenskyj bestätigte, dass er nicht zum G20-Gipfel eingeladen wurde, den die USA ausrichten. In einem Interview am Sonntag fragte er, ob Trump oder Putin «der Boss im Raum» sei.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ca240041cd" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff942b56-1737-4fa0-91f7-eff3f07b4c5b_76674f5e.jpg?itok=pQUbk5uM&amp;v=1796583973" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Manchester City officials misled inquiry into club finances, commission says</span><span class="de" lang="de">Manchester City: Verantwortliche haben Untersuchung zu Vereinsfinanzen in die Irre geführt, sagt Kommission</span></h3>
+    <p class="clamp3"><span class="en">A 958-page ruling published by the Premier League says board member Simon Pearce and CEO Ferran Soriano misled the independent commission probing City&#39;s finances.</span><span class="de" lang="de">Ein von der Premier League veröffentlichter Entscheid mit 958 Seiten besagt, dass Verwaltungsratsmitglied Simon Pearce und CEO Ferran Soriano die unabhängige Kommission, die die Finanzen von City untersuchte, in die Irre geführt haben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ffeb581547" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d57ca2c9-efca-4f7b-a60f-9f89a68fab2f_5813115f.jpg?itok=JYo1JbZK&amp;v=1796611337" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Majority of Brazil&#39;s top court backs law that could cut Bolsonaro&#39;s sentence</span><span class="de" lang="de">Mehrheit des brasilianischen Obersten Gerichts unterstützt Gesetz, das Bolsonaros Strafe kürzen könnte</span></h3>
+    <p class="clamp3"><span class="en">Brazil&#39;s Supreme Court majority moved to uphold a 2025 law cutting prison sentences for Jair Bolsonaro and others convicted over the 2022 coup attempt.</span><span class="de" lang="de">Die Mehrheit des brasilianischen Obersten Gerichtshofs stimmte dafür, ein Gesetz von 2025 aufrechtzuerhalten, das Haftstrafen für Jair Bolsonaro und weitere Verurteilte im Zusammenhang mit dem Putschversuch von 2022 kürzt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a4eba0220b" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/fa82432d-0727-43f6-bce3-bc107e819067_2fda7ee5.jpg?itok=rBVb9ZYY&amp;v=1796614020" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">US Senate Democratic leader Schumer to retire in 2028</span><span class="de" lang="de">US-Senatsführer der Demokraten Schumer zieht sich 2028 zurück</span></h3>
+    <p class="clamp3"><span class="en">Chuck Schumer announced Sunday he will not seek re-election in 2028, ending a nearly five-decade congressional career.</span><span class="de" lang="de">Chuck Schumer kündigte am Sonntag an, dass er sich 2028 nicht zur Wiederwahl stellen wird. Damit endet eine Karriere im Kongress, die fast fünf Jahrzehnte gedauert hat.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-1f6a8079a2" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796589053_189961_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Denis Lazavik wins European Rapid Championship 2026 in Portugal</span><span class="de" lang="de">Denis Lazavik gewinnt die Europameisterschaft im Schnellschach 2026 in Portugal</span></h3>
+    <p class="clamp3"><span class="en">Belarus&#39; Denis Lazavik took first place at the European Rapid Championship with 9.5 points from 11 games, winning eight and drawing three.</span><span class="de" lang="de">Der Belarusse Denis Lazavik belegte bei der Europameisterschaft im Schnellschach mit 9,5 Punkten aus 11 Partien den ersten Platz. Er gewann acht Partien und spielte drei remis.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f4b33342f4" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796583073_189957_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus learn Euro 2028 qualifying Group E opponents</span><span class="de" lang="de">Belarus kennt die Gegner in der Qualifikationsgruppe E für die Euro 2028</span></h3>
+    <p class="clamp3"><span class="en">Belarus are drawn in Euro 2028 qualifying Group E alongside Sweden, Romania and the Nations League playoff winner between England and Norway.</span><span class="de" lang="de">Belarus ist in der Qualifikationsgruppe E für die Euro 2028 mit Schweden, Rumänien und dem Sieger der Nations-League-Playoffs zwischen England und Norwegen gelost.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e842facb8f" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1796575248_189947_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus, Iran plan to step up industrial cooperation</span><span class="de" lang="de">Belarus und Iran wollen die industrielle Zusammenarbeit ausbauen</span></h3>
+    <p class="clamp3"><span class="en">Belarusian Industry Minister Andrei Kuznetsov met Iranian President Masoud Pezeshkian to discuss expanding industrial cooperation between the two countries.</span><span class="de" lang="de">Der belarussische Industrieminister Andrei Kuznetsov traf den iranischen Präsidenten Masoud Pezeshkian, um über den Ausbau der industriellen Zusammenarbeit zwischen den beiden Ländern zu sprechen.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:37 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-12-07.html">2026-12-07</a> · <a href="2026-12-06.html">2026-12-06</a> · <a href="2026-12-05.html">2026-12-05</a> · <a href="2026-12-04.html">2026-12-04</a> · <a href="2026-12-03.html">2026-12-03</a> · <a href="2026-12-02.html">2026-12-02</a> · <a href="2026-12-01.html">2026-12-01</a> · <a href="2026-11-30.html">2026-11-30</a> · <a href="2026-11-29.html">2026-11-29</a> · <a href="2026-11-28.html">2026-11-28</a> · <a href="2026-11-27.html">2026-11-27</a> · <a href="2026-11-26.html">2026-11-26</a> · <a href="2026-11-25.html">2026-11-25</a> · <a href="2026-11-24.html">2026-11-24</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-5c66f25217" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">LG Energy Solution halts global battery production after cyberattack</span><span class="de" lang="de">LG Energy Solution stoppt weltweit Batterieproduktion nach Cyberangriff</span></h2>
+    <img src="https://images.handelsblatt.com/CAaXH9VMvgLg/cover/900/506/0/0/104/104/0.5/0.5/attendees-at-the-lg-energy-solution-co.-booth-in-the-interbattery-exhibition-in-seoul-south-korea.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">LG Energy Solution, a South Korean battery maker, stopped production at all its sites worldwide after a cyberattack. It has not said when production will restart.</span><span class="de" lang="de">LG Energy Solution, ein südkoreanischer Batteriehersteller, hat nach einem Cyberangriff die Produktion an allen Standorten weltweit gestoppt. Wann die Produktion wieder anläuft, hat das Unternehmen nicht gesagt.</span></p>
+    
+    <ul class="en"><li>LG Energy Solution makes batteries for electric cars and home energy storage.</li><li>The company found the attack on Sunday morning and shut down its network systems to limit the damage.</li><li>Factories are in South Korea, China, Poland and the USA.</li><li>Production will restart step by step, after security checks at each subsidiary, the company said.</li><li>The attacker, and the details of the attack, are not known yet.</li><li>The company is still assessing the financial impact of the shutdown.</li></ul>
+    <ul class="de" lang="de"><li>LG Energy Solution stellt Batterien für Elektroautos und Heimspeicher her.</li><li>Das Unternehmen entdeckte den Angriff am Sonntagmorgen und schaltete seine Netzwerksysteme ab, um den Schaden zu begrenzen.</li><li>Die Fabriken stehen in Südkorea, China, Polen und den USA.</li><li>Die Produktion wird schrittweise wieder hochgefahren, nachdem bei jeder Tochtergesellschaft Sicherheitsprüfungen durchgeführt wurden, teilte das Unternehmen mit.</li><li>Der Angreifer und die Einzelheiten des Angriffs sind noch nicht bekannt.</li><li>Das Unternehmen prüft noch die finanziellen Folgen des Stillstands.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Delays at a major EV battery maker could slow battery supply for carmakers.</span><span class="de" lang="de">Verzögerungen bei einem grossen Hersteller von Batterien für Elektroautos könnten die Batterieversorgung der Autohersteller verlangsamen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/unternehmen/industrie/hackerangriff-lg-stoppt-weltweite-batterieproduktion/100275515.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/nach-cyberangriff-lg-stoppt-weltweite-batterieproduktion" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.handelsblatt.com/politik/deutschland/suedkorea-cyberangriff-lg-stoppt-weltweite-batterieproduktion/100275516.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-36233c58fd" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Michael Graber withdraws candidacy for Parmelin&#39;s Federal Council seat</span><span class="de" lang="de">Michael Graber zieht Kandidatur für Parmelins Bundesratssitz zurück</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/53d467.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Michael Graber, a SVP (Swiss People&#39;s Party) National Councillor, withdrew his candidacy for the Federal Council, Switzerland&#39;s seven-member government. He quit after a 2016 video of a family fight surfaced.</span><span class="de" lang="de">Michael Graber, Nationalrat der SVP (Schweizerische Volkspartei), hat seine Kandidatur für den Bundesrat, die siebenköpfige Regierung der Schweiz, zurückgezogen. Er stieg aus, nachdem ein Video einer Familienstreitigkeit aus dem Jahr 2016 aufgetaucht war.</span></p>
+    
+    <ul class="en"><li>Graber announced the withdrawal in a video posted on social media on Sunday.</li><li>The Blick newspaper published a 2016 video showing him insulting and shoving his brother-in-law at a family party in Valais.</li><li>Graber says he stepped in to protect his father from an axe attack. His former brother-in-law disputes this account.</li><li>Graber apologised for his words afterwards, but says he would act the same way again.</li><li>In June 2024 he was also in a scuffle with security guards on a closed staircase in the Federal Palace.</li><li>Parliament&#39;s committees refused to lift his parliamentary immunity (legal protection from prosecution) in that case.</li><li>The SVP faction meets on Monday. Vice faction leader Franz Grüter expects the two-person ticket to stay.</li><li>Other parties want a real choice of candidates. The FDP, GLP, SP and Mitte all criticised the SVP.</li></ul>
+    <ul class="de" lang="de"><li>Graber gab den Rückzug in einem Video bekannt, das am Sonntag in den sozialen Medien veröffentlicht wurde.</li><li>Die Zeitung Blick veröffentlichte ein Video aus dem Jahr 2016, das zeigt, wie er seinen Schwager an einem Familienfest im Wallis beschimpft und stösst.</li><li>Graber sagt, er sei eingeschritten, um seinen Vater vor einem Axtangriff zu schützen. Sein früherer Schwager bestreitet diese Darstellung.</li><li>Graber hat sich danach für seine Worte entschuldigt, sagt aber, er würde wieder gleich handeln.</li><li>Im Juni 2024 geriet er auch in ein Handgemenge mit Sicherheitsleuten auf einer abgesperrten Treppe im Bundeshaus.</li><li>In diesem Fall lehnten es die Kommissionen des Parlaments ab, seine Immunität (den rechtlichen Schutz vor Strafverfolgung) aufzuheben.</li><li>Die SVP-Fraktion tagt am Montag. Fraktionsvize Franz Grüter erwartet, dass das Zweierticket bestehen bleibt.</li><li>Andere Parteien wollen eine echte Auswahl an Kandidaten. FDP, GLP, SP und Mitte kritisierten die SVP.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The SVP, the largest party, must find a new candidate, and the vote date could change.</span><span class="de" lang="de">Die SVP, die grösste Partei, muss einen neuen Kandidaten finden, und der Wahltermin könnte sich verschieben.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/parmelin-nachfolge-michael-graber-zieht-bundesratskandidatur-zurueck-das-wichtigste" target="_blank" rel="noopener">SRF News</a> · <a href="https://insideparadeplatz.ch/2026/12/06/graber-out-schnegg-oder-aeschi/" target="_blank" rel="noopener">Inside Paradeplatz</a> · <a href="https://insideparadeplatz.ch/2026/12/06/svp-im-strudel-bundesratswahl-eine-woche-spaeter/" target="_blank" rel="noopener">Inside Paradeplatz</a> · <a href="https://www.srf.ch/news/schweiz/nach-graber-rueckzug-svp-will-an-zweierticket-festhalten-fraktionssitzung-am-montag" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/kommende-bundesratswahl-was-bedeutet-grabers-rueckzug-fuer-die-svp" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/bundesratswahl/den-bogen-ueberspannt-aus-der-krise-koennte-eine-chance-werden" target="_blank" rel="noopener">SRF News</a> · <a href="https://insideparadeplatz.ch/2026/12/06/sonntagsblick-frontal-gegen-michael-graber/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4fc65af253" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Eisenkot announces new government in Israel, set to unseat Netanyahu</span><span class="de" lang="de">Eisenkot kündigt neue Regierung in Israel an und will Netanyahu ablösen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff54556e-ff3e-4351-9018-15d58a665720_f3764b33.jpg?itok=7Txam27s&amp;v=1796613063" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Gadi Eisenkot, a former Israeli military chief, told the president he has formed a new government. A parliament confidence vote must follow, and the plan would replace PM Benjamin Netanyahu.</span><span class="de" lang="de">Gadi Eisenkot, ein früherer israelischer Generalstabschef, hat dem Präsidenten mitgeteilt, dass er eine neue Regierung gebildet hat. Danach muss das Parlament ihr das Vertrauen aussprechen. Der Plan würde Ministerpräsident Benjamin Netanyahu ablösen.</span></p>
+    
+    <ul class="en"><li>Eisenkot leads the centrist Yashar party. He told President Isaac Herzog about the government shortly before a deadline.</li><li>It would be a minority government. Its parties hold 47 of the 120 Knesset (parliament) seats, short of the 61 needed for a majority.</li><li>Eisenkot needs votes from Arab MPs or the ultra-Orthodox UTJ party to pass the confidence vote, which must happen within a week, per SCMP.</li><li>The coalition includes Yashar, the far-right Israel Beiteinu, the left-liberal Democrats and Jair Lapid&#39;s Yesh Atid.</li><li>Six MPs left the Bejachad alliance and joined Yashar after a dispute with its leader Naftali Bennett.</li><li>Netanyahu&#39;s Likud won 27 seats in the 27 October election. Yashar now also has 27, after the six defections.</li><li>Netanyahu&#39;s government was the most right-wing in Israeli history. Critics say its judicial overhaul and Gaza policy deeply divided the country.</li><li>Eisenkot&#39;s conditions: a Jewish and democratic state, compulsory national service for all citizens, and Hamas labelled a terrorist group.</li></ul>
+    <ul class="de" lang="de"><li>Eisenkot führt die zentristische Partei Yashar. Er informierte Präsident Isaac Herzog über die Regierung kurz vor einer Frist.</li><li>Es wäre eine Minderheitsregierung. Ihre Parteien halten 47 der 120 Sitze in der Knesset (dem Parlament), zu wenig für die Mehrheit von 61.</li><li>Laut SCMP muss das Vertrauensvotum innerhalb einer Woche stattfinden. Dafür braucht Eisenkot Stimmen von arabischen Abgeordneten oder von der ultraorthodoxen Partei UTJ.</li><li>Zur Koalition gehören Yashar, die rechtsextreme Partei Israel Beiteinu, die linksliberalen Demokraten und Jair Lapids Yesh Atid.</li><li>Sechs Abgeordnete verliessen das Bündnis Bejachad und schlossen sich Yashar an, nachdem es zu einem Streit mit dessen Chef Naftali Bennett gekommen war.</li><li>Netanyahus Likud gewann bei der Wahl vom 27. Oktober 27 Sitze. Nach den sechs Übertritten hat nun auch Yashar 27 Sitze.</li><li>Netanyahus Regierung war die rechteste in der israelischen Geschichte. Kritiker sagen, die Justizreform und die Politik im Gazastreifen hätten das Land tief gespalten.</li><li>Eisenkots Bedingungen: ein jüdischer und demokratischer Staat, eine Dienstpflicht für alle Bürgerinnen und Bürger sowie die Einstufung der Hamas als Terrorgruppe.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">If the vote passes, Netanyahu&#39;s long hold on power would end.</span><span class="de" lang="de">Wenn das Vertrauensvotum gelingt, würde Netanyahus lange Machtzeit enden.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3377043/israels-eisenkot-announces-new-government-set-unseat-netanyahu" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/israel-eisenkot-meldet-regierungsbildung-schritt-zur-abloesung-netanjahus/100275484.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/regierungsbildung-in-israel-machtwechsel-in-israel-eisenkot-meldet-regierungsbildung/100275482.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/die-lage-im-ueberblick-eisenkot-will-netanjahu-mit-notstandsregierung-abloesen/100275533.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3377044/israels-gadi-eisenkot-ex-military-chief-set-unseat-netanyahu" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/international/nahost/israel-nach-den-wahlen-thriller-um-regierungsbildung-in-israel" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-2b2a7e941b" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Wadephul urges China to do more for Ukraine peace</span><span class="de" lang="de">Wadephul drängt China zu mehr Einsatz für Frieden in der Ukraine</span></h2>
+    <img src="https://images.handelsblatt.com/ntX2vsJws9R8/cover/900/506/0/0/107/106/0.5/0.5/aussenminister-wadephul-in-china.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">German Foreign Minister Johann Wadephul, a CDU politician, is in Beijing. He asked China to help push Russia toward peace in Ukraine.</span><span class="de" lang="de">Aussenminister Johann Wadephul, CDU-Politiker, ist in Peking. Er bat China, dabei zu helfen, Russland zu einem Frieden in der Ukraine zu bewegen.</span></p>
+    
+    <ul class="en"><li>Wadephul met Liu Haixing, head of the international department of China&#39;s Communist Party, in Beijing.</li><li>He wrote on X that China has influence on Russia and must use it for peace.</li><li>China is a key ally of Russian President Vladimir Putin, according to Handelsblatt.</li><li>Wadephul also called for close coordination on the wars in Ukraine and Iran.</li><li>He said free sea routes and safe supply chains are needed in the Middle East, Indo-Pacific and Black Sea.</li><li>In Beijing he plans to meet Foreign Minister Wang Yi and Trade Minister Wang Wentao.</li><li>Talks will cover trade imbalances and rare earths, minerals used in electronics and future technologies.</li><li>Wadephul&#39;s first visit, in December 2025, followed an earlier postponed trip amid tensions over Taiwan.</li></ul>
+    <ul class="de" lang="de"><li>Wadephul traf in Peking Liu Haixing, den Leiter der Internationalen Abteilung der Kommunistischen Partei Chinas.</li><li>Auf X schrieb er, China habe Einfluss auf Russland und müsse diesen für den Frieden nutzen.</li><li>China ist laut Handelsblatt ein wichtiger Verbündeter des russischen Präsidenten Vladimir Putin.</li><li>Wadephul forderte ausserdem eine enge Abstimmung zu den Kriegen in der Ukraine und im Iran.</li><li>Er sagte, im Nahen Osten, im Indopazifik und im Schwarzen Meer brauche es freie Seewege und sichere Lieferketten.</li><li>In Peking will er Aussenminister Wang Yi und Handelsminister Wang Wentao treffen.</li><li>Die Gespräche sollen sich um Handelsungleichgewichte und seltene Erden drehen. Das sind Mineralien, die in der Elektronik und in Zukunftstechnologien verwendet werden.</li><li>Wadephuls erster Besuch im Dezember 2025 folgte auf eine frühere Reise, die wegen der Spannungen um Taiwan verschoben worden war.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Germany is seeking Chinese help on Ukraine, trade and critical minerals.</span><span class="de" lang="de">Deutschland sucht chinesische Hilfe bei der Ukraine, beim Handel und bei kritischen Rohstoffen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/krisendiplomatie-wadephul-fordert-von-china-mehr-einsatz-fuer-ukraine-frieden/100275536.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-83bb95a31f" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">German auto suppliers face structural crisis from high costs</span><span class="de" lang="de">Deutsche Autozulieferer stecken wegen hoher Kosten in einer strukturellen Krise</span></h2>
+    <img src="https://images.handelsblatt.com/k3-v-kNhuw3R/cover/900/506/0/0/149/148/0.5/0.5/autozulieferer.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A new study says German car parts makers face high costs, weak profits and tough competition. Their industry association wants politicians to act quickly.</span><span class="de" lang="de">Eine neue Studie zeigt, dass deutsche Autoteilehersteller mit hohen Kosten, schwachen Gewinnen und harter Konkurrenz zu kämpfen haben. Ihr Branchenverband fordert die Politik zu raschem Handeln auf.</span></p>
+    
+    <ul class="en"><li>The study comes from the VDA (the German car industry association) and consultancy Oliver Wyman.</li><li>It is based on surveys of 100 car parts suppliers, interviews with companies, and talks with banks and credit insurers.</li><li>Nine in ten suppliers rate the industry mood as bad. Still, 42% expect higher sales and 31% expect better profits in the next 12 months.</li><li>Main burdens are high wage and energy costs, heavy taxes and levies, and bureaucracy.</li><li>Falling production volumes and international competition also weigh on profits. Low profits limit money for needed investment in new technology.</li><li>Supplier profits have recovered worldwide, but the gap with Germany is not expected to shrink soon.</li><li>Suppliers still value Germany for proximity to customers (70%), lower geopolitical risk (52%) and high quality (48%).</li><li>Factor costs (wages, capital and land rent) are about 20 to 30% lower in Central and Eastern Europe, about a third lower in China, and nearly half lower in India.</li></ul>
+    <ul class="de" lang="de"><li>Die Studie stammt vom VDA (dem Verband der Automobilindustrie) und der Beratungsfirma Oliver Wyman.</li><li>Grundlage sind Befragungen von 100 Autozulieferern sowie Gespräche mit Unternehmen, Banken und Kreditversicherern.</li><li>Neun von zehn Zulieferern beurteilen die Stimmung in der Branche als schlecht. Trotzdem erwarten 42 Prozent in den nächsten zwölf Monaten höhere Umsätze und 31 Prozent bessere Gewinne.</li><li>Die grössten Belastungen sind hohe Lohn- und Energiekosten, hohe Steuern und Abgaben sowie die Bürokratie.</li><li>Sinkende Produktionsmengen und internationale Konkurrenz drücken ebenfalls auf die Gewinne. Tiefe Gewinne begrenzen das Geld für nötige Investitionen in neue Technologien.</li><li>Die Gewinne der Zulieferer haben sich weltweit erholt. Der Abstand zu Deutschland dürfte aber kurzfristig nicht kleiner werden.</li><li>Die Zulieferer schätzen Deutschland weiterhin wegen der Nähe zu den Kunden (70 Prozent), des geringeren geopolitischen Risikos (52 Prozent) und der hohen Qualität (48 Prozent).</li><li>Die Faktorkosten (Löhne, Kapital und Landmiete) liegen in Mittel- und Osteuropa rund 20 bis 30 Prozent tiefer, in China etwa ein Drittel und in Indien knapp die Hälfte tiefer.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Suppliers increasingly choose against Germany as a production site for economic reasons, the VDA warns.</span><span class="de" lang="de">Zulieferer entscheiden sich aus wirtschaftlichen Gründen immer häufiger gegen Deutschland als Produktionsstandort, warnt der VDA.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/kosten-steuern-und-abgaben-standortnachteile-setzen-autozulieferer-weiter-unter-druck/100275521.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-86abbb9191" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">FBI investigates Alice Huang; first US military execution in 65 years</span><span class="de" lang="de">FBI ermittelt gegen Alice Huang; erste US-Militärhinrichtung seit 65 Jahren</span></h2>
+    <img src="https://images.handelsblatt.com/9KJdfr8EO82e/cover/900/506/0/0/192/192/0.5/0.5/file-in-this-image-taken-from-video-provided-by-tvbs-alice-huang-attends-a-dinner-hosted-by-jensen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">This is a live news page with many items. Key stories: Senate Democrat leader Chuck Schumer will not seek re-election in 2028, and ex-adviser John Bolton was sentenced to six months in prison.</span><span class="de" lang="de">Dies ist eine Live-Nachrichtenseite mit vielen Meldungen. Wichtige Themen: Der Anführer der Demokraten im Senat, Chuck Schumer, will 2028 nicht erneut kandidieren, und der frühere Berater John Bolton wurde zu sechs Monaten Haft verurteilt.</span></p>
+    
+    <ul class="en"><li>Chuck Schumer, the Democratic leader in the US Senate (the upper house of Congress), will not run again in 2028. He told the New York Times it is time to pass the torch. He is 76.</li><li>A judge, Theodore Chuang, sentenced John Bolton, Trump&#39;s former national security adviser, to six months in prison on Friday. Bolton is 78.</li><li>Bolton was convicted of sharing secret information with family members. Prosecutors wanted five years; his lawyers asked for probation and said he kept the material like a diary.</li><li>A headline says the FBI is investigating Chinese businesswoman Alice Huang. Trump says her statement contains nothing criminal. The text gives no further details.</li><li>Democrats won more seats and will control both the House and the Senate from January. Two House seats from Louisiana are still open, with a runoff next Saturday.</li><li>A court approved a multimillion-dollar settlement for Epstein victims. The case targeted Epstein&#39;s former lawyer and accountant, who also run his estate. They admitted no wrongdoing, and the approval is not a court finding of guilt.</li><li>A report by the Homeland Security watchdog says ICE (the US immigration enforcement agency) cut new officers&#39; training. Basic training fell from 543 hours over 72 days to 297 hours over 42 days.</li><li>The Pentagon confirmed a Chinese weapons test in space. Trump says his government is reviewing it and notes the US also tests space weapons. Headlines also cite Defense Secretary Hegseth seeking 1.5 trillion dollars for the military and the first US military execution in 65 years.</li></ul>
+    <ul class="de" lang="de"><li>Chuck Schumer, der Anführer der Demokraten im US-Senat (dem Oberhaus des Kongresses), wird 2028 nicht mehr antreten. Er sagte der New York Times, es sei Zeit, die Fackel weiterzugeben. Er ist 76.</li><li>Richter Theodore Chuang verurteilte John Bolton, den früheren nationalen Sicherheitsberater von Trump, am Freitag zu sechs Monaten Haft. Bolton ist 78.</li><li>Bolton wurde schuldig gesprochen, geheime Informationen an Familienmitglieder weitergegeben zu haben. Die Staatsanwaltschaft forderte fünf Jahre Haft; seine Anwälte beantragten eine Bewährungsstrafe und sagten, er habe das Material wie ein Tagebuch aufbewahrt.</li><li>Eine Schlagzeile besagt, dass das FBI gegen die chinesische Geschäftsfrau Alice Huang ermittelt. Trump sagt, ihre Aussage enthalte nichts Strafbares. Der Text nennt keine weiteren Details.</li><li>Die Demokraten gewannen mehr Sitze und werden ab Januar sowohl das Repräsentantenhaus als auch den Senat kontrollieren. Zwei Sitze im Repräsentantenhaus aus Louisiana sind noch offen; eine Stichwahl findet nächsten Samstag statt.</li><li>Ein Gericht hat einen Vergleich über mehrere Millionen Dollar für Opfer von Epstein genehmigt. Der Fall richtete sich gegen Epsteins früheren Anwalt und Buchhalter, die auch seinen Nachlass verwalten. Sie räumten kein Fehlverhalten ein; die Genehmigung ist kein gerichtlicher Schuldspruch.</li><li>Ein Bericht der Kontrollbehörde des Heimatschutzministeriums besagt, dass ICE (die US-Behörde für Einwanderungsdurchsetzung) die Ausbildung neuer Beamter gekürzt hat. Die Grundausbildung sank von 543 Stunden über 72 Tage auf 297 Stunden über 42 Tage.</li><li>Das Pentagon bestätigte einen chinesischen Waffentest im All. Trump sagt, seine Regierung prüfe ihn, und weist darauf hin, dass auch die USA Waffen im All testen. Schlagzeilen nennen zudem, dass Verteidigungsminister Hegseth 1,5 Billionen Dollar für das Militär verlangt und dass es die erste US-Militärhinrichtung seit 65 Jahren gab.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Democratic control of both chambers from January could block Trump&#39;s agenda in the last two years of his term.</span><span class="de" lang="de">Die demokratische Kontrolle beider Kammern ab Januar könnte Trumps Agenda in den letzten zwei Jahren seiner Amtszeit blockieren.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/usa-fbi-ermittelt-gegen-chinesische-geschaeftsfrau-alice-huang/29669594.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-963e8c6cc3" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Reported US government plane lands in Moscow without announced visit</span><span class="de" lang="de">Mutmasslich US-Regierungsflugzeug in Moskau gelandet, ohne angekündigten Besuch</span></h2>
+    <img src="https://images.handelsblatt.com/jHLBOtyrN9w-/cover/900/506/0/0/237/236/0.5/0.5/file-photo-a-view-shows-a-sign-with-the-name-of-vnukovo-international-airport-on-the-rooftop-of-its.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A US government plane reportedly landed in Moscow without any announced visit. Ukraine&#39;s president asks the US for a tougher line against Russia.</span><span class="de" lang="de">Ein US-Regierungsflugzeug soll in Moskau gelandet sein, ohne dass ein Besuch angekündigt war. Der ukrainische Präsident fordert von den USA einen härteren Kurs gegenüber Russland.</span></p>
+    
+    <ul class="en"><li>A Boeing 757-200 from the US Justice Department flew from Riga, Latvia, to Moscow&#39;s Vnukovo airport, according to flight tracking data.</li><li>It is unclear who was on board, and no official visit had been announced.</li><li>Since 2022, US-registered planes have flown to Russia about a dozen times, mostly carrying Trump&#39;s envoy Steve Witkoff to meet Putin.</li><li>Last August, CIA director John Ratcliffe made an unannounced trip to Vnukovo on a US Air Force plane.</li><li>Zelensky told Newsmax he is not invited to the G20 summit (major economies) in Miami, Florida. Putin will send Foreign Minister Lavrov on 14 and 15 December.</li><li>Zelensky asked the US for harsher sanctions and more air-defence supplies after Russian attacks on civilian infrastructure.</li><li>Ukraine says it retook 875 square km this year in three regions. A headline also cites an intelligence claim of 600,000 Russian soldiers killed, without detail.</li><li>The EU paid Ukraine 1.79 billion euros for drones, ammunition and air defence. France and the Baltic states called for an immediate, unconditional ceasefire. Poland intercepted a Russian surveillance plane for the third time this week.</li></ul>
+    <ul class="de" lang="de"><li>Eine Boeing 757-200 des US-Justizministeriums flog laut Flugverfolgungsdaten von Riga in Lettland zum Flughafen Wnukowo in Moskau.</li><li>Wer an Bord war, ist unklar, und ein offizieller Besuch war nicht angekündigt.</li><li>Seit 2022 sind US-registrierte Flugzeuge rund ein Dutzend Mal nach Russland geflogen, meist mit Trumps Sondergesandtem Steve Witkoff an Bord, um Putin zu treffen.</li><li>Im vergangenen August machte CIA-Direktor John Ratcliffe einen nicht angekündigten Abstecher nach Wnukowo, mit einem Flugzeug der US Air Force.</li><li>Selenskyj sagte Newsmax, er sei nicht zum G20-Gipfel (grosse Wirtschaftsmächte) in Miami, Florida, eingeladen. Putin wird Aussenminister Lawrow am 14. und 15. Dezember entsenden.</li><li>Selenskyj bat die USA nach russischen Angriffen auf zivile Infrastruktur um härtere Sanktionen und mehr Lieferungen für die Luftverteidigung.</li><li>Die Ukraine sagt, sie habe in diesem Jahr in drei Regionen 875 Quadratkilometer zurückerobert. Eine Schlagzeile nennt zudem eine Behauptung des Geheimdienstes, wonach 600&#39;000 russische Soldaten getötet wurden, ohne Details.</li><li>Die EU zahlte der Ukraine 1,79 Milliarden Euro für Drohnen, Munition und Luftverteidigung. Frankreich und die baltischen Staaten forderten einen sofortigen, bedingungslosen Waffenstillstand. Polen fing diese Woche zum dritten Mal ein russisches Aufklärungsflugzeug ab.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/ukraine-us-regierungsflugzeug-soll-in-moskau-gelandet-sein/27982126.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ad394986bb" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Authorities deem Novichok attacks in Germany possible, citing Russian intelligence</span><span class="de" lang="de">Behörden halten Nowitschok-Anschläge in Deutschland für möglich, unter Berufung auf russische Geheimdienste</span></h2>
+    <img src="https://images.handelsblatt.com/VNauxEKJsl7W/cover/900/506/0/0/300/300/0.5/0.5/soldat-in-schutzanzug-nach-nowitschok-angriff-in-england-2018-das-nervengift-ist-ein-international-geaechteter-kampfstoff..jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Thuringia&#39;s domestic intelligence chief says Russian spies could use the nerve agent Novichok in Germany. The warning follows a case against a Bavarian arms maker&#39;s boss.</span><span class="de" lang="de">Der Chef des Thüringer Verfassungsschutzes sagt, russische Spione könnten in Deutschland den Nervenkampfstoff Nowitschok einsetzen. Die Warnung folgt auf einen Fall um den Chef eines bayerischen Rüstungsunternehmens.</span></p>
+    
+    <ul class="en"><li>Stephan Kramer, head of Thuringia&#39;s domestic intelligence office, told Handelsblatt the danger is real and must be taken seriously.</li><li>Novichok is a Soviet-era nerve agent. Kramer says the threat is theoretical and does not automatically mean a concrete danger exists.</li><li>The main targets are managers and staff of German arms companies that supply Ukraine. Russia has been waging war on Ukraine since 2022.</li><li>The federal domestic intelligence agency would not say whether it has tips about more Novichok plots. It reports a higher volume of tips on Russian spy activity.</li><li>The tips include spying on critical infrastructure, cyberattacks and planning physical violence against business and civil society leaders.</li><li>The warning follows the case of arms maker Donaustahl. Media reports say Russian services planned to attack its manager Stefan Thumann and considered Novichok.</li><li>The Federal Prosecutor General charged Ukrainian citizen Sergey N. with alleged spying for Russia.</li></ul>
+    <ul class="de" lang="de"><li>Stephan Kramer, Leiter des Thüringer Verfassungsschutzes, sagte dem Handelsblatt, die Gefahr sei real und müsse ernst genommen werden.</li><li>Nowitschok ist ein Nervenkampfstoff aus Sowjetzeiten. Kramer sagt, die Bedrohung sei theoretisch und bedeute nicht automatisch, dass eine konkrete Gefahr bestehe.</li><li>Hauptziel sind Manager und Mitarbeitende deutscher Rüstungsfirmen, die die Ukraine beliefern. Russland führt seit 2022 Krieg gegen die Ukraine.</li><li>Das Bundesamt für Verfassungsschutz wollte nicht sagen, ob es Hinweise auf weitere Nowitschok-Pläne hat. Es meldet ein höheres Aufkommen an Hinweisen zu russischen Spionageaktivitäten.</li><li>Die Hinweise betreffen Spionage gegen kritische Infrastruktur, Cyberangriffe und die Planung physischer Gewalt gegen Führungskräfte aus Wirtschaft und Zivilgesellschaft.</li><li>Die Warnung folgt auf den Fall des Rüstungsherstellers Donaustahl. Medienberichten zufolge planten russische Dienste einen Anschlag auf dessen Geschäftsführer Stefan Thumann und erwogen Nowitschok.</li><li>Die Bundesanwaltschaft hat den ukrainischen Staatsbürger Sergey N. wegen mutmasslicher Spionage für Russland angeklagt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Managers and staff of German arms firms may face physical threats from Russian intelligence.</span><span class="de" lang="de">Manager und Mitarbeitende deutscher Rüstungsfirmen könnten physischen Bedrohungen durch russische Geheimdienste ausgesetzt sein.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/sicherheit-behoerde-haelt-nowitschok-anschlaege-in-deutschland-fuer-moeglich/100275004.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a81250c00d" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">NSA reportedly considers strict rules on AI cryptography research</span><span class="de" lang="de">NSA erwägt offenbar strenge Regeln für KI-Kryptografieforschung</span></h2>
+    <img src="https://images.handelsblatt.com/dcOVc7J3o2ov/cover/900/506/0/0/156/157/0.5/0.5/the-us-national-security-agency-nsa-logo-and-binary-code-are-seen-in-this-illustration-taken-decem.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Insiders say the US spy agency NSA may tightly restrict encryption research at AI companies. The plans follow a warning that key encryption methods are weaker than assumed.</span><span class="de" lang="de">Insider sagen, die US-Geheimdienstbehörde NSA könnte die Verschlüsselungsforschung bei KI-Firmen stark einschränken. Die Pläne folgen auf eine Warnung, dass zentrale Verschlüsselungsmethoden schwächer sind als angenommen.</span></p>
+    
+    <ul class="en"><li>Two insiders told Reuters, the news agency, about the plans. The report is based on anonymous sources.</li><li>Encryption scrambles data so only authorised people can read it. It protects the digital economy.</li><li>The worry is that AI could find weak spots in encryption algorithms, the mathematical recipes used for scrambling.</li><li>One possible rule: AI researchers doing sensitive work would need a government security clearance, an official approval to handle secrets.</li><li>Another possible rule: the NSA would get to review major findings from AI-assisted code breaking first.</li><li>If adopted, these would be the strictest US limits on encryption since the 1990s. Those earlier limits ultimately failed.</li><li>The trigger: on Wednesday, the NSA and US tech companies said key cryptographic protocols, the agreed rules for secure communication, are weaker than believed.</li><li>That news caused Bitcoin&#39;s price to fall.</li></ul>
+    <ul class="de" lang="de"><li>Zwei Insider erzählten der Nachrichtenagentur Reuters von den Plänen. Der Bericht stützt sich auf anonyme Quellen.</li><li>Verschlüsselung macht Daten so unleserlich, dass nur berechtigte Personen sie lesen können. Sie schützt die digitale Wirtschaft.</li><li>Die Sorge ist, dass KI Schwachstellen in Verschlüsselungsalgorithmen finden könnte, also in den mathematischen Rezepten für die Verschlüsselung.</li><li>Eine mögliche Regel: KI-Forschende, die sensible Arbeiten machen, bräuchten eine staatliche Sicherheitsfreigabe, also eine amtliche Genehmigung für den Umgang mit Geheimnissen.</li><li>Eine andere mögliche Regel: Die NSA könnte wichtige Erkenntnisse aus KI-gestütztem Knacken von Codes zuerst prüfen.</li><li>Würden sie eingeführt, wären es die strengsten US-Beschränkungen für Verschlüsselung seit den 1990er-Jahren. Die damaligen Beschränkungen scheiterten schliesslich.</li><li>Auslöser: Am Mittwoch erklärten die NSA und US-Technologiefirmen, dass zentrale kryptografische Protokolle, also die vereinbarten Regeln für sichere Kommunikation, schwächer sind als gedacht.</li><li>Diese Nachricht liess den Bitcoin-Kurs fallen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Encryption protects online banking, shopping and messaging, so new limits could affect many companies.</span><span class="de" lang="de">Verschlüsselung schützt Online-Banking, Einkäufe und Nachrichten, daher könnten neue Beschränkungen viele Unternehmen betreffen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/ki/kuenstliche-intelligenz-us-geheimdienst-nsa-erwaegt-offenbar-strenge-ki-kryptografie-regeln/100275503.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3e78a234b4" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Crypto sentiment hits &#39;extreme fear&#39; after encryption-security warning</span><span class="de" lang="de">Krypto-Stimmung kippt in «extreme Angst» nach Warnung vor Sicherheitslücke bei Verschlüsselung</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-06-um-07.41.55-1024x593.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Crypto markets are in panic over warnings that AI could break the encryption behind Bitcoin. Bitcoin briefly fell below $41,200, according to Inside Paradeplatz, a Swiss finance news site.</span><span class="de" lang="de">Die Kryptomärkte sind in Panik wegen Warnungen, dass KI die Verschlüsselung hinter Bitcoin knacken könnte. Bitcoin fiel laut Inside Paradeplatz, einer Schweizer Finanznachrichtenseite, kurzzeitig unter 41&#39;200 Dollar.</span></p>
+    
+    <ul class="en"><li>The Financial Times reports the NSA asked AI labs OpenAI and Anthropic to pause their encryption research.</li><li>For now, only small teams may keep working, and only in close coordination with the NSA.</li><li>Bruce Schneier, a well-known security expert, reportedly heard from a reliable source that the P-256 curve has been broken. The article does not confirm this.</li><li>P-256 is a mathematical standard used to lock and sign data. Bitcoin and other coins rely on such curves, as do websites and online banking.</li><li>From 15 March 2027, Google&#39;s Chrome browser plans to warn users about sites using P-256 certificates, the digital IDs for websites.</li><li>Swiss banks must replace their certificates in time. Otherwise, customers see a full-screen warning when opening e-banking in Chrome.</li><li>The crypto sentiment gauge on coinmarketcap.com shows &#34;extreme fear&#34;. A sell-off in US tech stocks and forced sales added pressure.</li><li>Old Bitcoin is moving. About 7,350 Bitcoin from 2009 changed addresses since Thursday, versus 550 across 2019 to 2025. The article&#39;s totals do not clearly add up, so treat the exact figures with care.</li></ul>
+    <ul class="de" lang="de"><li>Die Financial Times berichtet, die NSA habe die KI-Labore OpenAI und Anthropic gebeten, ihre Verschlüsselungsforschung zu pausieren.</li><li>Vorerst dürfen nur kleine Teams weiterarbeiten, und nur in enger Abstimmung mit der NSA.</li><li>Bruce Schneier, ein bekannter Sicherheitsexperte, soll von einer verlässlichen Quelle gehört haben, dass die P-256-Kurve geknackt wurde. Der Artikel bestätigt dies nicht.</li><li>P-256 ist ein mathematischer Standard zum Verschlüsseln und Signieren von Daten. Bitcoin und andere Coins stützen sich auf solche Kurven, ebenso Websites und Online-Banking.</li><li>Ab dem 15. März 2027 plant Googles Browser Chrome, Nutzer vor Websites zu warnen, die P-256-Zertifikate verwenden, also digitale Ausweise für Websites.</li><li>Schweizer Banken müssen ihre Zertifikate rechtzeitig ersetzen. Sonst sehen Kunden beim Öffnen des E-Bankings in Chrome eine ganzseitige Warnung.</li><li>Der Krypto-Stimmungsindikator auf coinmarketcap.com zeigt «extreme Angst». Ein Ausverkauf bei US-Technologieaktien und Zwangsverkäufe verstärkten den Druck.</li><li>Altes Bitcoin bewegt sich. Seit Donnerstag haben rund 7&#39;350 Bitcoin aus dem Jahr 2009 ihre Adressen gewechselt, im Vergleich zu 550 in den Jahren 2019 bis 2025. Die Summen im Artikel gehen nicht klar auf, daher sind die genauen Zahlen mit Vorsicht zu geniessen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Bitcoin holders, crypto exchanges and Swiss e-banking customers may all need to act within months.</span><span class="de" lang="de">Bitcoin-Halter, Krypto-Börsen und Schweizer E-Banking-Kunden müssen möglicherweise innerhalb von Monaten handeln.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/06/bitcoin-panik-barometer-zeigt-extreme-angst/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-b29b1c83e1" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Column: Federal Council vote could split SVP and Swiss language regions</span><span class="de" lang="de">Kommentar: Bundesratswahl könnte SVP und Sprachregionen spalten</span></h2>
+    
+    
+    <p class="gist"><span class="en">An opinion column says the coming vote for a new Federal Council member could split the SVP, Switzerland&#39;s largest party. The vote is due next Wednesday.</span><span class="de" lang="de">Ein Meinungskommentar sagt, die bevorstehende Wahl eines neuen Bundesrats könnte die SVP, die grösste Partei der Schweiz, spalten. Die Wahl findet nächsten Mittwoch statt.</span></p>
+    
+    <ul class="en"><li>The Federal Council is Switzerland&#39;s seven-member government. Parliament elects its members.</li><li>The column says the vote could also strain ties between French-speaking and German-speaking Switzerland, the so-called Röstigraben.</li><li>Thomas Aeschi, an SVP lawyer and army officer, is expected to lose, for the second time. Other MPs say &#34;that guy can&#39;t be trusted&#34;.</li><li>Michael Graber, 45, an SVP MP from Upper Valais, says &#34;I am running&#34;. The column calls him little known in German-speaking Switzerland.</li><li>Graber calls the EU &#34;our most important trading partner&#34;, backs the current asylum law, and rejects forcing UBS to hold more capital.</li><li>Christoph Blocher, nearly 90, proposed Bern government member Pierre Alain Schnegg as the official candidate. Many see Blocher as a problem.</li><li>Former Federal Councillor Ueli Maurer, Blocher&#39;s long-time ally, has distanced himself from him.</li><li>The author expects at least four voting rounds. This is an opinion column, so its predictions are the author&#39;s own.</li></ul>
+    <ul class="de" lang="de"><li>Der Bundesrat ist die siebenköpfige Regierung der Schweiz. Das Parlament wählt seine Mitglieder.</li><li>Der Kommentar sagt, die Wahl könnte auch die Beziehungen zwischen der West- und der Deutschschweiz belasten, der sogenannte Röstigraben.</li><li>Thomas Aeschi, SVP-Anwalt und Armeeoffizier, wird voraussichtlich zum zweiten Mal verlieren. Andere Parlamentarier sagen: «Dem kann man nicht trauen».</li><li>Michael Graber, 45, SVP-Parlamentarier aus dem Oberwallis, sagt: «Ich kandidiere». Der Kommentar nennt ihn in der Deutschschweiz wenig bekannt.</li><li>Graber bezeichnet die EU als «unseren wichtigsten Handelspartner», unterstützt das geltende Asylgesetz und lehnt es ab, die UBS zu zwingen, mehr Kapital zu halten.</li><li>Christoph Blocher, fast 90 Jahre alt, schlug den Berner Regierungsrat Pierre Alain Schnegg als offiziellen Kandidaten vor. Viele sehen Blocher als Problem.</li><li>Alt-Bundesrat Ueli Maurer, langjähriger Verbündeter Blochers, hat sich von ihm distanziert.</li><li>Der Autor erwartet mindestens vier Wahlgänge. Es handelt sich um einen Meinungskommentar, daher sind die Prognosen die eigenen des Autors.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The result will shape the SVP&#39;s leadership before the 2027 national elections.</span><span class="de" lang="de">Das Ergebnis wird die Führung der SVP vor den nationalen Wahlen 2027 prägen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/06/graber-gefaellt/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-eb7520d5b8" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Zurich Bahnhofquai tram stop reopens after one-year renovation</span><span class="de" lang="de">Tramhaltestelle Bahnhofquai in Zürich nach einjähriger Renovation wieder offen</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-06-um-07.28.19.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A busy Zurich tram stop near the main station reopens in one week, after a full year of closure. Other rail work at the station is running late.</span><span class="de" lang="de">Eine stark frequentierte Tramhaltestelle beim Zürcher Hauptbahnhof wird in einer Woche wieder eröffnet, nach einem vollen Jahr Schliessung. Andere Bahnarbeiten beim Bahnhof haben Verspätung.</span></p>
+    
+    <ul class="en"><li>The Bahnhofquai tram stop, one of Zurich&#39;s busiest, closed for a year for renovation. Operator VBZ runs the public transport network.</li><li>Affected lines now stop at Bahnhofstrasse/HB or Sihlquai/HB. Two temporary construction tram lines, 50 and 51, were added.</li><li>The renovation makes the stop step-free. Nobody disputes the benefit, but the article questions the year-long closure and its costly support measures.</li><li>The SZU commuter railway closed its underground Zürich HB station on 24 April for modernisation. The planned reopening on 18 October was missed.</li><li>The SZU section between Zürich HB and Zürich Selnau stays closed until next Saturday, due to construction delays.</li><li>A steel structure at the Uetliberg railway, the &#34;Monster vom Friesenberg&#34;, was built in August 2022 and dismantled in October.</li><li>It was meant to let trolleybuses and SZU trains cross a power junction without losing power. The maker was Furrer+Frey.</li><li>The structure did not work and cost millions. Vehicles had to pass with their power arms lowered, the opposite of the plan.</li></ul>
+    <ul class="de" lang="de"><li>Die Tramhaltestelle Bahnhofquai, eine der meistgenutzten Zürichs, war ein Jahr lang wegen Renovation geschlossen. Die VBZ betreibt das öffentliche Verkehrsnetz.</li><li>Betroffene Linien halten nun an Bahnhofstrasse/HB oder Sihlquai/HB. Zwei provisorische Baustellen-Tramlinien, 50 und 51, wurden eingeführt.</li><li>Die Renovation macht die Haltestelle hindernisfrei. Niemand bestreitet den Nutzen, doch der Artikel hinterfragt die einjährige Schliessung und die teuren Unterstützungsmassnahmen.</li><li>Die Pendlerbahn SZU schloss ihren unterirdischen Bahnhof Zürich HB am 24. April wegen Modernisierung. Die geplante Wiedereröffnung am 18. Oktober wurde verpasst.</li><li>Der SZU-Abschnitt zwischen Zürich HB und Zürich Selnau bleibt wegen Bauverzögerungen bis nächsten Samstag geschlossen.</li><li>Eine Stahlkonstruktion an der Uetlibergbahn, das «Monster vom Friesenberg», wurde im August 2022 gebaut und im Oktober wieder abgebaut.</li><li>Sie sollte Trolleybussen und SZU-Zügen ermöglichen, eine Stromkreuzung ohne Stromverlust zu passieren. Hersteller war Furrer+Frey.</li><li>Die Konstruktion funktionierte nicht und kostete Millionen. Fahrzeuge mussten mit abgesenkten Stromabnehmern durchfahren, das Gegenteil des Plans.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Delays and cost overruns on transport projects affect thousands of daily commuters.</span><span class="de" lang="de">Verzögerungen und Kostenüberschreitungen bei Verkehrsprojekten betreffen Tausende tägliche Pendler.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/06/deutsche-verhaeltnisse-bei-3-baustellen-in-zuerich/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9394488f1d" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">National Council faces major debate on Swiss-EU Bilaterals III package</span><span class="de" lang="de">Nationalrat vor grosser Debatte über Bilaterale III mit der EU</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/21b114e.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Switzerland&#39;s parliament is debating a new package of treaties with the EU, called Bilaterale III. The upper house has voted, and the lower house now takes up the first part.</span><span class="de" lang="de">Das Schweizer Parlament berät ein neues Paket von Verträgen mit der EU, genannt Bilaterale III. Der Ständerat hat abgestimmt, nun nimmt der Nationalrat den ersten Teil auf.</span></p>
+    
+    <ul class="en"><li>Switzerland and the EU govern their ties through bilateral treaties (agreements between two parties). The first ones date from 1972.</li><li>Swiss voters rejected joining the EEA (European Economic Area, a free-trade zone) in 1992. A framework treaty to settle disputes failed in 2021.</li><li>The new package adds deals on electricity, health and food safety. Critics on the right say the EU&#39;s &#39;dynamic adoption&#39; of its laws costs Swiss sovereignty.</li><li>The upper house (Ständerat) approved all 14 wage protection measures. It also backed billions in EU payments for poorer regions and education, though reluctantly.</li><li>The upper house tightened free movement rules. EU citizens need a criminal record extract to move to Switzerland.</li><li>They could seek permanent residence after five years, but not if they lose their job or claim welfare. Both rules conflict with EU law.</li><li>The upper house also wants an immigration fee under a safeguard clause (an emergency brake for high migration).</li><li>The lower house (Nationalrat) wants more say for parliament and cantons over future EU laws. It will likely loosen the upper house&#39;s migration rules.</li></ul>
+    <ul class="de" lang="de"><li>Die Schweiz und die EU regeln ihre Beziehungen über bilaterale Verträge (Abkommen zwischen zwei Parteien). Die ersten davon stammen von 1972.</li><li>Die Schweizer Stimmberechtigten lehnten 1992 den Beitritt zum EWR (Europäischer Wirtschaftsraum, eine Freihandelszone) ab. Ein Rahmenabkommen zur Regelung von Streitfällen scheiterte 2021.</li><li>Das neue Paket bringt Abkommen zu Strom, Gesundheit und Lebensmittelsicherheit. Kritiker aus dem rechten Lager sagen, die «dynamische Rechtsübernahme» von EU-Recht koste die Schweiz Souveränität.</li><li>Der Ständerat genehmigte alle 14 Massnahmen zum Lohnschutz. Er unterstützte auch Milliardenzahlungen der EU an ärmere Regionen und für die Bildung, wenn auch widerwillig.</li><li>Der Ständerat verschärfte die Regeln zur Personenfreizügigkeit. EU-Bürgerinnen und -Bürger brauchen einen Auszug aus dem Strafregister, um in die Schweiz zu ziehen.</li><li>Sie könnten nach fünf Jahren eine Niederlassungsbewilligung beantragen, aber nicht, wenn sie ihre Stelle verlieren oder Sozialhilfe beziehen. Beide Regeln widersprechen dem EU-Recht.</li><li>Der Ständerat will zudem eine Zuwanderungsgebühr unter einer Schutzklausel (einer Notbremse bei hoher Zuwanderung).</li><li>Der Nationalrat will für Parlament und Kantone mehr Mitsprache bei künftigen EU-Gesetzen. Er dürfte die Migrationsregeln des Ständerats lockern.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcome decides how closely Switzerland stays tied to the EU, its main trading partner.</span><span class="de" lang="de">Das Ergebnis entscheidet, wie eng die Schweiz mit der EU, ihrer wichtigsten Handelspartnerin, verbunden bleibt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/nationalrat-vor-monsterdebatte-bilaterale-iii-das-wichtigste-zum-vertragspaket-schweiz-eu" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9d7ec77df2" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Israel says it killed Hamas military chief in Gaza City airstrike</span><span class="de" lang="de">Israel sagt, es habe Hamas-Militärchef bei Luftangriff in Gaza-Stadt getötet</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d6e8c5.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Israel says it killed the military chief of Hamas, Nafez Sbeih, in an air strike in Gaza City. Hamas confirmed his death.</span><span class="de" lang="de">Israel sagt, es habe den Militärchef der Hamas, Nafez Sbeih, bei einem Luftangriff in Gaza-Stadt getötet. Die Hamas bestätigte seinen Tod.</span></p>
+    
+    <ul class="en"><li>Israel&#39;s military and its domestic intelligence service, Shin Bet, announced the strike. Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz issued a joint statement.</li><li>Hamas confirmed Sbeih&#39;s death, plus three other senior members. The SCMP report cites senior Hamas official Bassem Naim.</li><li>Handelsblatt spells his name Sabih. The strike hit a residential building early on Sunday.</li><li>The Palestinian news agency Wafa reports six people killed and ten injured, including women and children.</li><li>The Israeli statement says Sabih was Hamas intelligence chief at one point. It blames him for several attacks on Israeli civilians and soldiers.</li><li>Israel says he is the fifth commander of Hamas&#39;s military wing since the war began over three years ago. The SCMP piece is cut off, so its count is unclear.</li></ul>
+    <ul class="de" lang="de"><li>Die israelische Armee und ihr Inlandgeheimdienst Shin Bet gaben den Angriff bekannt. Premierminister Benjamin Netanyahu und Verteidigungsminister Israel Katz gaben eine gemeinsame Erklärung ab.</li><li>Die Hamas bestätigte den Tod von Sbeih sowie von drei weiteren hochrangigen Mitgliedern. Der Bericht der SCMP stützt sich auf den hochrangigen Hamas-Funktionär Bassem Naim.</li><li>Handelsblatt schreibt seinen Namen Sabih. Der Angriff traf am frühen Sonntag ein Wohnhaus.</li><li>Die palästinensische Nachrichtenagentur Wafa meldet sechs Tote und zehn Verletzte, darunter Frauen und Kinder.</li><li>In der israelischen Erklärung heisst es, Sabih sei zeitweise Geheimdienstchef der Hamas gewesen. Ihm werden mehrere Angriffe auf israelische Zivilisten und Soldaten zur Last gelegt.</li><li>Israel sagt, er sei seit Beginn des Krieges vor über drei Jahren der fünfte Kommandant des militärischen Flügels der Hamas. Der Bericht der SCMP bricht ab, daher ist seine Zählung unklar.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-israel-meldet-toetung-des-hamas-militaerchefs-in-gaza" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3377029/hamas-confirms-israeli-strike-killed-military-chief-gaza" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/gaza-krieg-israel-toetet-militaerchef-der-hamas-in-gaza/100275399.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-88f817c928" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Swiss rocket propulsion from Payerne found in Ukraine war</span><span class="de" lang="de">Schweizer Raketenantrieb aus Payerne im Ukraine-Krieg gefunden</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/4165ed.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Swiss-linked start-up, Destinus, supplied missiles used in a Ukrainian attack on the Crimea bridge. The case exposes gaps in Swiss arms export law.</span><span class="de" lang="de">Das Start-up Destinus mit Schweizer Bezug lieferte Raketen, die bei einem ukrainischen Angriff auf die Krim-Brücke eingesetzt wurden. Der Fall zeigt Lücken im Schweizer Waffenexportrecht auf.</span></p>
+    
+    <ul class="en"><li>Destinus is a start-up in Payerne, Vaud. A Russian opponent of the regime founded it in 2021.</li><li>Ukrainian President Zelensky confirmed on X that Destinus-made Ruta missiles were used in an attack on the Crimea bridge.</li><li>CEO Michail Kokoritsch told Swiss broadcaster RTS that Payerne designs and tests rocket engines, including for Ruta.</li><li>Production moved from Spain and Germany to the Netherlands, where the company is now based. Research and development stayed in Payerne.</li><li>Switzerland&#39;s economics ministry secretariat (Seco) indirectly confirmed that Swiss rules do not apply to this split model.</li><li>Loophole one: dual-use goods (civil and military) can be developed in Switzerland but made by a foreign subsidiary.</li><li>Loophole two: Swiss parts can go into European weapons for Ukraine if they are at most 50 percent of the product&#39;s value.</li><li>Second case: Brügger &amp; Thomet (B&amp;T) of Thun makes the APC9K submachine gun. Its US subsidiary, B&amp;T USA, made it under licence.</li></ul>
+    <ul class="de" lang="de"><li>Destinus ist ein Start-up in Payerne im Kanton Waadt. Ein russischer Regimegegner gründete es 2021.</li><li>Der ukrainische Präsident Selenskyj bestätigte auf X, dass bei einem Angriff auf die Krim-Brücke Ruta-Raketen von Destinus eingesetzt wurden.</li><li>CEO Michail Kokoritsch sagte dem Schweizer Sender RTS, in Payerne würden Raketentriebwerke entwickelt und getestet, auch für die Ruta.</li><li>Die Produktion wurde von Spanien und Deutschland in die Niederlande verlagert, wo das Unternehmen heute ansässig ist. Forschung und Entwicklung blieben in Payerne.</li><li>Das Sekretariat des Wirtschaftsdepartements (Seco) bestätigte indirekt, dass die Schweizer Regeln für dieses geteilte Modell nicht gelten.</li><li>Schlupfloch eins: Dual-Use-Güter (zivil und militärisch nutzbar) können in der Schweiz entwickelt, aber von einer ausländischen Tochtergesellschaft hergestellt werden.</li><li>Schlupfloch zwei: Schweizer Teile dürfen in europäische Waffen für die Ukraine eingebaut werden, wenn sie höchstens 50 Prozent des Produktwerts ausmachen.</li><li>Zweiter Fall: Die Brügger &amp; Thomet (B&amp;T) aus Thun stellt die Maschinenpistole APC9K her. Ihre US-Tochter B&amp;T USA produzierte sie in Lizenz.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Swiss companies can sell weapon parts abroad while avoiding Swiss export controls.</span><span class="de" lang="de">Schweizer Unternehmen können Waffenteile ins Ausland verkaufen und dabei die Schweizer Exportkontrollen umgehen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/dialog/export-von-kriegsmaterial-raketenantrieb-aus-payerne-schweizer-technik-im-ukraine-krieg" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a1df2081f4" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Basel cloud outsourcing dispute heads toward court</span><span class="de" lang="de">Basler Streit um Cloud-Auslagerung steuert auf Gericht zu</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b1b07c.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Basel-Stadt&#39;s data protection officer has blocked a planned cantonal move of IT systems to a cloud provider. The canton&#39;s IT office has appealed the order to court.</span><span class="de" lang="de">Der Datenschutzbeauftragte von Basel-Stadt hat eine geplante Verlagerung von IT-Systemen des Kantons zu einem Cloud-Anbieter gestoppt. Das Informatikamt des Kantons hat die Verfügung vor Gericht angefochten.</span></p>
+    
+    <ul class="en"><li>In September 2025, the canton awarded a contract worth CHF 11.3 million for secure remote access to its IT systems.</li><li>The contract includes remote access for home office work. It also covers moving locally run IT systems to the cloud (online servers run by a provider).</li><li>Data protection officer Danielle Kaufmann issued a binding order (Weisung) in November to stop the outsourcing.</li><li>Kaufmann warns a US provider could access sensitive data. This includes health data, tax data, passwords and state-security information.</li><li>The plan would let the provider break the encryption and read most canton data traffic, she says.</li><li>Kaufmann says the canton did not consult her early enough, as the law requires, before signing the contract.</li><li>She says the existing local system can be extended, so the move is not urgent.</li><li>The IT office of the Finance Department has appealed the order to the Appellationsgericht (cantonal appeals court). It gives no comment while the case is open.</li></ul>
+    <ul class="de" lang="de"><li>Im September 2025 vergab der Kanton einen Auftrag im Wert von 11,3 Millionen Franken für den sicheren Fernzugriff auf seine IT-Systeme.</li><li>Der Auftrag umfasst Fernzugriff für Homeoffice. Er sieht auch vor, lokal betriebene IT-Systeme in die Cloud zu verlagern (Online-Server, die ein Anbieter betreibt).</li><li>Die Datenschutzbeauftragte Danielle Kaufmann erliess im November eine verbindliche Weisung, die Auslagerung zu stoppen.</li><li>Kaufmann warnt, ein US-Anbieter könnte auf sensible Daten zugreifen. Dazu gehören Gesundheitsdaten, Steuerdaten, Passwörter und Informationen zur Staatssicherheit.</li><li>Der Plan würde es dem Anbieter erlauben, die Verschlüsselung zu brechen und den grössten Teil des Datenverkehrs des Kantons zu lesen, sagt sie.</li><li>Kaufmann sagt, der Kanton habe sie vor der Vertragsunterzeichnung nicht wie vom Gesetz verlangt früh genug konsultiert.</li><li>Sie sagt, das bestehende lokale System könne erweitert werden, daher sei der Umzug nicht dringend.</li><li>Das Informatikamt des Finanzdepartements hat die Verfügung beim Appellationsgericht angefochten. Solange das Verfahren läuft, äussert es sich nicht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The court&#39;s ruling could set rules for how public bodies in Switzerland move data to foreign cloud providers.</span><span class="de" lang="de">Das Urteil könnte Regeln setzen, wie Behörden in der Schweiz Daten zu ausländischen Cloud-Anbietern verlagern dürfen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/rechtsstreit-um-auslagerung-streit-um-cloud-fuehrt-basler-it-und-datenschuetzerin-vor-gericht" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5a1bbc8fb1" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Edmundo González returns to Venezuela after Machado&#39;s return</span><span class="de" lang="de">Edmundo González kehrt nach Venezuela zurück, nachdem Machado heimgekehrt ist</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d0dcc6.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Venezuelan opposition politician Edmundo González has returned home after two years in exile in Spain. Opposition leader María Corina Machado welcomed him in Caracas.</span><span class="de" lang="de">Der venezolanische Oppositionspolitiker Edmundo González ist nach zwei Jahren im Exil in Spanien heimgekehrt. Die Oppositionsführerin María Corina Machado empfing ihn in Caracas.</span></p>
+    
+    <ul class="en"><li>The timing is deliberate. The first anniversary of the US seizure of President Nicolás Maduro falls on 3 January.</li><li>On 10 January, two years will have passed since Maduro&#39;s last swearing-in. González was meant to hold that term, according to the opposition.</li><li>Protests are likely around these dates. The opposition wants to use them to press for elections.</li><li>The government has freed hundreds of political prisoners. Foreign journalists may enter again, and repression has fallen. Still, the rights group Foro Penal counts over 300 people jailed for political reasons.</li><li>Thousands of freed prisoners still face strict conditions. The government gave no security guarantees for González.</li><li>González is a symbol of the 2024 election. He stood in for Machado when she was barred from running. He is a diplomat, not a leading politician, and lacks her charisma.</li><li>An arrest warrant against González exists. It is unclear whether it still applies.</li><li>The talks are led by the US. Machado&#39;s camp is not at the table. Opposition seats are held by lawmakers from the 2015 parliament, now in exile.</li></ul>
+    <ul class="de" lang="de"><li>Der Zeitpunkt ist bewusst gewählt. Der erste Jahrestag der US-Festnahme von Präsident Nicolás Maduro fällt auf den 3. Januar.</li><li>Am 10. Januar sind zwei Jahre seit Maduros letzter Vereidigung vergangen. Laut der Opposition hätte González diese Amtszeit antreten sollen.</li><li>Um diese Daten dürften Proteste stattfinden. Die Opposition will sie nutzen, um Wahlen zu fordern.</li><li>Die Regierung hat Hunderte politische Gefangene freigelassen. Ausländische Journalistinnen und Journalisten dürfen wieder einreisen, und die Repression hat abgenommen. Dennoch zählt die Menschenrechtsorganisation Foro Penal über 300 Personen, die aus politischen Gründen inhaftiert sind.</li><li>Tausende freigelassene Gefangene unterliegen weiterhin strengen Auflagen. Für González hat die Regierung keine Sicherheitsgarantien gegeben.</li><li>González ist ein Symbol der Wahl von 2024. Er trat an Machados Stelle an, als sie von der Kandidatur ausgeschlossen war. Er ist Diplomat und kein führender Politiker und hat nicht ihr Charisma.</li><li>Gegen González liegt ein Haftbefehl vor. Unklar ist, ob er noch gilt.</li><li>Die Gespräche werden von den USA geleitet. Machados Lager sitzt nicht am Tisch. Die Oppositionssitze halten Abgeordnete des Parlaments von 2015, die heute im Exil leben.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The timing of any new presidential election depends mainly on Washington, according to SRF&#39;s correspondent.</span><span class="de" lang="de">Der Zeitpunkt einer neuen Präsidentschaftswahl hängt laut der SRF-Korrespondentin vor allem von Washington ab.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/rueckkehr-von-edmundo-gonzalez-hoffnung-auf-einen-echten-wandel-in-venezuela" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-fe646a7b75" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Odermatt wins Beaver Creek giant slalom for 56th World Cup victory</span><span class="de" lang="de">Odermatt gewinnt Riesenslalom in Beaver Creek zum 56. Weltcupsieg</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/1ce172.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Marco Odermatt won the giant slalom in Beaver Creek, USA, on Sunday. It was his 56th World Cup win, a new Swiss record.</span><span class="de" lang="de">Marco Odermatt gewann am Sonntag den Riesenslalom in Beaver Creek, USA. Es war sein 56. Weltcupsieg, ein neuer Schweizer Rekord.</span></p>
+    
+    <ul class="en"><li>A giant slalom is a fast ski race through gates, decided over two runs. The World Cup is the season-long series of ski races.</li><li>Odermatt, 29, finished in 2:26.55. He beat Brazil&#39;s Lucas Pinheiro Braathen by 0.64 seconds.</li><li>Braathen had dominated the giant slalom this season so far. He took the lead in the second run, but Odermatt still won.</li><li>Loïc Meillard took third place, 0.82 seconds behind. Illness had hurt his last two races.</li><li>The win passes Vreni Schneider&#39;s record as Switzerland&#39;s most successful World Cup skier. It is also Odermatt&#39;s first giant slalom win since Adelboden, almost eleven months ago.</li><li>Odermatt raced for the third time in three days. He moved from speed races to giant slalom without visible fatigue.</li><li>Thomas Tumler finished 11th, his best result this season. Luca Aerni was 20th and Fadri Janutin 25th, improving three places in the second run.</li><li>Gino Caviezel finished 35th and missed the final run again. Lenz Hächler did not finish.</li></ul>
+    <ul class="de" lang="de"><li>Ein Riesenslalom ist ein schnelles Skirennen durch Tore, das über zwei Läufe entschieden wird. Der Weltcup ist die saisonlange Serie von Skirennen.</li><li>Odermatt, 29, benötigte 2:26,55 Minuten. Er schlug den Brasilianer Lucas Pinheiro Braathen um 0,64 Sekunden.</li><li>Braathen hatte den Riesenslalom bisher in dieser Saison dominiert. Er übernahm im zweiten Lauf die Führung, doch Odermatt gewann trotzdem.</li><li>Loïc Meillard belegte Rang drei, 0,82 Sekunden zurück. Eine Krankheit hatte seine letzten beiden Rennen beeinträchtigt.</li><li>Der Sieg übertrifft den Rekord von Vreni Schneider als erfolgreichste Schweizer Weltcupfahrerin. Es ist zudem Odermatts erster Riesenslalomsieg seit Adelboden, fast elf Monate her.</li><li>Odermatt fuhr zum dritten Mal in drei Tagen. Er wechselte von den Speed-Rennen zum Riesenslalom ohne sichtbare Ermüdung.</li><li>Thomas Tumler wurde Elfter, sein bestes Resultat in dieser Saison. Luca Aerni wurde 20., Fadri Janutin 25. und verbesserte sich im zweiten Lauf um drei Plätze.</li><li>Gino Caviezel wurde 35. und verpasste erneut den letzten Lauf. Lenz Hächler schied aus.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Odermatt is now Switzerland&#39;s most successful World Cup skier of all time.</span><span class="de" lang="de">Odermatt ist nun der erfolgreichste Weltcupfahrer der Schweiz aller Zeiten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/sport/ski-alpin/weltcup-maenner/riesenslalom-in-beaver-creek-odermatt-schlaegt-im-riesen-zurueck-und-holt-den-56-weltcupsieg" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-55a767cb49" style="--h:120">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Swiss Federal Government</span></div>
+    <h2><span class="en">Switzerland submits fifth periodic report to UN Human Rights Committee</span><span class="de" lang="de">Schweiz reicht fünften Staatenbericht beim UNO-Menschenrechtsausschuss ein</span></h2>
+    
+    
+    <p class="gist"><span class="en">Switzerland sent its fifth report on human rights to the UN Human Rights Committee on 30 November. The report shows how Switzerland applies a key UN human rights treaty.</span><span class="de" lang="de">Die Schweiz hat ihren fünften Menschenrechtsbericht am 30. November beim UNO-Menschenrechtsausschuss eingereicht. Der Bericht zeigt, wie die Schweiz einen wichtigen UNO-Menschenrechtsvertrag umsetzt.</span></p>
+    
+    <ul class="en"><li>The Federal Council, Switzerland&#39;s government, approved the report at its meeting on 25 November.</li><li>The UN Human Rights Committee is a group of experts. It checks how countries follow the International Covenant on Civil and Political Rights (ICCPR), a UN human rights treaty.</li><li>The ICCPR protects rights such as life, free speech, religion, equal treatment and a fair trial. Switzerland joined it in 1992.</li><li>The report answers the committee&#39;s list of questions. It covers changes since the last review in 2017.</li><li>Topics include discrimination, gender equality, and action against domestic and sexual violence.</li><li>Swiss representatives will present the report in person. The committee will then issue its concluding observations, its official findings and recommendations.</li><li>The report comes with four annexes: abbreviations and references, examples of cantonal (regional) measures, and statistics. The documents are not available in English.</li></ul>
+    <ul class="de" lang="de"><li>Der Bundesrat, die Schweizer Regierung, genehmigte den Bericht an seiner Sitzung vom 25. November.</li><li>Der UNO-Menschenrechtsausschuss ist eine Expertengruppe. Er prüft, wie Staaten den Internationalen Pakt über bürgerliche und politische Rechte (ICCPR) einhalten, einen UNO-Menschenrechtsvertrag.</li><li>Der ICCPR schützt Rechte wie das Recht auf Leben, die Meinungsfreiheit, die Religionsfreiheit, die Gleichbehandlung und ein faires Verfahren. Die Schweiz trat ihm 1992 bei.</li><li>Der Bericht beantwortet die Fragenliste des Ausschusses. Er deckt Veränderungen seit der letzten Überprüfung im Jahr 2017 ab.</li><li>Die Themen umfassen Diskriminierung, die Gleichstellung der Geschlechter sowie Massnahmen gegen häusliche und sexuelle Gewalt.</li><li>Schweizer Vertreterinnen und Vertreter werden den Bericht persönlich präsentieren. Der Ausschuss wird danach seine abschliessenden Bemerkungen veröffentlichen, also seine offiziellen Feststellungen und Empfehlungen.</li><li>Dem Bericht sind vier Anhänge beigefügt: Abkürzungen und Verweise, Beispiele kantonaler (regionaler) Massnahmen sowie Statistiken. Die Dokumente sind nicht auf Englisch verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The UN review will assess Switzerland&#39;s record on rights such as gender equality and violence.</span><span class="de" lang="de">Die Überprüfung durch die UNO wird die Bilanz der Schweiz bei Rechten wie der Gleichstellung der Geschlechter und der Gewalt bewerten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.admin.ch/en/newnsb/MJ0-DXpCnlvi" target="_blank" rel="noopener">Swiss Federal Government</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-25d793236c" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Houthis strike Riyadh skyscraper and Saudi power plant as conflict escalates</span><span class="de" lang="de">Huthi greifen Hochhaus in Riad und Kraftwerk in Saudi-Arabien an, während der Konflikt eskaliert</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/bc8131c1-a1ca-44c2-9690-dfd66e3d8d31_9591bdc9.jpg?itok=LGut0MVD&amp;v=1796605984" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Yemen&#39;s Houthi rebels struck a landmark office tower in Riyadh and a power plant on a Red Sea island, officials said. The attacks target Saudi Arabia.</span><span class="de" lang="de">Die Huthi-Rebellen aus dem Jemen haben ein markantes Bürohochhaus in Riad und ein Kraftwerk auf einer Insel im Roten Meer angegriffen, wie Behörden mitteilten. Die Angriffe richten sich gegen Saudi-Arabien.</span></p>
+    
+    <ul class="en"><li>The Houthis hit Faisaliah Tower, a landmark office skyscraper in central Riyadh, on Sunday.</li><li>It is the fifth Houthi strike on an office tower in the Saudi capital since November.</li><li>A blast rang out around the city centre. Police cordoned off the area and let only ambulances approach the tower.</li><li>The Houthis also struck a power plant on Farasan Island in the Red Sea.</li><li>The Houthis are an armed group in Yemen backed by Iran.</li><li>This report is a short preview. It stops before giving more details, so casualties and reactions are not included.</li></ul>
+    <ul class="de" lang="de"><li>Die Huthi trafen am Sonntag den Faisaliah-Turm, ein markantes Bürohochhaus im Zentrum von Riad.</li><li>Es ist der fünfte Angriff der Huthi auf ein Bürohochhaus in der saudischen Hauptstadt seit November.</li><li>Im Stadtzentrum war eine Explosion zu hören. Die Polizei riegelte das Gebiet ab und liess nur Ambulanzen zum Turm vor.</li><li>Die Huthi griffen zudem ein Kraftwerk auf der Farasan-Insel im Roten Meer an.</li><li>Die Huthi sind eine bewaffnete Gruppe im Jemen, die vom Iran unterstützt wird.</li><li>Dieser Bericht ist nur eine kurze Vorschau. Er bricht ab, bevor er mehr Details nennt, weshalb Opfer und Reaktionen nicht enthalten sind.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The conflict between the Houthis and Saudi Arabia appears to be escalating, according to the report.</span><span class="de" lang="de">Der Konflikt zwischen den Huthi und Saudi-Arabien scheint sich laut dem Bericht zu verschärfen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0b528016dc" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">US F-16 near Iran likely hit by own side; pilot rescued</span><span class="de" lang="de">US-F-16 nahe Iran wohl von eigener Seite getroffen; Pilot gerettet</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&amp;v=1796610619" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The US military now says its own jet caused a US F-16 to go down near Iran. The pilot ejected and was rescued.</span><span class="de" lang="de">Das US-Militär sagt nun, dass ein eigenes Flugzeug dafür verantwortlich ist, dass eine US-F-16 nahe Iran abstürzte. Der Pilot stieg aus und wurde gerettet.</span></p>
+    
+    <ul class="en"><li>The F-16 fighter jet went down on Friday, December 4, near the Strait of Hormuz, a key shipping channel.</li><li>The pilot ejected using the jet&#39;s seat and is reported to be in good condition. US media say a robot boat helped the rescue.</li><li>US Central Command (CENTCOM, the US military unit for the Middle East) says another US jet targeted the F-16 by mistake.</li><li>The Pentagon spokesman, Sean Parnell, wrote on X that nothing about &#34;friendly fire&#34; is friendly. The Pentagon will now say &#34;incorrect targeting&#34; instead.</li><li>The US did not clearly say whether the jet was shot down. Iran&#39;s armed forces say a US F-16 fired the missile that brought it down, per the Fars news agency.</li><li>CENTCOM says the incident happened in a fast-moving situation after Iranian drone and missile attacks on shipping and US forces. A full investigation is ongoing.</li><li>The US has blockaded Iranian ports since July, after a framework deal with Iran effectively failed. It has diverted 166 ships and disabled seven more. A tanker was attacked on Sunday in the Gulf of Oman. Talks have been stuck for months.</li></ul>
+    <ul class="de" lang="de"><li>Der Kampfjet F-16 stürzte am Freitag, dem 4. Dezember, nahe der Strasse von Hormus ab, einer wichtigen Schifffahrtsroute.</li><li>Der Pilot stiess sich mit dem Schleudersitz des Jets ab und soll sich in guter Verfassung befinden. US-Medien berichten, dass ein Roboterboot bei der Rettung half.</li><li>Das US Central Command (CENTCOM, das US-Militärkommando für den Nahen Osten) sagt, ein anderer US-Jet habe die F-16 aus Versehen angegriffen.</li><li>Der Pentagon-Sprecher Sean Parnell schrieb auf X, dass nichts an «friendly fire» freundlich sei. Das Pentagon wird stattdessen künftig von «falscher Zielerfassung» sprechen.</li><li>Die USA haben nicht klar gesagt, ob der Jet abgeschossen wurde. Die iranischen Streitkräfte sagen laut der Nachrichtenagentur Fars, eine US-F-16 habe die Rakete abgefeuert, die ihn zum Absturz brachte.</li><li>Laut CENTCOM ereignete sich der Vorfall in einer schnell wechselnden Lage nach iranischen Drohnen- und Raketenangriffen auf Schiffe und US-Streitkräfte. Eine vollständige Untersuchung läuft.</li><li>Die USA blockieren seit Juli iranische Häfen, nachdem ein Rahmenabkommen mit Iran faktisch gescheitert war. Sie haben 166 Schiffe umgeleitet und sieben weitere ausser Gefecht gesetzt. Ein Tanker wurde am Sonntag im Golf von Oman angegriffen. Die Gespräche stocken seit Monaten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows the ongoing risks to US forces in the Iran war and to shipping through the Strait of Hormuz.</span><span class="de" lang="de">Er zeigt die anhaltenden Risiken für US-Streitkräfte im Iran-Krieg und für die Schifffahrt durch die Strasse von Hormus.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/iran-krieg-usa-kampfjet-absturz-durch-eigene-streitkraefte-verursacht/100275493.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/iran-krieg-us-kampfjet-absturz-durch-eigene-streitkraefte-verursacht/100136895.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5f9976ab3d" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Zelensky questions Trump&#39;s stance on Putin after G20 snub</span><span class="de" lang="de">Selenskyj stellt Trumps Haltung zu Putin infrage nach Nichteinladung zum G20-Gipfel</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/06df631c-1953-4389-9f45-08680aeefa66_87cc9314.jpg?itok=yQf1ZoaI&amp;v=1796592436" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukrainian President Volodymyr Zelensky says he was not invited to the G20 summit in the United States. He asked whether Trump or Putin is calling the shots.</span><span class="de" lang="de">Der ukrainische Präsident Wolodymyr Selenskyj sagt, er sei nicht zum G20-Gipfel in den Vereinigten Staaten eingeladen worden. Er fragte, ob Trump oder Putin die Richtung vorgibt.</span></p>
+    
+    <ul class="en"><li>The G20 is a group of 20 major economies. Its summit is being held in the United States.</li><li>Zelensky confirmed the snub in an interview published Sunday. He asked, &#34;Who is the boss in the room? Putin or Trump?&#34;</li><li>His remarks risk angering Trump, with whom Zelensky has a long and strained relationship.</li><li>US envoys are trying to broker peace talks with Russia, which invaded Ukraine in 2022.</li><li>This is based on a short preview only. The article text was cut off, so further details are unknown.</li></ul>
+    <ul class="de" lang="de"><li>Die G20 ist eine Gruppe von 20 grossen Volkswirtschaften. Ihr Gipfel findet in den Vereinigten Staaten statt.</li><li>Selenskyj bestätigte die Nichteinladung in einem am Sonntag veröffentlichten Interview. Er fragte: «Wer ist der Boss im Raum? Putin oder Trump?»</li><li>Seine Aussagen könnten Trump verärgern, mit dem Selenskyj ein langes und belastetes Verhältnis hat.</li><li>US-Gesandte versuchen, Friedensgespräche mit Russland zu vermitteln, das die Ukraine 2022 überfiel.</li><li>Dies beruht nur auf einer kurzen Vorschau. Der Artikeltext wurde abgeschnitten, weitere Details sind daher unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/europe/article/3377045/responding-g20-snub-zelensky-expresses-doubt-over-trumps-stance-putin" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ca240041cd" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Manchester City officials misled inquiry into club finances, commission says</span><span class="de" lang="de">Manchester City: Verantwortliche haben Untersuchung zu Vereinsfinanzen in die Irre geführt, sagt Kommission</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff942b56-1737-4fa0-91f7-eff3f07b4c5b_76674f5e.jpg?itok=pQUbk5uM&amp;v=1796583973" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Premier League ruling says two Manchester City officials misled an independent inquiry into the club&#39;s finances.</span><span class="de" lang="de">Ein Entscheid der Premier League besagt, dass zwei Verantwortliche von Manchester City eine unabhängige Untersuchung zu den Finanzen des Clubs in die Irre geführt haben.</span></p>
+    
+    <ul class="en"><li>The Premier League, England&#39;s top football league, published the 958-page ruling on Sunday.</li><li>The ruling says board member Simon Pearce and chief executive Ferran Soriano misled the independent commission investigating the club.</li><li>An independent commission is a separate panel that investigated the club&#39;s finances.</li><li>Weeks earlier, the league found City guilty of 114 breaches of its financial rules over nine seasons.</li><li>The league accused City of using &#34;sham contracts&#34; to artificially inflate its income. The preview cuts off before giving details.</li><li>The league also released the full decision and 37 appendices, which are supporting documents.</li></ul>
+    <ul class="de" lang="de"><li>Die Premier League, die oberste englische Fussballliga, veröffentlichte den 958 Seiten umfassenden Entscheid am Sonntag.</li><li>Der Entscheid besagt, dass Verwaltungsratsmitglied Simon Pearce und Geschäftsführer Ferran Soriano die unabhängige Kommission, die den Club untersuchte, in die Irre geführt haben.</li><li>Eine unabhängige Kommission ist ein eigenständiges Gremium, das die Finanzen des Clubs untersuchte.</li><li>Wenige Wochen zuvor befand die Liga City für schuldig, in neun Saisons 114 Verstösse gegen ihre Finanzregeln begangen zu haben.</li><li>Die Liga warf City vor, mit «Scheinverträgen» seine Einnahmen künstlich aufgebläht zu haben. Die Vorschau bricht ab, bevor sie Details nennt.</li><li>Die Liga veröffentlichte zudem den vollständigen Entscheid und 37 Anhänge, also unterstützende Dokumente.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/sport/football/article/3377042/manchester-city-officials-misled-inquiry-club-finances-commission-says" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ffeb581547" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Majority of Brazil&#39;s top court backs law that could cut Bolsonaro&#39;s sentence</span><span class="de" lang="de">Mehrheit des brasilianischen Obersten Gerichts unterstützt Gesetz, das Bolsonaros Strafe kürzen könnte</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d57ca2c9-efca-4f7b-a60f-9f89a68fab2f_5813115f.jpg?itok=JYo1JbZK&amp;v=1796611337" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A majority of Brazil&#39;s Supreme Court backs a 2025 law that could cut former president Jair Bolsonaro&#39;s prison sentence.</span><span class="de" lang="de">Eine Mehrheit des brasilianischen Obersten Gerichts unterstützt ein Gesetz von 2025, das die Haftstrafe des früheren Präsidenten Jair Bolsonaro kürzen könnte.</span></p>
+    
+    <ul class="en"><li>Brazil&#39;s Supreme Court is the country&#39;s highest court. Its judges are called justices.</li><li>On Sunday, a majority of justices voted to uphold the law&#39;s constitutionality, meaning it agrees with the national constitution.</li><li>The law cuts prison sentences. It also speeds up moves to lighter prison regimes for people convicted over the 2022 coup attempt.</li><li>The coup attempt aimed to stop left-wing President Luiz Inacio Lula da Silva from taking office. Lula had beaten Bolsonaro in October 2022.</li><li>This is based on a short preview only. It does not give the final vote count or when the ruling takes effect.</li></ul>
+    <ul class="de" lang="de"><li>Der Oberste Gerichtshof Brasiliens ist das höchste Gericht des Landes. Seine Richterinnen und Richter werden «Justices» genannt.</li><li>Am Sonntag stimmte eine Mehrheit der Richter dafür, die Verfassungsmässigkeit des Gesetzes zu bestätigen, das heisst, dass es mit der nationalen Verfassung vereinbar ist.</li><li>Das Gesetz senkt Haftstrafen. Es beschleunigt zudem Verfahren zur Umwandlung in mildere Haftformen für Personen, die im Zusammenhang mit dem Putschversuch von 2022 verurteilt wurden.</li><li>Der Putschversuch sollte verhindern, dass der linksgerichtete Präsident Luiz Inacio Lula da Silva das Amt antritt. Lula hatte Bolsonaro im Oktober 2022 geschlagen.</li><li>Dies beruht nur auf einer kurzen Vorschau. Sie nennt weder das endgültige Stimmergebnis noch den Zeitpunkt, ab dem das Urteil gilt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/americas/article/3377041/brazil-court-backs-law-could-cut-ex-president-jair-bolsonaros-27-year-sentence" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a4eba0220b" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">US Senate Democratic leader Schumer to retire in 2028</span><span class="de" lang="de">US-Senatsführer der Demokraten Schumer zieht sich 2028 zurück</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/fa82432d-0727-43f6-bce3-bc107e819067_2fda7ee5.jpg?itok=rBVb9ZYY&amp;v=1796614020" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US Senator Chuck Schumer, a New York Democrat, says he will not run for re-election in 2028. That would end a career of nearly five decades in Congress.</span><span class="de" lang="de">Der US-Senator Chuck Schumer, Demokrat aus New York, sagt, dass er sich 2028 nicht zur Wiederwahl stellen wird. Damit würde eine Karriere von fast fünf Jahrzehnten im Kongress enden.</span></p>
+    
+    <ul class="en"><li>Schumer announced the decision on Sunday in a social media post.</li><li>Congress is the US national legislature. The Senate is its upper house.</li><li>Schumer has led Senate Democrats since 2016.</li><li>Days earlier, his party colleagues chose him for another term as their Senate leader.</li><li>The article says his final two years would be as Senate majority leader, the leader of the party in control.</li><li>Only a short preview was readable, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Schumer gab die Entscheidung am Sonntag in einem Social-Media-Beitrag bekannt.</li><li>Der Kongress ist das nationale Parlament der USA. Der Senat ist dessen Oberhaus.</li><li>Schumer führt die Senatsdemokraten seit 2016.</li><li>Wenige Tage zuvor haben ihn seine Parteikollegen für eine weitere Amtszeit als ihren Senatsführer bestätigt.</li><li>Laut dem Artikel wären seine letzten zwei Jahre als Mehrheitsführer des Senats, also als Anführer der Partei, die die Mehrheit stellt.</li><li>Nur ein kurzer Vorschautext war lesbar, deshalb sind keine weiteren Details verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It means Schumer will leave Congress after 2028, opening up Senate Democratic leadership.</span><span class="de" lang="de">Es bedeutet, dass Schumer nach 2028 den Kongress verlässt und die Führung der Senatsdemokraten neu besetzt werden kann.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3377039/us-senate-democratic-leader-chuck-schumer-retire-2028" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-1f6a8079a2" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Denis Lazavik wins European Rapid Championship 2026 in Portugal</span><span class="de" lang="de">Denis Lazavik gewinnt die Europameisterschaft im Schnellschach 2026 in Portugal</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796589053_189961_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian chess player Denis Lazavik won the European Rapid Championship 2026 in Portugal. Rapid chess is a faster format with shorter time limits per game.</span><span class="de" lang="de">Der belarussische Schachspieler Denis Lazavik hat die Europameisterschaft im Schnellschach 2026 in Portugal gewonnen. Schnellschach ist ein schnelleres Format mit kürzeren Bedenkzeiten pro Partie.</span></p>
+    
+    <ul class="en"><li>Lazavik won eight games and drew three of his eleven games.</li><li>He scored 9.5 points out of a possible 11, taking first place.</li><li>Only a short preview was readable, so no further details are given.</li></ul>
+    <ul class="de" lang="de"><li>Lazavik gewann acht seiner elf Partien und spielte drei remis.</li><li>Er erreichte 9,5 Punkte von möglichen 11 und belegte damit den ersten Platz.</li><li>Nur ein kurzer Vorschautext war lesbar, deshalb werden keine weiteren Details genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/sport/view/belarus-denis-lazavik-wins-european-rapid-championship-2026-in-portugal-189961-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f4b33342f4" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus learn Euro 2028 qualifying Group E opponents</span><span class="de" lang="de">Belarus kennt die Gegner in der Qualifikationsgruppe E für die Euro 2028</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000028_1796583073_189957_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus has learned its opponents in the qualifying group stage for Euro 2028. Euro 2028 is the European football championship.</span><span class="de" lang="de">Belarus kennt seine Gegner in der Qualifikationsgruppe für die Euro 2028. Die Euro 2028 ist die Fussball-Europameisterschaft.</span></p>
+    
+    <ul class="en"><li>Belarus will play in qualifying group E.</li><li>Its group opponents are Sweden and Romania.</li><li>The fourth team is the winner of the Nations League playoff between England and Norway.</li><li>The Nations League is a UEFA competition between European national football teams.</li><li>Only a short preview was readable, so no further details are given.</li></ul>
+    <ul class="de" lang="de"><li>Belarus spielt in der Qualifikationsgruppe E.</li><li>Die Gruppengegner sind Schweden und Rumänien.</li><li>Das vierte Team ist der Sieger der Nations-League-Playoffs zwischen England und Norwegen.</li><li>Die Nations League ist ein Wettbewerb der UEFA zwischen europäischen Fussballnationalmannschaften.</li><li>Nur ein kurzer Vorschautext war lesbar, deshalb werden keine weiteren Details genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/sport/view/belarus-learn-their-opponents-in-euro-2028-qualifying-group-stage-189957-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e842facb8f" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus, Iran plan to step up industrial cooperation</span><span class="de" lang="de">Belarus und Iran wollen die industrielle Zusammenarbeit ausbauen</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1796575248_189947_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus and Iran plan to expand industrial cooperation. Belarusian Industry Minister Andrei Kuznetsov held talks on this.</span><span class="de" lang="de">Belarus und Iran planen, die industrielle Zusammenarbeit auszubauen. Der belarussische Industrieminister Andrei Kuznetsov führte dazu Gespräche.</span></p>
+    
+    <ul class="en"><li>Kuznetsov also met Iranian President Masoud Pezeshkian.</li><li>Only a short preview was readable, so no further details are given.</li></ul>
+    <ul class="de" lang="de"><li>Kuznetsov traf auch den iranischen Präsidenten Masoud Pezeshkian.</li><li>Nur ein kurzer Vorschautext war lesbar, deshalb werden keine weiteren Details genannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/belarus-iran-plan-to-step-up-industrial-cooperation-189947-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
