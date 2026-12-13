@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-12-13</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Sunday, 13 December 2026</span><span class="de" lang="de">Sonntag, 13. Dezember 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">26 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:09</span>
+  <audio controls preload="none" src="2026-12-13.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-198fa965b6" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/xRHtPINJBUmy/cover/900/506/0/0/107/107/0.5/0.5/demos-nach-wahl-in-sachsen-anhalt-berlin.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class=""><span class="rank">1</span><span class="en">Tens of thousands protest after AfD takes state government</span><span class="de" lang="de">Zehntausende protestieren, nachdem die AfD eine Landesregierung übernimmt</span></h3>
+    <p class=""><span class="en">Tens of thousands protested nationwide after Saxony-Anhalt&#39;s election made it the first German state led by the AfD, with Luisa Neubauer criticising the chancellor.</span><span class="de" lang="de">In ganz Deutschland protestierten Zehntausende, nachdem die Wahl in Sachsen-Anhalt das Land zum ersten deutschen Bundesland unter Führung der AfD gemacht hat. Luisa Neubauer kritisierte dabei den Kanzler.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-f4c32dd535" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/gQ-olBfD4sOY/cover/900/506/0/0/208/208/0.5/0.5/dpatopbilder-12.12.2026-serbien-baric-in-den-schwelenden-truemmern-der-sprengstofffabrik-prva-i.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Serbian munitions plant explosion kills 11, injures 1,600</span><span class="de" lang="de">Explosion in serbischer Munitionsfabrik tötet 11 Menschen, verletzt 1&#39;600</span></h3>
+    <p class="clamp3"><span class="en">Explosions at a Serbian ammunition factory killed 11 people and injured about 1,600, with houses collapsing nearby and the death toll possibly rising.</span><span class="de" lang="de">Explosionen in einer serbischen Munitionsfabrik haben 11 Menschen getötet und rund 1&#39;600 verletzt. In der Nähe stürzten Häuser ein, und die Zahl der Todesopfer könnte noch steigen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post, SRF News, BelTA</div>
+  </div>
+</a><a class="card" href="#s-43716b8426" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/c555d5.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Israel&#39;s power shift: Netanyahu out, Eisenkot takes over</span><span class="de" lang="de">Machtwechsel in Israel: Netanjahu geht, Eisenkot übernimmt</span></h3>
+    <p class="clamp3"><span class="en">After years in power, Netanyahu must step down in Israel, and political scientist José Brunner says Eisenkot is no peace dove.</span><span class="de" lang="de">Nach Jahren an der Macht muss Netanjahu in Israel abtreten. Politikwissenschaftler José Brunner sagt, Eisenkot sei keine Friedenstaube.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-50a619f876" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/ugxcOkll0IUm/cover/900/506/0/0/107/106/0.5/0.5/us-praesident-trump.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">G20 summit held at Trump&#39;s Florida golf hotel</span><span class="de" lang="de">G20-Gipfel im Golfhotel von Trump in Florida</span></h3>
+    <p class="clamp3"><span class="en">The G20 summit is held at Trump&#39;s Florida golf hotel, with a dinner at his Palm Beach residence; European leaders may be mere bit players.</span><span class="de" lang="de">Der G20-Gipfel findet im Golfhotel von Trump in Florida statt, mit einem Abendessen in seiner Residenz in Palm Beach. Europäische Staatschefs könnten dabei nur Statisten sein.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-74364daaa5" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/0nS4Qqa4omn7/cover/900/506/0/0/20/20/0.5/0.5/premierminister-modi-in-kanada.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Canada and India conclude free trade agreement</span><span class="de" lang="de">Kanada und Indien schliessen Freihandelsabkommen ab</span></h3>
+    <p class="clamp3"><span class="en">Canada and India concluded a free trade agreement ahead of the G20 summit, despite expelling several of each other&#39;s diplomats two years ago.</span><span class="de" lang="de">Kanada und Indien haben vor dem G20-Gipfel ein Freihandelsabkommen abgeschlossen, obwohl sie sich vor zwei Jahren gegenseitig mehrere Diplomaten ausgewiesen hatten.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-3eaf363a30" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/ES2TWPmQmz97/cover/900/506/0/0/107/106/0.5/0.5/us-praesident-trump.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Trump signs stopgap budget, averting US government shutdown</span><span class="de" lang="de">Trump unterzeichnet Übergangsbudget und verhindert Stillstand der US-Regierung</span></h3>
+    <p class="clamp3"><span class="en">The US Congress approved a stopgap funding bill shortly before the deadline, and Trump signed it, securing government financing for now.</span><span class="de" lang="de">Der US-Kongress hat kurz vor der Frist ein Übergangsfinanzierungsgesetz gebilligt, und Trump hat es unterzeichnet. Damit ist die Finanzierung der Regierung vorerst gesichert.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-643391d50d" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/njPbF6rIqPk8/cover/900/506/0/0/107/106/0.5/0.5/belgiens-premierminister-bart-de-wever.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Belgium&#39;s government resigns after failing to pass budget</span><span class="de" lang="de">Belgiens Regierung tritt zurück, weil sich die Koalition nicht auf ein Budget einigen konnte</span></h3>
+    <p class="clamp3"><span class="en">Belgium&#39;s five-party coalition could not agree on the upcoming budget for months, and the prime minister and king are now drawing consequences by resigning.</span><span class="de" lang="de">Die fünf Parteien der belgischen Koalition konnten sich monatelang nicht über das kommende Budget einigen. Nun ziehen der Premierminister und der König Konsequenzen: Die Regierung tritt zurück.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News, South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-5f72d7a590" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/uE93YbxEMGzI/cover/900/506/0/0/0/445/0.5/0.5/melonie.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Italy blocks EU reform of emissions trading system</span><span class="de" lang="de">Italien blockiert EU-Reform des Emissionshandels</span></h3>
+    <p class="clamp3"><span class="en">Italy is blocking the EU Commission&#39;s proposal to extend the emissions trading system and align it with the target of cutting net emissions 90% by 2040.</span><span class="de" lang="de">Italien blockiert den Vorschlag der EU-Kommission, das Emissionshandelssystem auszuweiten und es auf das Ziel abzustimmen, die Netto-Emissionen bis 2040 um 90 Prozent zu senken.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-70b6c6bf86" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/3Ud3oBDGQxOz/cover/900/506/0/0/107/106/0.5/0.5/manuela-schwesig.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">SPD presidium nominates Manuela Schwesig as party leader</span><span class="de" lang="de">SPD-Präsidium nominiert Manuela Schwesig für den Parteivorsitz</span></h3>
+    <p class="clamp3"><span class="en">The SPD presidium unanimously nominated Manuela Schwesig for party leadership, and she must now find a co-chair to serve alongside her.</span><span class="de" lang="de">Das SPD-Präsidium hat Manuela Schwesig einstimmig für den Parteivorsitz nominiert. Nun muss ein Co-Vorsitz gefunden werden, der ihr zur Seite steht.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-930a11e0fb" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-12.59.56-1024x569.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Säntis cable car halted days before planned opening</span><span class="de" lang="de">Säntis-Schwebebahn wenige Tage vor der geplanten Eröffnung gestoppt</span></h3>
+    <p class="clamp3"><span class="en">The Federal Office of Transport (BAV) stopped commissioning of the new Säntis Schwebebahn days before its planned 17 December opening, citing safety concerns.</span><span class="de" lang="de">Das Bundesamt für Verkehr (BAV) hat die Inbetriebnahme der neuen Säntis-Schwebebahn wenige Tage vor der geplanten Eröffnung am 17. Dezember gestoppt und verweist auf Sicherheitsbedenken.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f5d7108160" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-09.22.11.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">AI hacks everything – Switzerland sleeps</span><span class="de" lang="de">KI hackt alles – die Schweiz schläft</span></h3>
+    <p class="clamp3"><span class="en">An Inside Paradeplatz column, citing an unnamed source, claims the US declared an emergency over AI hacking and several Swiss cantons and banks were hacked, unverified.</span><span class="de" lang="de">Eine Kolumne von Inside Paradeplatz beruft sich auf eine nicht genannte Quelle und behauptet, die USA hätten wegen KI-Hacking den Notstand ausgerufen und mehrere Schweizer Kantone und Banken seien gehackt worden. Die Behauptungen sind unbestätigt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a20f961993" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-07.28.04.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">&#39;Nobody knows you, Mr. Hübscher&#39;</span><span class="de" lang="de">«Niemand kennt Sie, Herr Hübscher»</span></h3>
+    <p class="clamp3"><span class="en">SVP National Councillor Martin Hübscher is a little-known candidate four months before the Zurich government council elections, and says he does not seek scandal.</span><span class="de" lang="de">SVP-Nationalrat Martin Hübscher ist vier Monate vor den Zürcher Regierungsratswahlen ein wenig bekannter Kandidat und sagt, er suche keinen Skandal.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-5c836e0351" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bd9dcf.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">US pressure: Swiss drug pricing dilemma debate begins</span><span class="de" lang="de">US-Druck: Debatte über Schweizer Medikamentenpreise beginnt</span></h3>
+    <p class="clamp3"><span class="en">Switzerland&#39;s pharmaceutical location faces US pressure, and an expert group has proposed measures on medicine pricing.</span><span class="de" lang="de">Der Pharmastandort Schweiz steht unter US-Druck, und eine Expertengruppe hat Massnahmen bei den Medikamentenpreisen vorgeschlagen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-492085fc75" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b554a8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">SBB Cargo cuts freight network by a fifth</span><span class="de" lang="de">SBB Cargo streicht Güternetz um ein Fünftel</span></h3>
+    <p class="clamp3"><span class="en">SBB Cargo is reducing its freight network by one fifth, with major changes to single-wagon load traffic from Sunday&#39;s timetable change.</span><span class="de" lang="de">SBB Cargo reduziert ihr Güterverkehrsnetz um ein Fünftel, mit grossen Änderungen beim Einzelwagenladungsverkehr ab dem Fahrplanwechsel am Sonntag.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-c8bcf49ca7" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/8a352b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">South Korea&#39;s Furiosa AI takes on Nvidia in AI chips</span><span class="de" lang="de">Südkoreas Furiosa AI fordert Nvidia bei KI-Chips heraus</span></h3>
+    <p class="clamp3"><span class="en">Seoul startup Furiosa AI aims to challenge Nvidia&#39;s dominance in AI chips, backed by substantial South Korean government support.</span><span class="de" lang="de">Das Seouler Startup Furiosa AI will die Vorherrschaft von Nvidia bei KI-Chips herausfordern, unterstützt von erheblicher staatlicher Förderung in Südkorea.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9f08b4a908" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/8f9d395.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Trump confident Ukraine war can end; holiday truces reported</span><span class="de" lang="de">Trump zuversichtlich, dass Ukraine-Krieg enden kann; Feiertagswaffenruhen gemeldet</span></h3>
+    <p class="clamp3"><span class="en">Trump says he is confident the Ukraine war can end, and both presidents reportedly agreed to two time-limited holiday ceasefires.</span><span class="de" lang="de">Trump sagt, er sei zuversichtlich, dass der Ukraine-Krieg enden kann, und beide Präsidenten sollen sich auf zwei zeitlich begrenzte Waffenruhen über die Feiertage geeinigt haben.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-200cffe9d1" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d10ab0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Macron&#39;s decade-long presidency ends in a divided France</span><span class="de" lang="de">Macrons zehnjährige Präsidentschaft endet in einem gespaltenen Frankreich</span></h3>
+    <p class="clamp3"><span class="en">Emmanuel Macron&#39;s presidency ends after ten years, leaving France deeply divided despite his pledge to reform and unite the country.</span><span class="de" lang="de">Emmanuel Macrons Präsidentschaft endet nach zehn Jahren, und Frankreich bleibt tief gespalten, trotz seines Versprechens, das Land zu reformieren und zu vereinen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-13d846f1d4" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/61dbdc.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">New Swiss public transport timetable takes effect today</span><span class="de" lang="de">Neuer Schweizer Fahrplan tritt heute in Kraft</span></h3>
+    <p class="clamp3"><span class="en">The new Swiss public transport timetable takes effect on 13 December, bringing several notable changes to services.</span><span class="de" lang="de">Der neue Fahrplan des öffentlichen Verkehrs in der Schweiz tritt am 13. Dezember in Kraft und bringt mehrere wichtige Änderungen im Angebot.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-6620b3f7c7" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/fbaafd87-c2bb-47c8-8cab-6872eae9c42c_9b5400da.jpg?itok=rlyvNJK-&amp;v=1797091427" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Most Hong Kong firms reporting breaches omit number of victims</span><span class="de" lang="de">Die meisten Hongkonger Firmen, die Datenlecks melden, nennen keine Zahl der Betroffenen</span></h3>
+    <p class="clamp3"><span class="en">About 70 per cent of organisations that disclosed data breaches in Hong Kong this year did not state how many people were affected, an SCMP review found.</span><span class="de" lang="de">Rund 70 Prozent der Organisationen, die dieses Jahr in Hongkong Datenlecks gemeldet haben, gaben nicht an, wie viele Personen betroffen waren. Dies ergab eine Auswertung der SCMP.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-8192c2bef1" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/47da2e98-2f51-4ffc-91e3-7fb07156e7d1_6115ef75.jpg?itok=WLjA8pN3&amp;v=1797108461" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Nicaragua&#39;s President Ortega hospitalised in serious condition, reports say</span><span class="de" lang="de">Nicaraguas Präsident Ortega laut Berichten in ernstem Zustand im Spital</span></h3>
+    <p class="clamp3"><span class="en">Two exiled independent Nicaraguan outlets report 81-year-old President Daniel Ortega is in hospital in serious condition; the government has not commented.</span><span class="de" lang="de">Zwei im Exil tätige unabhängige nicaraguanische Medien berichten, dass der 81-jährige Präsident Daniel Ortega in ernstem Zustand im Spital liegt. Die Regierung hat sich nicht geäussert.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f4f2f9cdcb" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/51d15e42-9740-4cd9-9a44-319ae095c79a_2bb4b767.jpg?itok=D5-wKxU_&amp;v=1797076677" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Data breach hits Ryanair, Wizz Air and Jet2 via payment processor</span><span class="de" lang="de">Datenleck trifft Ryanair, Wizz Air und Jet2 über einen Zahlungsdienstleister</span></h3>
+    <p class="clamp3"><span class="en">Cyberattacks on payment processor APEXX exposed names and contact details of over 575,000 passengers at Ryanair, Wizz Air and Jet2; Ryanair says no payment data was taken.</span><span class="de" lang="de">Cyberangriffe auf den Zahlungsdienstleister APEXX legten Namen und Kontaktdaten von über 575&#39;000 Passagieren von Ryanair, Wizz Air und Jet2 offen. Ryanair sagt, es seien keine Zahlungsdaten entwendet worden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-bca841ccb1" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/4bbf6e48-6cbd-40b7-bd7f-0083b7ba2a69_95e8741d.jpg?itok=1slip0Ep&amp;v=1797065899" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Hong Kong retailer Pricerite hit by data breach affecting 1.3 million</span><span class="de" lang="de">Hongkonger Detailhändler Pricerite von Datenleck mit 1,3 Millionen Betroffenen getroffen</span></h3>
+    <p class="clamp3"><span class="en">Pricerite reported to Hong Kong&#39;s privacy watchdog that member account data, possibly of about 1.34 million people, was illegally accessed on November 9.</span><span class="de" lang="de">Pricerite meldete dem Datenschutzbeauftragten von Hongkong, dass Mitgliederkontodaten am 9. November unrechtmässig abgerufen wurden. Möglicherweise sind rund 1,34 Millionen Personen betroffen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0c71947041" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/cc26e3cb-4d89-440e-b733-ca26a405662a_a0ed8102.jpg?itok=-cwlwoZD&amp;v=1797058921" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Quad plans first official maritime patrol aircraft exercise next year</span><span class="de" lang="de">Quad plant erste offizielle Übung mit maritimen Patrouillenflugzeugen für nächstes Jahr</span></h3>
+    <p class="clamp3"><span class="en">The Quad&#39;s first official maritime patrol aircraft exercise, scheduled for next year, signals closer security cooperation, though analysts say it avoids appearing a military alliance.</span><span class="de" lang="de">Die erste offizielle Übung der Quad mit maritimen Patrouillenflugzeugen ist für nächstes Jahr geplant. Sie signalisiert eine engere Sicherheitskooperation, doch Analysten sagen, sie vermeide den Anschein eines Militärbündnisses.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-f836f5a286" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/5ae28815-20f3-499a-8730-8ca1fde7152b_38951190.jpg?itok=VRFOBXd2&amp;v=1797133417" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Fans of Princess Aiko turn activist against ban on female succession</span><span class="de" lang="de">Fans von Prinzessin Aiko werden zu Aktivisten gegen das Verbot der weiblichen Thronfolge</span></h3>
+    <p class="clamp3"><span class="en">This summer, PM Sanae Takaichi pushed rules barring Princess Aiko from becoming empress despite widespread public support for a female monarch, prompting fan activism.</span><span class="de" lang="de">Im Sommer setzte Premierministerin Sanae Takaichi Regeln durch, die Prinzessin Aiko davon ausschliessen, Kaiserin zu werden. Dies geschah trotz breiter öffentlicher Unterstützung für eine weibliche Monarchin, was Fan-Aktivismus auslöste.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">2</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-1e9ec8b115" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797099627_190306_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus standards chief stresses proactive standardization for additive technologies</span><span class="de" lang="de">Belarus-Standardisierungschef betont vorausschauende Normung für additive Technologien</span></h3>
+    <p class="clamp3"><span class="en">Gosstandart First Deputy Chairman Aleksandr Burak told the Union Day of Additive Technologies plenary in Minsk that proactive standardization is key to safe development.</span><span class="de" lang="de">Der erste stellvertretende Vorsitzende von Gosstandart, Aleksandr Burak, sagte an der Plenarsitzung des Union Day of Additive Technologies in Minsk, vorausschauende Normung sei der Schlüssel zu einer sicheren Entwicklung.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e4619a7b8f" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797086759_190299_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Expert: Belarus-India ties shift to joint production and tech exchange</span><span class="de" lang="de">Experte: Beziehungen zwischen Belarus und Indien verlagern sich hin zu gemeinsamer Produktion und Technologieaustausch</span></h3>
+    <p class="clamp3"><span class="en">Nikita Belenchenko of Belarusian State University says Belarus-India cooperation is moving from goods trade toward joint manufacturing and technology exchange.</span><span class="de" lang="de">Nikita Belenchenko von der Belarussischen Staatlichen Universität sagt, die Zusammenarbeit zwischen Belarus und Indien bewege sich weg vom Warenhandel hin zu gemeinsamer Produktion und Technologieaustausch.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:32 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-12-13.html">2026-12-13</a> · <a href="2026-12-12.html">2026-12-12</a> · <a href="2026-12-11.html">2026-12-11</a> · <a href="2026-12-10.html">2026-12-10</a> · <a href="2026-12-09.html">2026-12-09</a> · <a href="2026-12-08.html">2026-12-08</a> · <a href="2026-12-07.html">2026-12-07</a> · <a href="2026-12-06.html">2026-12-06</a> · <a href="2026-12-05.html">2026-12-05</a> · <a href="2026-12-04.html">2026-12-04</a> · <a href="2026-12-03.html">2026-12-03</a> · <a href="2026-12-02.html">2026-12-02</a> · <a href="2026-12-01.html">2026-12-01</a> · <a href="2026-11-30.html">2026-11-30</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-198fa965b6" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Tens of thousands protest after AfD takes state government</span><span class="de" lang="de">Zehntausende protestieren, nachdem die AfD eine Landesregierung übernimmt</span></h2>
+    <img src="https://images.handelsblatt.com/xRHtPINJBUmy/cover/900/506/0/0/107/107/0.5/0.5/demos-nach-wahl-in-sachsen-anhalt-berlin.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ulrich Siegmund of the far-right AfD became state premier of Saxony-Anhalt on Tuesday. Tens of thousands then protested across Germany on Saturday.</span><span class="de" lang="de">Ulrich Siegmund von der rechtsextremen AfD wurde am Dienstag Ministerpräsident von Sachsen-Anhalt. Am Samstag protestierten danach Zehntausende in ganz Deutschland.</span></p>
+    
+    <ul class="en"><li>The AfD (Alternative for Germany) is the first party to lead a German state. It won 43.8% in the state election in September.</li><li>The AfD has no majority in the state parliament. Siegmund got 44 votes, five more than the AfD has seats.</li><li>The vote was secret, so the source of the extra votes is unknown. Greens, Left and BSW politicians suspect CDU members gave them. CDU leader Friedrich Merz denies this.</li><li>Campact, a campaign group, counted about 130,000 protesters nationwide. Hamburg police counted over 20,000. In Berlin, police said 8,000 at peak; Campact said 30,000.</li><li>Climate activist Luisa Neubauer spoke in Berlin. She warned that fascism comes with &#39;charismatic men in suits&#39;.</li><li>Protesters want the government to start preparing an AfD ban. Only the Federal Constitutional Court can ban a party, on request from parliament or government.</li><li>Several states plan a working group. It would check by the end of next year whether a ban&#39;s legal conditions are met.</li><li>Merz says the federal government will make no ban decisions until a Cologne administrative court rules. That court hears the case on 10 March.</li></ul>
+    <ul class="de" lang="de"><li>Die AfD (Alternative für Deutschland) ist die erste Partei, die ein deutsches Bundesland anführt. Sie holte bei der Landtagswahl im September 43,8 Prozent.</li><li>Die AfD hat im Landtag keine Mehrheit. Siegmund erhielt 44 Stimmen, fünf mehr, als die AfD Sitze hat.</li><li>Die Abstimmung war geheim, deshalb ist unklar, woher die zusätzlichen Stimmen stammen. Politiker der Grünen, der Linken und des BSW vermuten, dass Mitglieder der CDU sie abgegeben haben. CDU-Chef Friedrich Merz bestreitet das.</li><li>Campact, eine Kampagnenorganisation, zählte landesweit rund 130&#39;000 Protestierende. Die Polizei in Hamburg zählte über 20&#39;000. In Berlin sprach die Polizei auf dem Höhepunkt von 8&#39;000 Teilnehmenden; Campact nannte 30&#39;000.</li><li>Die Klimaaktivistin Luisa Neubauer sprach in Berlin. Sie warnte, dass Faschismus mit «charismatischen Männern im Anzug» daherkommt.</li><li>Die Protestierenden wollen, dass die Regierung beginnt, ein AfD-Verbot vorzubereiten. Nur das Bundesverfassungsgericht kann eine Partei verbieten, und zwar auf Antrag von Parlament oder Regierung.</li><li>Mehrere Bundesländer planen eine Arbeitsgruppe. Sie würde bis Ende nächsten Jahres prüfen, ob die rechtlichen Voraussetzungen für ein Verbot erfüllt sind.</li><li>Merz sagt, die Bundesregierung werde keine Entscheidungen über ein Verbot treffen, bis das Verwaltungsgericht Köln entschieden hat. Dieses Gericht verhandelt den Fall am 10. März.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A far-right party now runs a German state, which may revive debate on banning the AfD.</span><span class="de" lang="de">Eine rechtsextreme Partei regiert nun ein deutsches Bundesland, was die Debatte über ein AfD-Verbot neu entfachen könnte.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/nach-wahl-in-sachsen-anhalt-zehntausende-protestieren-gegen-afd-regierung/100277304.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/regierung-in-sachsen-anhalt-zehntausende-protestieren-in-deutschen-staedten-gegen-die-afd" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f4c32dd535" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Serbian munitions plant explosion kills 11, injures 1,600</span><span class="de" lang="de">Explosion in serbischer Munitionsfabrik tötet 11 Menschen, verletzt 1&#39;600</span></h2>
+    <img src="https://images.handelsblatt.com/gQ-olBfD4sOY/cover/900/506/0/0/208/208/0.5/0.5/dpatopbilder-12.12.2026-serbien-baric-in-den-schwelenden-truemmern-der-sprengstofffabrik-prva-i.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Explosions at a Serbian explosives factory near Belgrade killed at least 11 people on Saturday. More than 1,600 people were injured.</span><span class="de" lang="de">Explosionen in einer serbischen Sprengstofffabrik nahe Belgrad haben am Samstag mindestens 11 Menschen getötet. Mehr als 1&#39;600 Menschen wurden verletzt.</span></p>
+    
+    <ul class="en"><li>The blasts began shortly after 3am at the Prva Iskra factory in Baric. Baric is part of Obrenovac, about 25 to 30 km southwest of Belgrade.</li><li>At least 11 people died, including a firefighter. Handelsblatt and SCMP report over 1,600 injured; SRF, citing broadcaster RTS, reports over 1,700.</li><li>SRF reports 122 people were seriously hurt, and many children were among the injured. Hospitals in the capital region are overloaded.</li><li>SCMP reports at least 20 Chinese nationals were among the injured. The factory makes explosives, including TNT.</li><li>The first blast started in a unit used to dry explosives. Several more explosions followed. The exact cause is still unknown.</li><li>Defence minister Bratislav Gasic does not rule out sabotage but gave no evidence. A special prosecutor for organised crime leads the investigation.</li><li>Government figures say about 340 people in Baric lost their homes. Houses, windows and roofs were damaged across the area.</li><li>About 400 rescue workers responded. Residents were moved to nearby schools. Obrenovac was placed under a state of emergency.</li></ul>
+    <ul class="de" lang="de"><li>Die Explosionen begannen kurz nach 3 Uhr morgens in der Fabrik Prva Iskra in Baric. Baric gehört zu Obrenovac, etwa 25 bis 30 km südwestlich von Belgrad.</li><li>Mindestens 11 Menschen starben, darunter ein Feuerwehrmann. Handelsblatt und SCMP berichten von über 1&#39;600 Verletzten; SRF berichtet unter Berufung auf den Sender RTS von über 1&#39;700.</li><li>SRF berichtet, 122 Menschen seien schwer verletzt worden, darunter viele Kinder. Die Spitäler in der Hauptstadtregion sind überlastet.</li><li>SCMP berichtet, unter den Verletzten seien mindestens 20 chinesische Staatsangehörige gewesen. Die Fabrik stellt Sprengstoffe her, darunter TNT.</li><li>Die erste Explosion begann in einer Anlage, in der Sprengstoffe getrocknet werden. Mehrere weitere Explosionen folgten. Die genaue Ursache ist noch unbekannt.</li><li>Verteidigungsminister Bratislav Gasic schliesst Sabotage nicht aus, legte aber keine Beweise vor. Ein Sonderstaatsanwalt für organisierte Kriminalität leitet die Ermittlungen.</li><li>Laut Regierungsangaben haben rund 340 Menschen in Baric ihr Zuhause verloren. Häuser, Fenster und Dächer wurden im ganzen Gebiet beschädigt.</li><li>Rund 400 Rettungskräfte waren im Einsatz. Anwohnende wurden in nahe gelegene Schulen gebracht. Für Obrenovac wurde der Notstand ausgerufen.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/explosion-serbien-1600-verletzte-und-11-tote-bei-explosion-in-munitionsfabrik/100277264.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/international/serbien-explosion-in-sprengstofffabrik-bei-belgrad-ueber-1700-verletzte" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/international/explosion-in-serbien-darum-ist-die-fabrik-prva-iskra-fuer-ihre-gefaehrlichkeit-bekannt" target="_blank" rel="noopener">SRF News</a> · <a href="https://eng.belta.by/president/view/lukashenko-sends-condolences-over-deadly-blast-at-defense-plant-in-serbia-190302-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-43716b8426" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Israel&#39;s power shift: Netanyahu out, Eisenkot takes over</span><span class="de" lang="de">Machtwechsel in Israel: Netanjahu geht, Eisenkot übernimmt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/c555d5.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Gadi Eisenkot, a former army chief, replaced Benjamin Netanyahu as Israel&#39;s prime minister on Thursday. Protests for and against the new government turned violent in Tel Aviv.</span><span class="de" lang="de">Gadi Eisenkot, ein früherer Armeechef, hat am Donnerstag Benjamin Netanjahu als israelischen Ministerpräsidenten abgelöst. Proteste für und gegen die neue Regierung wurden in Tel Aviv gewalttätig.</span></p>
+    
+    <ul class="en"><li>Netanyahu had led Israel for eight years. Eisenkot leads a minority government with 54 of the 120 seats in the Knesset (parliament).</li><li>The government depends on votes or abstentions from Arab parties. Its members range from right-wing nationalists to left-liberals and ultra-Orthodox Jewish parties.</li><li>Swiss-Israeli political historian José Brunner says the coalition&#39;s shared goal was removing Netanyahu. He says what they will agree on next is open.</li><li>Brunner says the first step will be reversing Netanyahu&#39;s judicial reform, which limited the courts. An independent inquiry into the 7 October 2023 Hamas attack is also expected.</li><li>Brunner says Netanyahu already discredited that inquiry. He doubts all sides will accept its findings.</li><li>On Gaza, Brunner says the government must work with the US and Gulf states like Saudi Arabia on rebuilding. He calls Eisenkot &#39;not corrupt&#39; but &#39;no peace dove&#39;.</li><li>Netanyahu wants to return to power. Brunner says a leadership change inside his Likud party is also possible.</li><li>Netanyahu called for a rally at Tel Aviv&#39;s &#39;Democracy Square&#39; and said his camp must protest. Thousands of supporters and opponents gathered in Tel Aviv.</li></ul>
+    <ul class="de" lang="de"><li>Netanjahu hatte Israel acht Jahre lang geführt. Eisenkot führt eine Minderheitsregierung mit 54 der 120 Sitze in der Knesset (Parlament).</li><li>Die Regierung ist auf Stimmen oder Enthaltungen arabischer Parteien angewiesen. Ihre Mitglieder reichen von rechten Nationalisten bis zu linksliberalen und ultraorthodoxen jüdischen Parteien.</li><li>Der schweizerisch-israelische Politikhistoriker José Brunner sagt, das gemeinsame Ziel der Koalition sei gewesen, Netanjahu zu entfernen. Worauf sie sich als Nächstes einigen werden, sei offen.</li><li>Brunner sagt, der erste Schritt werde die Rücknahme von Netanjahus Justizreform sein, die die Gerichte einschränkte. Erwartet wird auch eine unabhängige Untersuchung des Hamas-Angriffs vom 7. Oktober 2023.</li><li>Brunner sagt, Netanjahu habe diese Untersuchung bereits in Verruf gebracht. Er bezweifelt, dass alle Seiten ihre Ergebnisse akzeptieren werden.</li><li>Zu Gaza sagt Brunner, die Regierung müsse beim Wiederaufbau mit den USA und Golfstaaten wie Saudi-Arabien zusammenarbeiten. Eisenkot nennt er «nicht korrupt», aber «keine Friedenstaube».</li><li>Netanjahu will an die Macht zurückkehren. Brunner hält auch einen Führungswechsel innerhalb seiner Likud-Partei für möglich.</li><li>Netanjahu rief zu einer Kundgebung auf dem «Platz der Demokratie» in Tel Aviv auf und sagte, sein Lager müsse protestieren. Tausende Anhängerinnen und Anhänger sowie Gegnerinnen und Gegner versammelten sich in Tel Aviv.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Israel&#39;s courts, Gaza policy and ties with European countries could all change under the new government.</span><span class="de" lang="de">Die Gerichte Israels, die Gaza-Politik und die Beziehungen zu europäischen Ländern könnten sich unter der neuen Regierung verändern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nahost/machtwechsel-in-israel-politologe-eisenkot-ist-keine-friedenstaube" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.handelsblatt.com/politik/international/netanjahu-mit-kampfansage-nach-machtwechsel-in-israel-zusammenstoesse-bei-protesten/100277335.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/machtwechsel-in-israel-demonstrationen-fuer-und-gegen-neue-regierung-in-israel/100277316.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-demonstrationen-fuer-und-gegen-die-neue-regierung-in-israel" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-50a619f876" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">G20 summit held at Trump&#39;s Florida golf hotel</span><span class="de" lang="de">G20-Gipfel im Golfhotel von Trump in Florida</span></h2>
+    <img src="https://images.handelsblatt.com/ugxcOkll0IUm/cover/900/506/0/0/107/106/0.5/0.5/us-praesident-trump.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US President Donald Trump hosts the G20 summit of major economies in Miami on Monday and Tuesday. Trump is holding it at one of his own hotels.</span><span class="de" lang="de">US-Präsident Donald Trump lädt am Montag und Dienstag zum G20-Gipfel der grossen Volkswirtschaften nach Miami ein. Trump hält den Gipfel in einem seiner eigenen Hotels ab.</span></p>
+    
+    <ul class="en"><li>The hotel has 643 rooms and four golf courses. Dinners are held at Trump&#39;s Mar-a-Lago estate in Palm Beach, 130 km away.</li><li>The G20 is 19 large economies plus the EU and African Union. Leaders or senior officials from 35 countries attend.</li><li>Chinese leader Xi Jinping, Chancellor Friedrich Merz and French President Emmanuel Macron attend. SCMP reports Xi left Beijing on Sunday.</li><li>Russian President Vladimir Putin declined. Foreign Minister Sergei Lavrov will attend instead. Trump said Putin could join by video link.</li><li>The agenda covers economic growth, innovation and energy. Ukraine is mostly sidelined; a German government source calls the focus &#39;back to basics&#39;.</li><li>Trump is politically weaker. Republicans lost the midterm elections for Congress, and Democrats gain the majorities there on 3 January.</li><li>The Iran war, which is still ongoing, could become a bigger problem for Trump.</li><li>Trump excluded South Africa, claiming white farmers face genocide. Pretoria and experts reject this. Europeans criticise the move but will not act.</li></ul>
+    <ul class="de" lang="de"><li>Das Hotel hat 643 Zimmer und vier Golfplätze. Die Abendessen finden im Anwesen Mar-a-Lago in Palm Beach statt, 130 km entfernt.</li><li>Die G20 umfassen 19 grosse Volkswirtschaften sowie die EU und die Afrikanische Union. Staats- und Regierungschefs oder hohe Beamte aus 35 Ländern nehmen teil.</li><li>Der chinesische Präsident Xi Jinping, Bundeskanzler Friedrich Merz und der französische Präsident Emmanuel Macron nehmen teil. SCMP berichtet, Xi habe Peking am Sonntag verlassen.</li><li>Der russische Präsident Wladimir Putin hat abgesagt. Aussenminister Sergei Lawrow wird stattdessen teilnehmen. Trump sagte, Putin könne per Videoschaltung dazustossen.</li><li>Auf der Agenda stehen Wirtschaftswachstum, Innovation und Energie. Die Ukraine wird weitgehend ausgeklammert; eine Quelle aus der deutschen Regierung nennt den Fokus «zurück zu den Grundlagen».</li><li>Trump ist politisch geschwächt. Die Republikaner haben die Zwischenwahlen für den Kongress verloren, und die Demokraten gewinnen dort am 3. Januar die Mehrheiten.</li><li>Der Iran-Krieg, der noch andauert, könnte für Trump zu einem grösseren Problem werden.</li><li>Trump hat Südafrika ausgeschlossen und behauptet, weisse Farmer seien von einem Genozid bedroht. Pretoria und Experten weisen dies zurück. Europäer kritisieren den Schritt, werden aber nicht handeln.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Trade rules, AI regulation and Ukraine talks could change for Europe after this summit.</span><span class="de" lang="de">Handelsregeln, KI-Regulierung und Gespräche zur Ukraine könnten sich nach diesem Gipfel für Europa verändern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/g20-gipfel-im-golfhotel-showtime-in-miami-die-welt-bei-trump-zu-hause/100277345.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/us/article/3377869/xi-leaves-miami-g20-summit-while-trump-says-putin-will-join-zoom" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.scmp.com/news/us/politics/article/3377859/globalism-over-vance-says-vice-president-sets-tone-us-hosting-g20" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-74364daaa5" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Canada and India conclude free trade agreement</span><span class="de" lang="de">Kanada und Indien schliessen Freihandelsabkommen ab</span></h2>
+    <img src="https://images.handelsblatt.com/0nS4Qqa4omn7/cover/900/506/0/0/20/20/0.5/0.5/premierminister-modi-in-kanada.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Canada and India agreed a major free trade deal just before a G20 summit in the US. The deal will cut or remove import taxes on over 95% of trade between them.</span><span class="de" lang="de">Kanada und Indien haben kurz vor einem G20-Gipfel in den USA ein wichtiges Freihandelsabkommen vereinbart. Das Abkommen soll Einfuhrzölle auf über 95 Prozent des Handels zwischen den beiden Ländern senken oder aufheben.</span></p>
+    
+    <ul class="en"><li>Prime Ministers Mark Carney of Canada and Narendra Modi of India announced the free trade deal (an agreement to lower trade barriers).</li><li>Carney called it one of the most comprehensive trade deals India has ever negotiated.</li><li>Both countries face pressure from US President Donald Trump&#39;s aggressive tariff policy (import taxes).</li><li>Canada&#39;s economy is much smaller than the US economy and depends heavily on trade with it.</li><li>Carney said countries must spread their trade partners. He said, &#34;The old world is not coming back.&#34;</li><li>The US is still negotiating its own trade deal with India. A senior US official said a &#34;substantial conclusion&#34; could be announced at the G20.</li><li>Background: in June 2023, a Sikh activist (a member of a religious minority) was killed in Canada. Canada&#39;s then-PM Justin Trudeau blamed India, which denied it.</li><li>The row led both countries to expel diplomats. Relations fell to a low point.</li></ul>
+    <ul class="de" lang="de"><li>Die Premierminister Mark Carney aus Kanada und Narendra Modi aus Indien gaben das Freihandelsabkommen bekannt (eine Vereinbarung zum Abbau von Handelshemmnissen).</li><li>Carney nannte es eines der umfassendsten Handelsabkommen, die Indien je ausgehandelt hat.</li><li>Beide Länder stehen unter Druck durch die aggressive Zollpolitik von US-Präsident Donald Trump (Einfuhrzölle).</li><li>Die kanadische Wirtschaft ist viel kleiner als die US-Wirtschaft und hängt stark vom Handel mit den USA ab.</li><li>Carney sagte, die Länder müssten ihre Handelspartner breiter streuen. Er sagte: «Die alte Welt kommt nicht zurück.»</li><li>Die USA verhandeln noch selbst über ein Handelsabkommen mit Indien. Ein hoher US-Beamter sagte, am G20-Gipfel könne ein «wesentlicher Abschluss» bekannt gegeben werden.</li><li>Hintergrund: Im Juni 2023 wurde in Kanada ein Sikh-Aktivist (ein Angehöriger einer religiösen Minderheit) getötet. Der damalige kanadische Premierminister Justin Trudeau machte Indien dafür verantwortlich, was Indien bestritt.</li><li>Der Streit führte dazu, dass beide Länder Diplomaten auswiesen. Die Beziehungen erreichten einen Tiefpunkt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Canada and India are looking beyond the US market as Trump&#39;s tariffs strain trade ties.</span><span class="de" lang="de">Kanada und Indien suchen über den US-Markt hinaus neue Wege, während Trumps Zölle die Handelsbeziehungen belasten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/vor-g20-gipfel-kanada-und-indien-schliessen-freihandelsabkommen/100277325.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/article/3377858/canada-seals-india-trade-deal-after-china-outreach-trump-tariff-threat-looms" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3eaf363a30" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Trump signs stopgap budget, averting US government shutdown</span><span class="de" lang="de">Trump unterzeichnet Übergangsbudget und verhindert Stillstand der US-Regierung</span></h2>
+    <img src="https://images.handelsblatt.com/ES2TWPmQmz97/cover/900/506/0/0/107/106/0.5/0.5/us-praesident-trump.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Trump signed a short-term budget bill, so the US government will not shut down for now. Most government funding is now secured until March 19.</span><span class="de" lang="de">Trump hat ein kurzfristiges Budgetgesetz unterzeichnet, sodass die US-Regierung vorerst nicht stillsteht. Der Grossteil der Regierungsfinanzierung ist nun bis zum 19. März gesichert.</span></p>
+    
+    <ul class="en"><li>The White House said Trump signed the stopgap budget (a short-term funding law).</li><li>A shutdown means government funding runs out, and many federal services stop.</li><li>Legislative branch, military construction and veterans&#39; affairs got funding for the full budget year.</li><li>The Senate passed the bill on Friday, hours before the old funding expired. The House of Representatives had already approved it.</li><li>Shutdowns can cause chaos at airports. Air traffic controllers may go unpaid, and past shutdowns cancelled thousands of flights.</li><li>The US budget year ends in late September. Democrats and Republicans often use budget fights to push party goals.</li><li>The article says last year saw the longest US government shutdown in history, reflecting deep political division under Trump.</li></ul>
+    <ul class="de" lang="de"><li>Das Weisse Haus teilte mit, Trump habe das Übergangsbudget (ein kurzfristiges Finanzierungsgesetz) unterzeichnet.</li><li>Ein Stillstand bedeutet, dass die Finanzierung der Regierung ausläuft und viele Bundesdienste eingestellt werden.</li><li>Die Legislative, der Militärbau und die Veteranenangelegenheiten erhielten Mittel für das gesamte Haushaltsjahr.</li><li>Der Senat verabschiedete das Gesetz am Freitag, wenige Stunden bevor die alte Finanzierung auslief. Das Repräsentantenhaus hatte es bereits gebilligt.</li><li>Stillstände können an Flughäfen für Chaos sorgen. Fluglotsen könnten unbezahlt bleiben, und frühere Stillstände haben Tausende Flüge gestrichen.</li><li>Das US-Haushaltsjahr endet Ende September. Demokraten und Republikaner nutzen Budgetstreitigkeiten oft, um Parteiziele durchzusetzen.</li><li>Der Artikel nennt, dass im vergangenen Jahr der längste Regierungsstillstand der US-Geschichte stattfand, was die tiefe politische Spaltung unter Trump widerspiegelt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Flights and federal services are safe for now, but a bigger budget fight comes later.</span><span class="de" lang="de">Flüge und Bundesdienste sind vorerst sicher, doch ein grösserer Budgetstreit steht später an.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/kein-shutdown-in-den-usa-shutdown-abgewendet-trump-unterschreibt-uebergangshaushalt/100277227.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-643391d50d" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Belgium&#39;s government resigns after failing to pass budget</span><span class="de" lang="de">Belgiens Regierung tritt zurück, weil sich die Koalition nicht auf ein Budget einigen konnte</span></h2>
+    <img src="https://images.handelsblatt.com/njPbF6rIqPk8/cover/900/506/0/0/107/106/0.5/0.5/belgiens-premierminister-bart-de-wever.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belgium&#39;s government resigned after its five coalition parties failed to agree on a budget. King Philippe accepted the resignation of Prime Minister Bart De Wever.</span><span class="de" lang="de">Die belgische Regierung ist zurückgetreten, nachdem sich die fünf Koalitionsparteien nicht auf ein Budget einigen konnten. König Philippe nahm den Rücktritt von Premierminister Bart De Wever an.</span></p>
+    
+    <ul class="en"><li>The king asked the government to keep handling day-to-day business until a new government is in place.</li><li>The coalition could not agree on tax reforms and spending cuts for the 2027 budget.</li><li>The main issue is a savings package of about 10 billion euros by 2029.</li><li>Belgium is one of the most heavily indebted EU countries. It must cut spending to meet EU debt rules (limits on national debt).</li><li>Belgium must also sharply raise defence spending under NATO (the Western military alliance) plans.</li><li>Protests against the spending cuts have run for months. Belgium has almost 12 million people.</li><li>De Wever, of the Flemish nationalist party N-VA, said cuts are necessary. He said a compromise was possible, but some parties lacked the will.</li><li>In early November, the king refused a similar offer. He asked De Wever to finish budget talks quickly.</li></ul>
+    <ul class="de" lang="de"><li>Der König bat die Regierung, die laufenden Geschäfte weiterzuführen, bis eine neue Regierung im Amt ist.</li><li>Die Koalition konnte sich nicht auf Steuerreformen und Ausgabenkürzungen für das Budget 2027 einigen.</li><li>Der Hauptstreitpunkt ist ein Sparpaket von rund 10 Milliarden Euro bis 2029.</li><li>Belgien gehört zu den EU-Ländern mit den höchsten Schulden. Es muss die Ausgaben senken, um die EU-Schuldenregeln (Obergrenzen für die Staatsverschuldung) einzuhalten.</li><li>Belgien muss im Rahmen der NATO-Pläne (das westliche Militärbündnis) zudem die Verteidigungsausgaben deutlich erhöhen.</li><li>Seit Monaten laufen Proteste gegen die Ausgabenkürzungen. Belgien hat knapp 12 Millionen Einwohner.</li><li>De Wever von der flämisch-nationalistischen Partei N-VA sagte, Kürzungen seien notwendig. Ein Kompromiss sei möglich, doch einigen Parteien fehle der Wille.</li><li>Anfang November lehnte der König ein ähnliches Angebot ab. Er bat De Wever, die Budgetgespräche rasch abzuschliessen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Belgium&#39;s budget, debt plans and possibly its next elections are now uncertain.</span><span class="de" lang="de">Belgiens Budget, seine Schuldenpläne und möglicherweise die nächsten Wahlen sind nun ungewiss.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/regierungskrise-haushalt-gescheitert-belgiens-regierung-tritt-zurueck/100277300.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/regierungskrise-haushalt-gescheitert-belgiens-regierung-tritt-zurueck/100277298.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/regierungskrise-belgiens-regierung-tritt-nach-haushaltsstreit-zurueck" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/europe/article/3377850/belgiums-pm-quits-after-failing-break-budget-deadlock" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5f72d7a590" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Italy blocks EU reform of emissions trading system</span><span class="de" lang="de">Italien blockiert EU-Reform des Emissionshandels</span></h2>
+    <img src="https://images.handelsblatt.com/uE93YbxEMGzI/cover/900/506/0/0/0/445/0.5/0.5/melonie.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Italy and several other EU countries blocked a planned reform of the EU&#39;s carbon market. No compromise was reached, so talks must continue next year.</span><span class="de" lang="de">Italien und mehrere weitere EU-Länder haben eine geplante Reform des CO2-Markts der EU blockiert. Eine Einigung kam nicht zustande, daher müssen die Gespräche im nächsten Jahr weitergehen.</span></p>
+    
+    <ul class="en"><li>On Saturday, Italy led a blocking minority (enough countries to stop an EU decision).</li><li>Irish Environment Minister Darragh O&#39;Brien said member states could not agree on a compromise.</li><li>The EU emissions trading system (ETS, a carbon market) started in 2005.</li><li>It requires power plants, factories, airlines and shipping firms to buy permits for their CO2 emissions (carbon dioxide).</li><li>The system covers about 40% of EU emissions and raises billions of euros, mostly for national budgets and EU clean energy funds.</li><li>The office of Italian PM Giorgia Meloni said the draft did not protect the competitiveness (ability to compete) of European industry.</li><li>Italian Environment Minister Gilberto Pichetto Fratin said Italy will not weaken climate goals. He said more time is needed for a fair solution.</li><li>The European Commission proposed the reform in July. It would extend the system into the 2030s.</li></ul>
+    <ul class="de" lang="de"><li>Italien führte am Samstag eine Sperrminderheit an (genügend Länder, um einen EU-Beschluss zu stoppen).</li><li>Der irische Umweltminister Darragh O&#39;Brien sagte, die Mitgliedstaaten hätten sich nicht auf einen Kompromiss einigen können.</li><li>Das EU-Emissionshandelssystem (ETS, ein CO2-Markt) startete 2005.</li><li>Kraftwerke, Fabriken, Fluggesellschaften und Schifffahrtsunternehmen müssen für ihre CO2-Emissionen (Kohlendioxid) Zertifikate kaufen.</li><li>Das System deckt rund 40 Prozent der EU-Emissionen ab und bringt Milliarden Euro ein, vor allem für die nationalen Haushalte und die EU-Fonds für saubere Energie.</li><li>Das Büro der italienischen Ministerpräsidentin Giorgia Meloni erklärte, der Entwurf schütze die Wettbewerbsfähigkeit (die Fähigkeit, im Wettbewerb zu bestehen) der europäischen Industrie nicht.</li><li>Der italienische Umweltminister Gilberto Pichetto Fratin sagte, Italien werde die Klimaziele nicht abschwächen. Für eine faire Lösung brauche es mehr Zeit.</li><li>Die Europäische Kommission hatte die Reform im Juli vorgeschlagen. Sie würde das System bis in die 2030er-Jahre verlängern.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The delay leaves EU carbon pricing rules for the 2030s unsettled, affecting companies that emit CO2.</span><span class="de" lang="de">Die Verzögerung lässt die EU-Regeln für die CO2-Bepreisung in den 2030er-Jahren offen, was Unternehmen mit CO2-Emissionen betrifft.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/europa-italien-blockiert-reform-des-eu-emissionshandels/100277295.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-70b6c6bf86" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">SPD presidium nominates Manuela Schwesig as party leader</span><span class="de" lang="de">SPD-Präsidium nominiert Manuela Schwesig für den Parteivorsitz</span></h2>
+    <img src="https://images.handelsblatt.com/3Ud3oBDGQxOz/cover/900/506/0/0/107/106/0.5/0.5/manuela-schwesig.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The SPD (Social Democrats, a centre-left German party) has nominated Manuela Schwesig to lead it. Her co-leader is still undecided.</span><span class="de" lang="de">Die SPD (Sozialdemokraten, eine Mitte-links-Partei in Deutschland) hat Manuela Schwesig für den Parteivorsitz nominiert. Wer an ihrer Seite den Co-Vorsitz übernimmt, ist noch offen.</span></p>
+    
+    <ul class="en"><li>Schwesig is premier (state governor) of Mecklenburg-Vorpommern, a state in northeast Germany.</li><li>The party&#39;s leadership committee nominated her unanimously on Saturday. It wants a two-person leadership.</li><li>Schwesig and the current chief, Lars Klingbeil, will talk about who becomes co-leader. Schwesig has the right to propose the partner.</li><li>Klingbeil is finance minister and vice chancellor. He said on Friday he will not seek the chair again after five years.</li><li>The reshuffle began when former labour minister Bärbel Bas resigned as minister and party co-chair in October.</li><li>Hubertus Heil, a former labour minister, has announced he will run as co-chair. The youth wing (Jusos) questioned whether he can bring renewal.</li><li>Bremen mayor Andreas Bovenschulte has ruled out running. He says he is focused on Bremen, which votes in May 2027.</li><li>Delegates vote at a party congress in Bremen on 16 and 17 January. The leadership planned to present its proposal on 16 December, but the rules allow more time. Both articles are from Handelsblatt.</li></ul>
+    <ul class="de" lang="de"><li>Schwesig ist Ministerpräsidentin von Mecklenburg-Vorpommern, einem Bundesland im Nordosten Deutschlands.</li><li>Das Führungsgremium hat sie am Samstag einstimmig nominiert. Es will eine Doppelspitze.</li><li>Schwesig und der amtierende Vorsitzende Lars Klingbeil werden besprechen, wer den Co-Vorsitz übernimmt. Schwesig hat das Recht, die Person vorzuschlagen, die an ihrer Seite steht.</li><li>Klingbeil ist Finanzminister und Vizekanzler. Er sagte am Freitag, er werde nach fünf Jahren nicht mehr für den Vorsitz kandidieren.</li><li>Die Umbildung begann, als die frühere Arbeitsministerin Bärbel Bas im Oktober als Ministerin und Mitvorsitzende zurücktrat.</li><li>Hubertus Heil, ein früherer Arbeitsminister, hat angekündigt, als Co-Vorsitzender zu kandidieren. Die Jusos (die Parteijugend) stellen infrage, ob er Erneuerung bringen kann.</li><li>Bremens Bürgermeister Andreas Bovenschulte hat eine Kandidatur ausgeschlossen. Er sagt, er konzentriere sich auf Bremen, wo im Mai 2027 gewählt wird.</li><li>Die Delegierten stimmen am 16. und 17. Januar auf einem Parteitag in Bremen ab. Die Führung wollte ihren Vorschlag am 16. Dezember vorlegen, doch die Regeln lassen mehr Zeit zu. Beide Artikel stammen vom Handelsblatt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The SPD is in Germany&#39;s governing coalition, so its leadership affects national policy.</span><span class="de" lang="de">Die SPD ist Teil der deutschen Regierungskoalition, daher wirkt sich ihre Führung auf die nationale Politik aus.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/fuehrungswechsel-bei-der-spd-spd-praesidium-will-schwesig-schwierige-suche-nach-co-chef/100277278.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/spd-schwesig-soll-vorschlag-fuer-ihren-co-chef-machen/100277168.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-930a11e0fb" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Säntis cable car halted days before planned opening</span><span class="de" lang="de">Säntis-Schwebebahn wenige Tage vor der geplanten Eröffnung gestoppt</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-12.59.56-1024x569.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The planned reopening of the renovated Säntis cable car on 17 December is postponed indefinitely. Swiss regulators found a safety gap at the top station.</span><span class="de" lang="de">Die geplante Wiedereröffnung der sanierten Säntis-Schwebebahn am 17. Dezember wird auf unbestimmte Zeit verschoben. Schweizer Behörden haben an der Bergstation eine Sicherheitslücke festgestellt.</span></p>
+    
+    <ul class="en"><li>The Säntis Schwebebahn runs from Schwägalp up to Mount Säntis, 2,500 metres high in eastern Switzerland.</li><li>The cable car was closed for seven months for renovation. Its ceremonial reopening was set for 17 December.</li><li>The Federal Office of Transport (BAV, the Swiss transport regulator) flagged a possible safety gap. It concerns a fixing in the top station.</li><li>New standards and forces on the top station require extra anchors, reinforcements and a deeper safety check.</li><li>The operating permit may take weeks or months. Until then, no passengers pay, which also hurts the mountain restaurant.</li><li>The Halbtax (half-fare travel card) will no longer be accepted, according to the article. Some former customers say the trip is now unaffordable.</li><li>The article is an opinion column by Inside Paradeplatz, a Swiss finance news site. It calls the delay embarrassing.</li><li>It also gives background on the cable car industry. Austria&#39;s Doppelmayr bought Von Roll in 1996 and CWA in 2002, and merged with Garaventa in 2002.</li></ul>
+    <ul class="de" lang="de"><li>Die Säntis-Schwebebahn fährt von der Schwägalp auf den Säntis, 2500 Meter hoch im Osten der Schweiz.</li><li>Die Bahn war wegen der Sanierung sieben Monate geschlossen. Die feierliche Wiedereröffnung war auf den 17. Dezember angesetzt.</li><li>Das Bundesamt für Verkehr (BAV, die Schweizer Verkehrsaufsicht) hat eine mögliche Sicherheitslücke gemeldet. Sie betrifft eine Befestigung in der Bergstation.</li><li>Neue Normen und Kräfte auf die Bergstation erfordern zusätzliche Anker, Verstärkungen und eine vertiefte Sicherheitsprüfung.</li><li>Die Betriebsbewilligung kann Wochen oder Monate dauern. Bis dahin fahren keine zahlenden Gäste, was auch dem Bergrestaurant schadet.</li><li>Das Halbtax wird laut Artikel nicht mehr akzeptiert. Einige frühere Kunden sagen, die Fahrt sei nun nicht mehr bezahlbar.</li><li>Der Artikel ist ein Meinungsbeitrag von Inside Paradeplatz, einer Schweizer Finanznachrichtenseite. Er bezeichnet die Verzögerung als peinlich.</li><li>Er gibt zudem Hintergründe zur Seilbahnbranche. Die österreichische Doppelmayr übernahm 1996 Von Roll und 2002 CWA und fusionierte 2002 mit Garaventa.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/12/peinlichkeit-fuer-unser-seilbahnen-land/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f5d7108160" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">AI hacks everything – Switzerland sleeps</span><span class="de" lang="de">KI hackt alles – die Schweiz schläft</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-09.22.11.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">AI-powered hackers have hit several Swiss firms and public bodies in recent weeks. The US state of Maryland has declared an emergency over similar attacks.</span><span class="de" lang="de">KI-gestützte Hacker haben in den vergangenen Wochen mehrere Schweizer Firmen und Behörden getroffen. Der US-Bundesstaat Maryland hat wegen ähnlicher Angriffe den Notstand ausgerufen.</span></p>
+    
+    <ul class="en"><li>Hackers used AI to break into the systems of Maerki Baumann, a Zurich private bank owned by entrepreneur Hans Syz. The bank says it fixed the weak spot and held its Christmas party anyway.</li><li>Trade paper Inside IT reports that data of more than 10,000 insured people at the Bernese insurer Mobiliar is probably affected.</li><li>An unnamed insider says at least two cantonal (regional) administrations are fighting cyberattacks. Other victims named include the Rhätische Bahn railway, Reka, health insurers, Roche, banks, software firms and the federal pension fund. The article says Nestlé and Roche were not better prepared.</li><li>Software firms Avaloq (bank software), Bexio (accounting for small firms) and Abacus (business software) are among the front line. Bexio says it is safe. Abacus says it has the situation under control, but some servers remain offline. Avaloq has given no new assessment.</li><li>Finews reports Avaloq will not say when the attackers got in or whether they took data.</li><li>Watson reports Maryland declared an emergency over AI attacks on a US insurance portal. Reuters reports the NSA (the US intelligence agency) halted AI-based encryption research at OpenAI, Anthropic and Google by decree.</li><li>The Financial Times reports that cybersecurity stocks have risen as investors fear AI-driven attacks.</li><li>In August, Inside Paradeplatz&#39;s tech chief Manuel Badzong described an AI attack on his own site that began on 30 July. He estimated the 11-day campaign cost attackers 100 to 400 francs. The article is an opinion column, and its insider claims are unnamed and not confirmed by other sources.</li></ul>
+    <ul class="de" lang="de"><li>Hacker sollen mit KI in die Systeme der Zürcher Privatbank Maerki Baumann eingedrungen sein, die dem Unternehmer Hans Syz gehört. Die Bank sagt, sie habe die Schwachstelle behoben und trotzdem ihre Weihnachtsfeier durchgeführt.</li><li>Das Fachblatt Inside IT berichtet, dass wahrscheinlich die Daten von über 10&#39;000 versicherten Personen bei der Berner Versicherung Mobiliar betroffen sind.</li><li>Eine nicht genannte Insiderquelle sagt, mindestens zwei kantonale Verwaltungen wehrten sich gegen Cyberangriffe. Weitere genannte Opfer sind die Rhätische Bahn, Reka, Krankenversicherer, Roche, Banken, Softwarefirmen und die Pensionskasse des Bundes. Der Artikel schreibt, Nestlé und Roche seien nicht besser vorbereitet gewesen.</li><li>Die Softwarefirmen Avaloq (Bankensoftware), Bexio (Buchhaltung für Kleinfirmen) und Abacus (Geschäftssoftware) stehen an vorderster Front. Bexio sagt, es sei sicher. Abacus sagt, die Lage sei unter Kontrolle, doch einige Server seien weiterhin offline. Avaloq hat keine neue Einschätzung abgegeben.</li><li>Finews berichtet, Avaloq werde nicht sagen, wann die Angreifer eingedrungen sind oder ob sie Daten entwendet haben.</li><li>Watson berichtet, Maryland habe wegen KI-Angriffen auf ein US-Versicherungsportal den Notstand ausgerufen. Reuters berichtet, die NSA (die US-Nachrichtendienstbehörde) habe per Erlass die KI-basierte Verschlüsselungsforschung bei OpenAI, Anthropic und Google gestoppt.</li><li>Die Financial Times berichtet, Aktien von Cybersicherheitsfirmen seien gestiegen, weil Investoren KI-gesteuerte Angriffe fürchten.</li><li>Im August beschrieb der Tech-Chef von Inside Paradeplatz, Manuel Badzong, einen KI-Angriff auf die eigene Website, der am 30. Juli begann. Er schätzte, dass die elftägige Kampagne die Angreifer 100 bis 400 Franken kostete. Der Artikel ist ein Meinungsbeitrag, und die Angaben der Insiderquelle sind nicht genannt und nicht durch andere Quellen bestätigt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Banks, insurers and public bodies hold sensitive customer data, so customers may face more phishing emails and data risks.</span><span class="de" lang="de">Banken, Versicherer und Behörden verwalten sensible Kundendaten, daher könnten Kunden mit mehr Phishing-E-Mails und Datenrisiken rechnen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/12/ki-hackt-alles-schweiz-schlaeft/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a20f961993" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">&#39;Nobody knows you, Mr. Hübscher&#39;</span><span class="de" lang="de">«Niemand kennt Sie, Herr Hübscher»</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-12-um-07.28.04.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Martin Hübscher, an SVP (Swiss People&#39;s Party) member of the National Council (the lower house of Swiss parliament), is running in Zurich&#39;s cantonal government election. He is still little known.</span><span class="de" lang="de">Martin Hübscher, Mitglied des Nationalrats (der grossen Kammer des Schweizer Parlaments) für die SVP (Schweizerische Volkspartei), kandidiert bei den Zürcher Regierungsratswahlen. Er ist noch wenig bekannt.</span></p>
+    
+    <ul class="en"><li>Hübscher is a farmer and a member of the National Council for the SVP.</li><li>The Zurich cantonal government election is about four months away.</li><li>He says he is not seeking a scandal. He wants to &#39;roll up the field from behind&#39;, meaning he will come from behind.</li><li>Only a short teaser was readable, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Hübscher ist Landwirt und Nationalrat für die SVP.</li><li>Die Regierungsratswahlen im Kanton Zürich finden in etwa vier Monaten statt.</li><li>Er sagt, er suche keinen Skandal. Er wolle «das Feld von hinten aufrollen», also von hinten kommen.</li><li>Nur ein kurzer Teaser war lesbar, daher sind keine weiteren Details verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/keine-sau-kennt-sie-herr-huebscher/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5c836e0351" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">US pressure: Swiss drug pricing dilemma debate begins</span><span class="de" lang="de">US-Druck: Debatte über Schweizer Medikamentenpreise beginnt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bd9dcf.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Swiss expert group proposed ways to keep medicine prices from falling too far because of US pressure. Health groups and industry criticise the plan, and the government has not decided yet.</span><span class="de" lang="de">Eine Schweizer Expertengruppe hat Wege vorgeschlagen, wie verhindert werden kann, dass die Medikamentenpreise wegen des US-Drucks zu stark fallen. Gesundheitsorganisationen und Industrie kritisieren den Plan, und die Regierung hat noch nicht entschieden.</span></p>
+    
+    <ul class="en"><li>US President Donald Trump plans a &#39;most-favored-nation&#39; (MFN) pricing system. It would push US drug prices down to the lowest level in comparable countries.</li><li>Pharma lobbyists argue Switzerland is affected. Firms could stop supplying Switzerland to avoid being used as a price reference.</li><li>That could leave gaps in medicine stocks at Swiss hospitals and doctors&#39; practices.</li><li>Health Minister Elisabeth Baume-Schneider says any changes must not affect health insurance premiums.</li><li>The expert group proposes higher pay for new drugs at launch, with prices cut in later years. A temporary surcharge for real patient benefits is also possible.</li><li>Extra costs would be offset by price cuts on off-patent drugs and generics (copies of drugs whose patents have expired).</li><li>If that is not enough, a separate fund financed by tobacco or alcohol taxes is considered. It would need a special law.</li><li>Generic makers say this makes basic supply risky. Health insurers are critical, and consumer advocates warn that raised prices would stay high even if US policy changes.</li></ul>
+    <ul class="de" lang="de"><li>US-Präsident Donald Trump plant ein System der «meistbegünstigten Nation» (Most-Favored-Nation, MFN) bei der Preisgestaltung. Es würde die Medikamentenpreise in den USA auf das tiefste Niveau vergleichbarer Länder senken.</li><li>Pharma-Lobbyisten argumentieren, dass die Schweiz betroffen ist. Firmen könnten die Belieferung der Schweiz einstellen, um nicht als Preisreferenz benutzt zu werden.</li><li>Dies könnte zu Engpässen bei den Medikamentenvorräten in Schweizer Spitälern und Arztpraxen führen.</li><li>Gesundheitsministerin Elisabeth Baume-Schneider sagt, Änderungen dürfen die Krankenkassenprämien nicht beeinträchtigen.</li><li>Die Expertengruppe schlägt höhere Preise für neue Medikamente bei der Markteinführung vor, mit Preissenkungen in späteren Jahren. Ein befristeter Zuschlag für echten Nutzen für Patientinnen und Patienten ist ebenfalls möglich.</li><li>Zusätzliche Kosten würden durch Preissenkungen bei patentabgelaufenen Medikamenten und Generika (Kopien von Medikamenten, deren Patente abgelaufen sind) ausgeglichen.</li><li>Falls das nicht reicht, wird ein separater Fonds in Betracht gezogen, der aus Tabak- oder Alkoholsteuern finanziert wird. Dafür bräuchte es ein Sondergesetz.</li><li>Generikahersteller sagen, dies macht die Grundversorgung riskant. Krankenkassen sind kritisch, und Konsumentenschützer warnen, dass die erhöhten Preise auch dann hoch bleiben würden, wenn sich die US-Politik ändert.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcome could change medicine prices and supply in Switzerland, and so health costs.</span><span class="de" lang="de">Das Ergebnis könnte Medikamentenpreise und -versorgung in der Schweiz verändern und damit die Gesundheitskosten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/druck-aus-den-usa-medikamentenpreis-dilemma-die-diskussion-geht-erst-richtig-los" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-492085fc75" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">SBB Cargo cuts freight network by a fifth</span><span class="de" lang="de">SBB Cargo streicht Güternetz um ein Fünftel</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b554a8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">SBB Cargo, the Swiss Federal Railways&#39; freight unit, is cutting about a fifth of its stops for single freight wagons. Firms that still want rail transport will often pay much more or move goods to trucks.</span><span class="de" lang="de">SBB Cargo, die Güterverkehrssparte der SBB, streicht rund ein Fünftel ihrer Halte für einzelne Güterwagen. Firmen, die weiterhin auf den Schienentransport setzen wollen, zahlen oft deutlich mehr oder verlagern Güter auf die Strasse.</span></p>
+    
+    <ul class="en"><li>Single wagon load traffic (EWLV) means moving individual freight wagons across the country. It is a key part of Swiss rail freight.</li><li>The Federal Office of Transport (BAV) reports that EWLV fell 8% in the first half of 2026.</li><li>EWLV is loss-making. SBB Cargo wants a new model with fuller wagons and lower costs to keep the national service.</li><li>Of 273 service points (freight stations), 51 are dropped with the timetable change on the next schedule change.</li><li>Engel Stahl in Münchenbuchsee, which ships about 200 wagons a year, says rail is now four to five times more expensive.</li><li>Baumat AG in Wichtrach expects costs to rise about 2.5 times. It may move more steel to trucks, as a third of its steel now arrives by rail.</li><li>The federal government gives SBB Cargo CHF 260 million over four years for EWLV.</li><li>SBB Cargo expects 98% of freight volume to stay on rail. The other 2% will likely move to road, according to SBB Cargo&#39;s sales head Firat Günes.</li></ul>
+    <ul class="de" lang="de"><li>Der Einzelwagenladungsverkehr (EWLV) bedeutet, dass einzelne Güterwagen landesweit bewegt werden. Er ist ein zentraler Teil des Schweizer Schienengüterverkehrs.</li><li>Das Bundesamt für Verkehr (BAV) meldet, dass der EWLV im ersten Halbjahr 2026 um 8 Prozent zurückging.</li><li>Der EWLV schreibt Verluste. SBB Cargo will ein neues Modell mit besser ausgelasteten Wagen und tieferen Kosten, um den landesweiten Dienst zu erhalten.</li><li>Von 273 Bedienpunkten (Güterstationen) werden 51 mit dem nächsten Fahrplanwechsel gestrichen.</li><li>Engel Stahl in Münchenbuchsee, das jährlich rund 200 Wagen verschickt, sagt, die Bahn sei inzwischen vier- bis fünfmal teurer.</li><li>Die Baumat AG in Wichtrach rechnet mit rund 2,5-mal höheren Kosten. Sie könnte mehr Stahl auf Lastwagen verlagern, da heute ein Drittel ihres Stahls per Bahn ankommt.</li><li>Der Bund gibt SBB Cargo über vier Jahre CHF 260 Millionen für den EWLV.</li><li>SBB Cargo rechnet damit, dass 98 Prozent des Güterverkehrsvolumens auf der Schiene bleiben. Die übrigen 2 Prozent dürften auf die Strasse wechseln, so Firat Günes, Verkaufsleiter von SBB Cargo.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Firms in areas without a stop may face higher freight costs or more truck traffic on Swiss roads.</span><span class="de" lang="de">Firmen in Gebieten ohne Halt könnten höhere Frachtkosten haben oder mehr Lastwagenverkehr auf Schweizer Strassen erleben.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/abbau-im-gueterverkehr-ein-fuenftel-weniger-sbb-cargo-reduziert-das-gueternetz" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c8bcf49ca7" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">South Korea&#39;s Furiosa AI takes on Nvidia in AI chips</span><span class="de" lang="de">Südkoreas Furiosa AI fordert Nvidia bei KI-Chips heraus</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/8a352b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">South Korean startup Furiosa AI wants to sell AI chips worldwide and challenge Nvidia, the market leader. The Korean state is backing it heavily.</span><span class="de" lang="de">Das südkoreanische Startup Furiosa AI will KI-Chips weltweit verkaufen und den Marktführer Nvidia herausfordern. Der koreanische Staat unterstützt das Unternehmen stark.</span></p>
+    
+    <ul class="en"><li>Furiosa AI was founded nine years ago. Founder June Paik says its chips deliver more performance per watt of power than Nvidia&#39;s.</li><li>AI chips run AI models such as ChatGPT in daily use. Nvidia is the dominant supplier.</li><li>Samsung and LG already use Furiosa chips in South Korea. Test runs are underway in the US and Southeast Asia, and European firms have placed orders.</li><li>Meta tried to buy Furiosa last year. Furiosa declined.</li><li>In its latest funding round, Furiosa raised over CHF 500 million. Nearly half came from the South Korean state.</li><li>The largest backer is a government-created future fund of about CHF 100 billion for domestic tech pioneers.</li><li>This summer the government launched an AI initiative. It plans hundreds of billions more to build an AI industry.</li><li>President Lee Jae-myung wants South Korea to become the third major AI power, after the US and China.</li></ul>
+    <ul class="de" lang="de"><li>Furiosa AI wurde vor neun Jahren gegründet. Gründer June Paik sagt, die Chips böten mehr Leistung pro Watt Strom als jene von Nvidia.</li><li>KI-Chips betreiben KI-Modelle wie ChatGPT im Alltag. Nvidia ist der dominierende Anbieter.</li><li>Samsung und LG nutzen Furiosa-Chips bereits in Südkorea. Testläufe laufen in den USA und Südostasien, und europäische Firmen haben Bestellungen aufgegeben.</li><li>Meta wollte Furiosa letztes Jahr kaufen. Furiosa lehnte ab.</li><li>In der letzten Finanzierungsrunde sammelte Furiosa über CHF 500 Millionen ein. Knapp die Hälfte stammte vom südkoreanischen Staat.</li><li>Der grösste Geldgeber ist ein vom Staat geschaffener Zukunftsfonds von rund CHF 100 Milliarden für einheimische Technologiepioniere.</li><li>Der Staat hat diesen Sommer eine KI-Initiative lanciert. Er plant weitere Hunderte Milliarden, um eine KI-Industrie aufzubauen.</li><li>Präsident Lee Jae-myung will, dass Südkorea nach den USA und China zur drittgrössten KI-Macht wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Government funding and new competitors could change who supplies the chips that power AI.</span><span class="de" lang="de">Staatliche Finanzierung und neue Konkurrenten könnten verändern, wer die Chips liefert, die KI antreiben.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/wettlauf-um-ki-chips-wie-suedkorea-nvidias-ki-dominanz-angreifen-will" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9f08b4a908" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Trump confident Ukraine war can end; holiday truces reported</span><span class="de" lang="de">Trump zuversichtlich, dass Ukraine-Krieg enden kann; Feiertagswaffenruhen gemeldet</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/8f9d395.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Trump says he is confident Putin will end the war in Ukraine, while blaming Zelensky for slowing peace efforts. Two holiday ceasefires were reportedly agreed, and Ukraine was left out of the G20 summit.</span><span class="de" lang="de">Trump sagt, er sei zuversichtlich, dass Putin den Krieg in der Ukraine beenden wird, und macht Selenskyj für die Verzögerung der Friedensbemühungen verantwortlich. Angeblich wurden zwei Feiertagswaffenruhen vereinbart, und die Ukraine wurde nicht zum G20-Gipfel eingeladen.</span></p>
+    
+    <ul class="en"><li>SRF says Trump is confident Putin will end the war, but he accuses Zelensky of obstructing peace efforts.</li><li>SCMP reports Trump spoke with Zelensky on Friday and called the tone &#39;very good&#39;. He said he was frustrated that no deal has been reached.</li><li>SCMP&#39;s headline says Trump told Zelensky to go to Russia and &#39;get the deal done&#39; with Putin. The preview text is cut off, so the details are unclear.</li><li>Zelensky regrets that Ukraine was not invited to the G20 summit (a meeting of major economies) in Miami next week. He says Ukraine will not be on the agenda without its presence.</li><li>Trump and French President Emmanuel Macron announced that Zelensky and Putin agreed to two ceasefires (pauses in fighting) over the holidays. The SRF ticker does not give the dates.</li><li>Ukraine attacked an electronics factory in Russia. Russia says it shot down nearly 900 Ukrainian drones. It also says it stopped 133 drones in 12 hours.</li><li>After a car explosion, Kyiv suspects a former Ukrainian soldier. Zelensky says the main suspect has left the country.</li><li>Zelensky invited Trump to visit Ukraine. Putin said the US will free a Russian correspondent.</li></ul>
+    <ul class="de" lang="de"><li>SRF schreibt, Trump sei zuversichtlich, dass Putin den Krieg beenden werde, werfe aber Selenskyj vor, die Friedensbemühungen zu behindern.</li><li>SCMP berichtet, Trump habe am Freitag mit Selenskyj gesprochen und den Ton als «sehr gut» bezeichnet. Er sagte, er sei frustriert, dass noch kein Abkommen erzielt wurde.</li><li>Die Schlagzeile von SCMP sagt, Trump habe Selenskyj aufgefordert, nach Russland zu gehen und «den Deal mit Putin zustande zu bringen». Der Vorschautext ist abgeschnitten, die Details sind daher unklar.</li><li>Selenskyj bedauert, dass die Ukraine nicht zum G20-Gipfel (einem Treffen der grossen Volkswirtschaften) in Miami nächste Woche eingeladen wurde. Er sagt, ohne ihre Anwesenheit werde die Ukraine nicht auf der Traktandenliste stehen.</li><li>Trump und der französische Präsident Emmanuel Macron gaben bekannt, dass Selenskyj und Putin sich auf zwei Waffenruhen (Feuerpausen) über die Feiertage geeinigt haben. Der SRF-Ticker nennt keine Daten.</li><li>Die Ukraine hat eine Elektronikfabrik in Russland angegriffen. Russland sagt, es habe knapp 900 ukrainische Drohnen abgeschossen. Ausserdem seien 133 Drohnen in 12 Stunden gestoppt worden.</li><li>Nach einer Autoexplosion verdächtigt Kiew einen ehemaligen ukrainischen Soldaten. Selenskyj sagt, der Hauptverdächtige habe das Land verlassen.</li><li>Selenskyj hat Trump eingeladen, die Ukraine zu besuchen. Putin sagte, die USA würden einen russischen Korrespondenten freilassen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The talks and ceasefires could affect whether the war ends, which matters for energy, security and European politics.</span><span class="de" lang="de">Die Gespräche und Waffenruhen könnten darüber entscheiden, ob der Krieg endet, was für Energie, Sicherheit und die europäische Politik wichtig ist.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-us-praesident-trump-zuversichtlich-fuer-ein-kriegsende" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/united-states-canada/article/3377857/trump-tells-zelensky-go-russia-and-get-deal-done-putin" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-200cffe9d1" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Macron&#39;s decade-long presidency ends in a divided France</span><span class="de" lang="de">Macrons zehnjährige Präsidentschaft endet in einem gespaltenen Frankreich</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d10ab0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Emmanuel Macron&#39;s presidency of France is ending. He is less popular than ever, and Marine Le Pen is seen as the favourite for the next election.</span><span class="de" lang="de">Die Präsidentschaft von Emmanuel Macron geht zu Ende. Er ist so unbeliebt wie nie, und Marine Le Pen gilt als Favoritin für die nächste Wahl.</span></p>
+    
+    <ul class="en"><li>Macron won the 2017 presidential election at age 39. He beat far-right leader Marine Le Pen in the runoff.</li><li>He became France&#39;s youngest head of state since Napoleon. He took office at the Élysée Palace, the presidential residence, on 14 May 2017.</li><li>He ran without a established party. He had founded his movement En Marche only a year before the vote.</li><li>He promised to reform France and unite a divided society. He wanted to combine economic growth with social protection.</li><li>His second term was shaped by the yellow vest protests, pension protests, the pandemic and international crises.</li><li>Le Pen leads the National Rally (RN). She is seen as favourite for the first round of the next presidential election.</li><li>SRF profiles voters who backed Macron in 2017. A farm couple now say he broke promises and that France is too bureaucratic.</li><li>The SRF article is cut off mid-sentence. Later profiles, including one on a former yellow vest, are incomplete.</li></ul>
+    <ul class="de" lang="de"><li>Macron gewann 2017 mit 39 Jahren die Präsidentschaftswahl. In der Stichwahl schlug er die Anführerin der extremen Rechten, Marine Le Pen.</li><li>Er wurde der jüngste Staatschef Frankreichs seit Napoleon. Am 14. Mai 2017 trat er sein Amt im Élysée-Palast an, dem Präsidentensitz.</li><li>Er kandidierte ohne eine etablierte Partei. Seine Bewegung En Marche hatte er erst ein Jahr vor der Wahl gegründet.</li><li>Er versprach, Frankreich zu reformieren und eine gespaltene Gesellschaft zu vereinen. Er wollte wirtschaftliches Wachstum mit sozialem Schutz verbinden.</li><li>Seine zweite Amtszeit war von den Gelbwesten-Protesten, den Rentenprotesten, der Pandemie und internationalen Krisen geprägt.</li><li>Le Pen führt den Rassemblement National (RN). Sie gilt als Favoritin für den ersten Wahlgang der nächsten Präsidentschaftswahl.</li><li>SRF porträtiert Wählerinnen und Wähler, die Macron 2017 unterstützten. Ein Bauernpaar sagt nun, er habe Versprechen gebrochen und Frankreich sei zu bürokratisch.</li><li>Der SRF-Artikel bricht mitten im Satz ab. Spätere Porträts, darunter eines über einen ehemaligen Gelbwesten, sind unvollständig.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/frankreich-emmanuel-macrons-praesidentschaft-endet-was-bleibt-vom-aufbruch" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-13d846f1d4" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">New Swiss public transport timetable takes effect today</span><span class="de" lang="de">Neuer Schweizer Fahrplan tritt heute in Kraft</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/61dbdc.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Switzerland&#39;s yearly timetable change takes effect on 13 December. New direct trains start, the Lucerne bus network changes, and SBB pass prices rise.</span><span class="de" lang="de">Der jährliche Fahrplanwechsel der Schweiz tritt am 13. Dezember in Kraft. Neue Direktzüge verkehren, das Busnetz in Luzern ändert sich, und die Preise der SBB-Abos steigen.</span></p>
+    
+    <ul class="en"><li>The timetable change takes effect today, 13 December. Brussels and several Italian cities get new direct train links.</li><li>Lucerne–Zurich Interregio trains, a regional express service, get more seats on weekdays. They no longer run through to Konstanz.</li><li>Weekday travellers on that route will usually have to change trains in Zurich.</li><li>On Saturdays in the winter and autumn season, some Bern–Brig InterCity trains stop in Frutigen as a test.</li><li>New night trains run between Zurich and Chur. One leaves Chur early enough to catch first flights from Zurich Airport.</li><li>From July 2027, TGV high-speed trains run Basel–Brussels on Fridays, Saturdays and Sundays, via Strasbourg and Lille.</li><li>A new Lille link makes Basel–London possible in seven hours with one change. The reverse direction has no such link.</li><li>From Zurich to Italy: daily trains to La Spezia from February 2027, weekend trains to Livorno, and summer services to Rimini and Ancona.</li></ul>
+    <ul class="de" lang="de"><li>Der Fahrplanwechsel gilt ab heute, dem 13. Dezember. Brüssel und mehrere italienische Städte erhalten neue Direktverbindungen per Zug.</li><li>Die Interregio-Züge Luzern–Zürich, ein regionaler Schnellzug, bieten werktags mehr Sitzplätze. Sie fahren nicht mehr durch bis Konstanz.</li><li>Werktags müssen Reisende auf dieser Strecke meist in Zürich umsteigen.</li><li>Samstags in der Winter- und Herbstsaison halten einige InterCity-Züge Bern–Brig testweise in Frutigen.</li><li>Neue Nachtzüge verkehren zwischen Zürich und Chur. Einer fährt so früh in Chur ab, dass man die ersten Flüge ab dem Flughafen Zürich erreicht.</li><li>Ab Juli 2027 verkehren TGV-Hochgeschwindigkeitszüge freitags, samstags und sonntags Basel–Brüssel über Strassburg und Lille.</li><li>Eine neue Verbindung nach Lille macht Basel–London mit einem Umstieg in sieben Stunden möglich. In die Gegenrichtung gibt es keine solche Verbindung.</li><li>Ab Zürich nach Italien: ab Februar 2027 tägliche Züge nach La Spezia, Wochenendzüge nach Livorno und Sommerverbindungen nach Rimini und Ancona.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Travellers in Switzerland will pay more for annual passes, and several routes change from today.</span><span class="de" lang="de">Reisende in der Schweiz zahlen mehr für Jahresabos, und mehrere Strecken ändern sich ab heute.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/oeffentlicher-verkehr-der-fahrplanwechsel-steht-an-das-aendert-sich" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6620b3f7c7" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Most Hong Kong firms reporting breaches omit number of victims</span><span class="de" lang="de">Die meisten Hongkonger Firmen, die Datenlecks melden, nennen keine Zahl der Betroffenen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/fbaafd87-c2bb-47c8-8cab-6872eae9c42c_9b5400da.jpg?itok=rlyvNJK-&amp;v=1797091427" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">About 70% of Hong Kong organisations that reported data breaches this year did not say how many people were affected. The South China Morning Post found this.</span><span class="de" lang="de">Rund 70% der Hongkonger Organisationen, die dieses Jahr Datenlecks gemeldet haben, sagten nicht, wie viele Personen betroffen waren. Das hat die South China Morning Post herausgefunden.</span></p>
+    
+    <ul class="en"><li>The South China Morning Post (SCMP), a Hong Kong newspaper, reviewed breach disclosures made by organisations this year.</li><li>Many organisations also did not say what information was exposed.</li><li>Education, retail, insurance, healthcare and financial services were among the hardest-hit sectors.</li><li>Cybersecurity specialists warn that vague disclosures could stop affected people from protecting themselves in time.</li><li>Only a short preview of this article was available. The full findings and details are not included here.</li></ul>
+    <ul class="de" lang="de"><li>Die South China Morning Post (SCMP), eine Hongkonger Zeitung, hat die Meldungen von Organisationen zu Datenlecks dieses Jahres geprüft.</li><li>Viele Organisationen nannten auch nicht, welche Informationen offengelegt wurden.</li><li>Bildung, Detailhandel, Versicherungen, Gesundheitswesen und Finanzdienstleistungen gehörten zu den am stärksten betroffenen Branchen.</li><li>Cybersecurity-Fachleute warnen, dass unklare Meldungen Betroffene davon abhalten könnten, sich rechtzeitig zu schützen.</li><li>Nur eine kurze Vorschau dieses Artikels war verfügbar. Die vollständigen Ergebnisse und Details sind hier nicht enthalten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">If your data was leaked, vague notices can leave you without the facts you need to act quickly.</span><span class="de" lang="de">Wenn Ihre Daten abgeflossen sind, können vage Mitteilungen dazu führen, dass Ihnen die Fakten fehlen, die Sie für ein schnelles Handeln brauchen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/society/article/3377851/how-many-victims-most-hong-kong-firms-report-data-breaches-wont-tell" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-8192c2bef1" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Nicaragua&#39;s President Ortega hospitalised in serious condition, reports say</span><span class="de" lang="de">Nicaraguas Präsident Ortega laut Berichten in ernstem Zustand im Spital</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/47da2e98-2f51-4ffc-91e3-7fb07156e7d1_6115ef75.jpg?itok=WLjA8pN3&amp;v=1797108461" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Nicaraguan President Daniel Ortega is reportedly in hospital in serious condition. Two exile media outlets reported it, and the government has not commented.</span><span class="de" lang="de">Nicaraguas Präsident Daniel Ortega soll in ernstem Zustand im Spital liegen. Zwei Exilmedien haben dies berichtet, die Regierung hat sich nicht geäussert.</span></p>
+    
+    <ul class="en"><li>Two independent Nicaraguan media outlets, both operating in exile, reported that Ortega was in hospital on Friday.</li><li>Ortega is 81 years old. The outlets describe his health condition as serious.</li><li>The Nicaraguan government has not commented and did not respond to a request for comment.</li><li>Ortega and his wife, Rosario Murillo, have held onto power since mass protests in 2018.</li><li>A bloody government crackdown on those protests killed hundreds of people, according to the report.</li><li>Murillo serves as co-president with Ortega. The preview is cut off, so details on the political changes are missing.</li></ul>
+    <ul class="de" lang="de"><li>Zwei unabhängige nicaraguanische Medien, die beide im Exil arbeiten, berichteten, dass Ortega am Freitag im Spital war.</li><li>Ortega ist 81 Jahre alt. Die Medien beschreiben seinen Gesundheitszustand als ernst.</li><li>Die nicaraguanische Regierung hat sich nicht geäussert und auf eine Anfrage um Stellungnahme nicht reagiert.</li><li>Ortega und seine Ehefrau Rosario Murillo haben sich seit den Massenprotesten von 2018 an der Macht gehalten.</li><li>Ein blutiges Vorgehen der Regierung gegen diese Proteste tötete laut dem Bericht Hunderte Menschen.</li><li>Murillo ist Ko-Präsidentin neben Ortega. Die Vorschau ist abgeschnitten, daher fehlen Details zu den politischen Veränderungen.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/americas/article/3377854/nicaragua-president-ortega-hospital-amid-reports-health-crisis" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f4f2f9cdcb" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Data breach hits Ryanair, Wizz Air and Jet2 via payment processor</span><span class="de" lang="de">Datenleck trifft Ryanair, Wizz Air und Jet2 über einen Zahlungsdienstleister</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/51d15e42-9740-4cd9-9a44-319ae095c79a_2bb4b767.jpg?itok=D5-wKxU_&amp;v=1797076677" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hackers stole personal data of more than 575,000 passengers from three European budget airlines. The breach came through a payment firm the airlines use.</span><span class="de" lang="de">Hacker haben persönliche Daten von mehr als 575&#39;000 Passagieren dreier europäischer Billigfluggesellschaften gestohlen. Der Angriff erfolgte über ein Zahlungsunternehmen, das die Airlines nutzen.</span></p>
+    
+    <ul class="en"><li>Ryanair, Wizz Air and Jet2 reported the attacks on Friday, according to the companies and a media report.</li><li>The data was taken from APEXX, a London-based payment processor (a company that handles payments for other businesses).</li><li>Ryanair says about 500,000 of its passengers were affected. Stolen items were names, contact details and booking references.</li><li>Ryanair says no payment information was taken.</li><li>The source is a short preview, so details for Wizz Air and Jet2 are unclear.</li></ul>
+    <ul class="de" lang="de"><li>Ryanair, Wizz Air und Jet2 meldeten die Angriffe am Freitag, laut den Unternehmen und einem Medienbericht.</li><li>Die Daten stammen von APEXX, einem Zahlungsdienstleister mit Sitz in London (ein Unternehmen, das Zahlungen für andere Betriebe abwickelt).</li><li>Ryanair sagt, rund 500&#39;000 seiner Passagiere seien betroffen. Entwendet wurden Namen, Kontaktdaten und Buchungsreferenzen.</li><li>Ryanair sagt, es seien keine Zahlungsinformationen entwendet worden.</li><li>Die Quelle ist eine kurze Vorschau, daher sind die Angaben zu Wizz Air und Jet2 unklar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/europe/article/3377840/data-breach-hits-european-airlines-including-ryanair-wizz-air" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-bca841ccb1" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Hong Kong retailer Pricerite hit by data breach affecting 1.3 million</span><span class="de" lang="de">Hongkonger Detailhändler Pricerite von Datenleck mit 1,3 Millionen Betroffenen getroffen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/4bbf6e48-6cbd-40b7-bd7f-0083b7ba2a69_95e8741d.jpg?itok=1slip0Ep&amp;v=1797065899" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Pricerite, a Hong Kong retailer of household goods and furniture, was hacked. Data from more than 1.3 million members may have been exposed.</span><span class="de" lang="de">Pricerite, ein Hongkonger Detailhändler für Haushaltswaren und Möbel, wurde gehackt. Daten von mehr als 1,3 Millionen Mitgliedern könnten offengelegt worden sein.</span></p>
+    
+    <ul class="en"><li>Hackers illegally accessed member account data on November 9, according to the retailer&#39;s report.</li><li>Pricerite reported the breach to the city&#39;s privacy watchdog on November 18. The watchdog announced this on Saturday.</li><li>Early information suggests the personal data of more than 1.3 million members could be affected.</li><li>The breach is part of a recent wave of cybersecurity attacks in Hong Kong.</li><li>The source is a short preview, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Hacker haben am 9. November unrechtmässig auf Mitgliederkontodaten zugegriffen, laut dem Bericht des Detailhändlers.</li><li>Pricerite meldete das Datenleck am 18. November dem Datenschutzbeauftragten der Stadt. Die Behörde gab dies am Samstag bekannt.</li><li>Erste Informationen deuten darauf hin, dass die persönlichen Daten von mehr als 1,3 Millionen Mitgliedern betroffen sein könnten.</li><li>Das Datenleck ist Teil einer jüngsten Welle von Cyberangriffen in Hongkong.</li><li>Die Quelle ist eine kurze Vorschau, daher sind keine weiteren Details verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/society/article/3377831/hong-kong-retailer-pricerite-hit-data-breach-affecting-13-million-members" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0c71947041" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Quad plans first official maritime patrol aircraft exercise next year</span><span class="de" lang="de">Quad plant erste offizielle Übung mit maritimen Patrouillenflugzeugen für nächstes Jahr</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/12/cc26e3cb-4d89-440e-b733-ca26a405662a_a0ed8102.jpg?itok=-cwlwoZD&amp;v=1797058921" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Quad, a grouping of Australia, India, Japan and the US, plans its first official maritime patrol aircraft exercise next year.</span><span class="de" lang="de">Die Quad, ein Zusammenschluss von Australien, Indien, Japan und den USA, plant ihre erste offizielle Übung mit maritimen Patrouillenflugzeugen für nächstes Jahr.</span></p>
+    
+    <ul class="en"><li>The Quad is an informal security grouping of Australia, India, Japan and the United States.</li><li>The planned drill would be the grouping&#39;s first formal maritime patrol aircraft exercise (a joint training drill using planes to watch the sea).</li><li>Analysts say it signals a push for closer security cooperation after a lull in meetings of the Quad&#39;s top leaders.</li><li>The four countries have held similar drills together before, but not under the Quad name.</li><li>Analysts say a Quad-branded drill could send a stronger message and reassure regional partners.</li><li>Analysts say the Quad still avoids appearing to be a military alliance.</li><li>The source is a short preview, so further exercise details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Die Quad ist ein informeller Sicherheitszusammenschluss von Australien, Indien, Japan und den Vereinigten Staaten.</li><li>Die geplante Übung wäre die erste formelle Übung des Zusammenschlusses mit maritimen Patrouillenflugzeugen (ein gemeinsames Training, bei dem Flugzeuge das Meer überwachen).</li><li>Analysten sagen, sie signalisiere einen Vorstoss für eine engere Sicherheitskooperation nach einer Flaute bei den Treffen der obersten Führungspersonen der Quad.</li><li>Die vier Länder haben früher ähnliche Übungen gemeinsam durchgeführt, aber nicht unter dem Namen Quad.</li><li>Analysten sagen, eine Übung mit dem Quad-Label könnte eine stärkere Botschaft senden und regionale Partner beruhigen.</li><li>Analysten sagen, die Quad vermeide weiterhin den Anschein eines Militärbündnisses.</li><li>Die Quelle ist eine kurze Vorschau, daher sind keine weiteren Details zur Übung verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how the four countries plan to work together on security in the Asia-Pacific region.</span><span class="de" lang="de">Es zeigt, wie die vier Länder bei der Sicherheit im Asien-Pazifik-Raum zusammenarbeiten wollen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/week-asia/politics/article/3377824/what-quads-maritime-drill-under-its-banner-means-asia-pacific-security" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f836f5a286" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Fans of Princess Aiko turn activist against ban on female succession</span><span class="de" lang="de">Fans von Prinzessin Aiko werden zu Aktivisten gegen das Verbot der weiblichen Thronfolge</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/13/5ae28815-20f3-499a-8730-8ca1fde7152b_38951190.jpg?itok=VRFOBXd2&amp;v=1797133417" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Fans of Princess Aiko, the only child of Japan&#39;s emperor, are becoming activists. They oppose rules that bar her from becoming empress.</span><span class="de" lang="de">Fans von Prinzessin Aiko, dem einzigen Kind des japanischen Kaisers, werden zu Aktivisten. Sie wehren sich gegen Regeln, die ihr den Weg zur Kaiserin versperren.</span></p>
+    
+    <ul class="en"><li>Princess Aiko&#39;s fans have long cheered for her at public appearances, hoping she will succeed her father.</li><li>Prime Minister Sanae Takaichi, the first woman to lead modern Japan, is in office.</li><li>This summer, Takaichi pushed ahead with rules that ban Aiko from becoming empress. She did so despite widespread public support for a female monarch.</li><li>Angered by the rules, many fans have become vocal activists, which few would have expected.</li><li>The source is a short preview, so the details of the fans&#39; activism are not available.</li></ul>
+    <ul class="de" lang="de"><li>Die Fans von Prinzessin Aiko haben sie bei öffentlichen Auftritten lange angefeuert, in der Hoffnung, dass sie ihrem Vater nachfolgt.</li><li>Premierministerin Sanae Takaichi, die erste Frau an der Spitze des modernen Japan, ist im Amt.</li><li>Im Sommer hat Takaichi Regeln vorangetrieben, die Aiko davon ausschliessen, Kaiserin zu werden. Sie tat dies trotz breiter öffentlicher Unterstützung für eine weibliche Monarchin.</li><li>Verärgert über die Regeln sind viele Fans zu lautstarken Aktivisten geworden, womit kaum jemand gerechnet hätte.</li><li>Die Quelle ist eine kurze Vorschau, daher fehlen Details zum Aktivismus der Fans.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/asia/east-asia/article/3377864/japans-takaichi-blocked-princess-aiko-throne-now-her-fans-are-fighting-back" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-1e9ec8b115" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus standards chief stresses proactive standardization for additive technologies</span><span class="de" lang="de">Belarus-Standardisierungschef betont vorausschauende Normung für additive Technologien</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797099627_190306_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus&#39;s standards body says early standard-setting is key to safe 3D printing growth. The official spoke at an industry event in Minsk.</span><span class="de" lang="de">Die Normungsbehörde von Belarus sagt, frühzeitig festgelegte Normen seien entscheidend für ein sicheres Wachstum im 3D-Druck. Der Beamte sprach an einem Branchenanlass in Minsk.</span></p>
+    
+    <ul class="en"><li>Aleksandr Burak, First Deputy Chairman of Gosstandart, made the remarks.</li><li>Gosstandart is Belarus&#39;s State Committee for Standardization, the state body that sets technical rules.</li><li>Additive technologies means 3D printing, which builds objects layer by layer.</li><li>He said proactive standardization, meaning rules set ahead of need, will support the field&#39;s development.</li><li>He spoke at the plenary session of the Union Day of Additive Technologies at the Hi-Tech Park in Minsk.</li><li>Only a short preview was readable, so no further details or figures are included.</li></ul>
+    <ul class="de" lang="de"><li>Aleksandr Burak, erster stellvertretender Vorsitzender von Gosstandart, machte die Aussagen.</li><li>Gosstandart ist das staatliche Komitee für Standardisierung von Belarus, also die staatliche Stelle, die technische Regeln festlegt.</li><li>Additive Technologien bedeutet 3D-Druck, bei dem Objekte Schicht für Schicht aufgebaut werden.</li><li>Er sagte, vorausschauende Normung, also Regeln, die vor dem Bedarf festgelegt werden, werde die Entwicklung des Bereichs unterstützen.</li><li>Er sprach an der Plenarsitzung des Union Day of Additive Technologies im Hi-Tech Park in Minsk.</li><li>Nur eine kurze Vorschau war lesbar, daher sind keine weiteren Details oder Zahlen enthalten.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/gosstandart-proactive-standardization-is-key-to-safe-development-of-additive-technologies-190306-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e4619a7b8f" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Expert: Belarus-India ties shift to joint production and tech exchange</span><span class="de" lang="de">Experte: Beziehungen zwischen Belarus und Indien verlagern sich hin zu gemeinsamer Produktion und Technologieaustausch</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797086759_190299_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Belarusian expert says Belarus and India are moving beyond trading goods. They are shifting toward joint manufacturing and technology exchange.</span><span class="de" lang="de">Ein belarussischer Experte sagt, Belarus und Indien gehen über den Warenhandel hinaus. Sie verlagern sich hin zu gemeinsamer Produktion und zum Austausch von Technologie.</span></p>
+    
+    <ul class="en"><li>Nikita Belenchenko, director of the Center for International Studies, spoke to BelTA.</li><li>The centre is part of the Faculty of International Relations at Belarusian State University (BSU).</li><li>He describes a new level of cooperation, with a focus on making products together.</li><li>He also points to the exchange of technology as a growing part of the relationship.</li><li>Only a short preview was readable, so no specific projects, deals or figures are included.</li></ul>
+    <ul class="de" lang="de"><li>Nikita Belenchenko, Direktor des Center for International Studies, sprach mit BelTA.</li><li>Das Zentrum ist Teil der Fakultät für Internationale Beziehungen an der Belarussischen Staatlichen Universität (BSU).</li><li>Er beschreibt eine neue Stufe der Zusammenarbeit mit Schwerpunkt auf der gemeinsamen Herstellung von Produkten.</li><li>Er verweist auch auf den Technologieaustausch als wachsenden Teil der Beziehung.</li><li>Nur eine kurze Vorschau war lesbar, daher sind keine konkreten Projekte, Geschäfte oder Zahlen enthalten.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/from-mutual-trade-to-joint-production-tech-exchange-expert-on-belarus-india-ties-190299-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
