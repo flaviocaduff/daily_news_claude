@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-12-20</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Sunday, 20 December 2026</span><span class="de" lang="de">Sonntag, 20. Dezember 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">28 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:12</span>
+  <audio controls preload="none" src="2026-12-20.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-2640fbfb03" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/KI0cl7Fc9ocw/cover/900/506/0/0/313/312/0.5/0.5/digital-generated-image-of-smartphone-display-with-a-key.-mobile-phone-security-key-concept.-interne.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class=""><span class="rank">1</span><span class="en">AI breakthroughs could threaten internet encryption, experts warn</span><span class="de" lang="de">KI-Durchbrüche könnten Internetverschlüsselung gefährden, warnen Experten</span></h3>
+    <p class=""><span class="en">Handelsblatt warns that AI breakthroughs could undermine the cryptography securing online banking, chats and software updates, and time is running short.</span><span class="de" lang="de">Das Handelsblatt warnt, dass KI-Durchbrüche die Kryptografie untergraben könnten, die Online-Banking, Chats und Software-Updates schützt. Die Zeit wird knapp.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-088508e3b8" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/0e7169.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Federal Chancellery contacts prosecutors over US tariff dispute</span><span class="de" lang="de">Bundeskanzlei kontaktiert Bundesanwaltschaft im Zollstreit mit den USA</span></h3>
+    <p class="clamp3"><span class="en">The Federal Chancellery has contacted the Federal Prosecutor&#39;s Office over a possible breach of official secrecy in Switzerland&#39;s US tariff dispute, potentially affecting SECO chief Helene Budliger.</span><span class="de" lang="de">Die Bundeskanzlei hat die Bundesanwaltschaft wegen eines möglichen Verstosses gegen das Amtsgeheimnis im Zollstreit der Schweiz mit den USA kontaktiert. Betroffen sein könnte Seco-Chefin Helene Budliger.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9e5ca45067" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/PYG3pXeZAmS1/cover/900/506/0/0/112/112/0.5/0.5/archiv-17.10.2022-ukraine-kiew-kampfdrohne-vermutlich-vom-typ-shahed-136-schahed-136-iranisch.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Ukrainians attack Russian drone base; Romania downs drone</span><span class="de" lang="de">Ukrainer greifen russische Drohnenbasis an; Rumänien schiesst Drohne ab</span></h3>
+    <p class="clamp3"><span class="en">Ukraine attacked a drone base in Russia and an oil refinery in southern Russia, while Romania shot down a drone in its airspace and Ukraine blamed Russia for a Kyiv attack.</span><span class="de" lang="de">Die Ukraine hat eine Drohnenbasis in Russland und eine Ölraffinerie im Süden Russlands angegriffen. Rumänien schoss in seinem Luftraum eine Drohne ab, und die Ukraine machte Russland für einen Angriff auf Kiew verantwortlich.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-3ff7a23012" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/9pTG-quBCJIB/cover/900/506/0/0/121/231/0.5/0.5/german-interior-minister-alexander-dobrindt-gives-a-statement-on-real-estate-protection-in-berlin-g.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Dobrindt draws criticism over AfD ban caution; AfD eases checks</span><span class="de" lang="de">Dobrindt erntet Kritik für Zurückhaltung bei AfD-Verbot; AfD lockert Prüfungen</span></h3>
+    <p class="clamp3"><span class="en">Interior Minister Dobrindt faces heavy criticism for doubts about reviewing an AfD ban, while the AfD in Saxony-Anhalt is already loosening extremism checks.</span><span class="de" lang="de">Innenminister Dobrindt sieht sich heftiger Kritik ausgesetzt, weil er Zweifel an einer Prüfung eines AfD-Verbots äussert. Die AfD in Sachsen-Anhalt lockert bereits die Extremismusprüfungen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a25718f5e9" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/8TDb4uomrehE/cover/900/506/0/0/313/312/0.5/0.5/people-walk-at-the-christmas-market-in-maastricht-netherlands-december-18-2026.-reuters-piroschka.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Berlin police detain Gefährder ahead of Christmas markets, ten years after attack</span><span class="de" lang="de">Berliner Polizei nimmt Gefährder vor Weihnachtsmärkten fest, zehn Jahre nach Anschlag</span></h3>
+    <p class="clamp3"><span class="en">Police detained a suspected Islamist Gefährder over fears of an attack, after he allegedly visited Christmas markets despite restrictions, as Berlin marks ten years since the 2016 attack.</span><span class="de" lang="de">Die Polizei hat einen mutmasslichen islamistischen Gefährder festgenommen, weil ein Anschlag befürchtet wurde. Er soll Weihnachtsmärkte trotz Auflagen besucht haben, als Berlin zehn Jahre seit dem Anschlag von 2016 begeht.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d669c9496f" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/3gH4Sj7m-pE8/cover/900/506/1556/89/0/1465/0.5/0.5/us-secretary-of-commerce-howard-lutnick-l-listens-as-us-secretary-of-state-marco-rubio-speaks-duri.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">US imposes further sanctions on Iran trade amid ongoing war</span><span class="de" lang="de">USA verhängen weitere Sanktionen gegen Iran-Handel inmitten laufenden Krieges</span></h3>
+    <p class="clamp3"><span class="en">The US imposed further sanctions on Iran-related trade, while Houthis claimed attacks on Saudi power plants and seven people died in Sanaa airstrikes.</span><span class="de" lang="de">Die USA verhängten weitere Sanktionen im Zusammenhang mit dem Iran-Handel, während die Huthi Angriffe auf saudische Kraftwerke für sich beanspruchten und bei Luftangriffen auf Sanaa sieben Menschen starben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-46ffe03ce1" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/TMj7Z3YNi75H/cover/900/506/0/0/314/313/0.5/0.5/files-employees-work-at-8x8-wheeled-armoured-personnel-carrier-boxer-during-the-opening-of-a-new-p.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">KNDS keeps IPO plans despite KfW stake entry</span><span class="de" lang="de">KNDS hält trotz Einstieg der KfW an Börsenplänen fest</span></h3>
+    <p class="clamp3"><span class="en">Franco-German tank maker KNDS will pursue its planned stock market listing after state-owned KfW took a stake, with timing dependent on market conditions and owners.</span><span class="de" lang="de">Der deutsch-französische Panzerbauer KNDS verfolgt seinen geplanten Börsengang weiter, nachdem die staatliche KfW eine Beteiligung übernommen hat. Der Zeitpunkt hängt von Marktlage und Eigentümern ab.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-20b8276e12" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/h4suKUkopG0Y/cover/900/506/0/0/0/0/0.5/0.5/xxx.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Bundesrat approves tax laws effective January 2027, with tightening and relief</span><span class="de" lang="de">Bundesrat genehmigt Steuergesetze ab Januar 2027 mit Verschärfungen und Entlastungen</span></h3>
+    <p class="clamp3"><span class="en">The Bundesrat approved several tax laws due to take effect in January 2027, including some tightening measures alongside new tax relief.</span><span class="de" lang="de">Der Bundesrat hat mehrere Steuergesetze genehmigt, die ab Januar 2027 gelten sollen. Darunter sind einige Verschärfungen sowie neue steuerliche Entlastungen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-7a8fb4a477" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/H0Co9M-n8zeh/cover/900/506/0/0/169/249/0.5/0.5/file-photo-anthropic-logo-in-this-illustration-taken-on-november-18-2026.-reuters-dado-ruvic-illus.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Anthropic restricts Claude&#39;s use in AI training research</span><span class="de" lang="de">Anthropic beschränkt die Nutzung von Claude in der KI-Trainingsforschung</span></h3>
+    <p class="clamp3"><span class="en">Anthropic will block its next model from answering questions about the initial training phase, aiming to prevent AI development from outpacing human control.</span><span class="de" lang="de">Anthropic wird verhindern, dass sein nächstes Modell Fragen zur ersten Trainingsphase beantwortet. Ziel ist, dass die KI-Entwicklung der menschlichen Kontrolle nicht davonläuft.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">4</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-f9064f9e5a" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-18.03.35.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Bilaterals III: What is the price of access to Europe?</span><span class="de" lang="de">Bilaterale III: Was kostet der Zugang zu Europa?</span></h3>
+    <p class="clamp3"><span class="en">Podcast episode with Zurich law professor Andreas Glaser on the price Switzerland pays for access to Europe under Bilaterals III.</span><span class="de" lang="de">Podcast-Folge mit dem Zürcher Rechtsprofessor Andreas Glaser über den Preis, den die Schweiz mit den Bilateralen III für den Zugang zu Europa zahlt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9edd5400f6" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-18-um-20.25.53.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Tech firms draw top AI talent to Zurich, pushing rents up</span><span class="de" lang="de">Tech-Firmen locken Top-KI-Talente nach Zürich und treiben die Mieten hoch</span></h3>
+    <p class="clamp3"><span class="en">A column argues tech firms attract top AI talent to Zurich, driving up housing rents, and calls on economic development agencies to respond.</span><span class="de" lang="de">Eine Kolumne argumentiert, Tech-Firmen zögen Top-KI-Talente nach Zürich, was die Wohnungsmieten steigen lasse, und fordert die Wirtschaftsförderung zu einer Antwort auf.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-7df3152219" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-07.21.12.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Roland Weber: &#39;I lost a lot of money with stocks&#39;</span><span class="de" lang="de">Roland Weber: «Ich habe mit Aktien viel Geld verloren»</span></h3>
+    <p class="clamp3"><span class="en">Entrepreneur Roland Weber says early losses in Japan and single stocks taught him; he now overweights Far East ETFs, underweights Europe, and sold his Nestlé shares.</span><span class="de" lang="de">Unternehmer Roland Weber sagt, frühe Verluste in Japan und mit Einzelaktien hätten ihn geprägt. Heute bevorzugt er Fernost-ETFs, hält weniger in Europa und hat seine Nestlé-Aktien verkauft.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-31ebf7618b" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-08.15.50-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Zurich University Hospital accused of wasting money on consultants</span><span class="de" lang="de">Universitätsspital Zürich unter Verdacht: Vorwurf der Verschwendung bei Beratern</span></h3>
+    <p class="clamp3"><span class="en">Inside Paradeplatz alleges USZ wastes money: its media office is again unstaffed while an external consultant reportedly earns hundreds of thousands of francs.</span><span class="de" lang="de">Inside Paradeplatz wirft dem USZ vor, Geld zu verschwenden: Das Medienbüro ist erneut unbesetzt, während ein externer Berater angeblich Hunderttausende Franken verdient.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-917479476b" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/7f8795.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Pfister: Merz not a warmonger, disagrees with SVP&#39;s Dettling</span><span class="de" lang="de">Pfister: Merz ist kein Kriegstreiber – Widerspruch zu SVP-Dettling</span></h3>
+    <p class="clamp3"><span class="en">Swiss Defence Minister Pfister says the Federal Council sees it differently from SVP&#39;s Dettling and praises Germany&#39;s contribution to security.</span><span class="de" lang="de">Verteidigungsminister Pfister sagt, der Bundesrat sehe es anders als SVP-Dettling, und lobt Deutschlands Beitrag zur Sicherheit.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0eb481be4d" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/48bf43.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">France protests: 73,000 demonstrators met by 70,000 police</span><span class="de" lang="de">Frankreich-Proteste: 73’000 Demonstrierende, 70’000 Polizisten</span></h3>
+    <p class="clamp3"><span class="en">About 73,000 people demonstrated across France, while authorities mobilized roughly 70,000 police officers and security forces.</span><span class="de" lang="de">Rund 73’000 Menschen demonstrierten in ganz Frankreich, während die Behörden etwa 70’000 Polizisten und Sicherheitskräfte mobilisierten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-6ead096ff9" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/f847db.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">First Swiss ICC judge Mettraux accepts possible US sanctions</span><span class="de" lang="de">Erster Schweizer IStGH-Richter Mettraux akzeptiert mögliche US-Sanktionen</span></h3>
+    <p class="clamp3"><span class="en">Guénaël Mettraux, who becomes a judge at the International Criminal Court in March, is the first Swiss in the role and says he accepts possible US sanctions.</span><span class="de" lang="de">Guénaël Mettraux, der im März Richter am Internationalen Strafgerichtshof wird, ist der erste Schweizer in diesem Amt und sagt, er akzeptiere mögliche US-Sanktionen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-a5622c8919" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/1785b3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Swiss report: emergency aid grows at the expense of development aid</span><span class="de" lang="de">Schweizer Bericht: Nothilfe wächst auf Kosten der Entwicklungshilfe</span></h3>
+    <p class="clamp3"><span class="en">A federal report says Switzerland is shifting its international cooperation toward emergency aid in response to US aid cuts.</span><span class="de" lang="de">Ein Bundesbericht sagt, die Schweiz verlagere ihre internationale Zusammenarbeit als Reaktion auf US-Kürzungen in der Hilfe hin zur Nothilfe.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-7559015687" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/326b82.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Wetzikon hospital continues operating after bankruptcy, under Swiss Medical Network</span><span class="de" lang="de">Spital Wetzikon läuft nach Konkurs weiter – Swiss Medical Network übernimmt</span></h3>
+    <p class="clamp3"><span class="en">Private hospital group Swiss Medical Network takes over management of the bankrupt Wetzikon hospital from Monday, securing its continued operation.</span><span class="de" lang="de">Die private Spitalgruppe Swiss Medical Network übernimmt ab Montag die Führung des konkursiten Spitals Wetzikon und sichert so den weiteren Betrieb.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-5de9d27758" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d8c2ea.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Several killed and injured in drone attacks in Zaporizhzhia region</span><span class="de" lang="de">Mehrere Tote und Verletzte bei Drohnenangriffen in der Region Saporischschja</span></h3>
+    <p class="clamp3"><span class="en">Several people were killed and injured in Russian-Ukrainian drone attacks in the Zaporizhzhia region, according to SRF.</span><span class="de" lang="de">In der Region Saporischschja wurden bei russisch-ukrainischen Drohnenangriffen mehrere Menschen getötet und verletzt, laut SRF.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-110eb998c4" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/d6235a4d-581c-468d-8ab5-e4d62274cc45_099f1523.jpg?itok=IF8TXqeH&amp;v=1797661860" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">United States approves US$6 billion in arms sales to Israel</span><span class="de" lang="de">USA genehmigen Waffenverkäufe im Wert von 6 Milliarden US-Dollar an Israel</span></h3>
+    <p class="clamp3"><span class="en">The White House approved US$6 billion in weapons sales to Israel without congressional approval, according to Senator Jeanne Shaheen, who opposes the deal.</span><span class="de" lang="de">Das Weisse Haus hat Waffenverkäufe im Wert von 6 Milliarden US-Dollar an Israel ohne Zustimmung des Kongresses genehmigt, laut Senatorin Jeanne Shaheen, die das Geschäft ablehnt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-49d46b7311" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ffec2772-5069-48f9-8e08-a594a223f892_1fd96cfd.jpg?itok=aIRJstnW&amp;v=1797736130" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Cuba warns of &#39;hell on Earth&#39; for any invader after Trump threats</span><span class="de" lang="de">Kuba warnt Angreifer vor «Hölle auf Erden» nach Trump-Drohungen</span></h3>
+    <p class="clamp3"><span class="en">President Miguel Díaz-Canel warned that any attacker would face &#39;hell on Earth&#39;, responding to Trump&#39;s threats to topple Cuba&#39;s government while saying he does not want war.</span><span class="de" lang="de">Präsident Miguel Díaz-Canel warnte, jeder Angreifer werde mit der «Hölle auf Erden» konfrontiert. Er reagierte damit auf Trumps Drohungen, die Regierung Kubas zu stürzen, und sagte, er wolle keinen Krieg.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-c42bfd16c4" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/4067d490-062d-4d3b-988d-09752689a032_79aa2476.jpg?itok=DwUOVSgJ&amp;v=1797605240" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">AI and mathematics: Hong Kong scholar questions value of human minds</span><span class="de" lang="de">KI und Mathematik: Hongkonger Forscher stellt den Wert des menschlichen Denkens infrage</span></h3>
+    <p class="clamp3"><span class="en">A Hong Kong scholar argues problem formulation is now the hardest part of applied maths, after OpenAI released 12 manuscripts including a claimed proof extending the Riemann hypothesis.</span><span class="de" lang="de">Ein Forscher aus Hongkong argumentiert, die Formulierung von Problemen sei nun der schwierigste Teil der angewandten Mathematik. OpenAI hat zuvor 12 Manuskripte veröffentlicht, darunter einen behaupteten Beweis zur Erweiterung der Riemann-Hypothese.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-b5decf86de" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ddea80d4-be5c-47ae-9f0e-fa44d82b2287_20550866.jpg?itok=vAlhzQen&amp;v=1797733493" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Vance heckled at AmericaFest amid Republican rift over Iran war</span><span class="de" lang="de">Vance an AmericaFest ausgebuht – Republikaner uneins über Iran-Krieg</span></h3>
+    <p class="clamp3"><span class="en">US Vice-President J.D. Vance was repeatedly heckled at AmericaFest in Phoenix, exposing Republican divisions over the Iran war after losses in last month&#39;s midterm elections.</span><span class="de" lang="de">US-Vizepräsident J.D. Vance wurde an der AmericaFest in Phoenix wiederholt ausgebuht. Das legt die Spaltung der Republikaner über den Iran-Krieg offen, nach den Verlusten bei den Zwischenwahlen im letzten Monat.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9102741d11" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/bb0fc430-09d8-4ba3-89f6-983774be15ac_90d5a45a.jpg?itok=SDRjbbdx&amp;v=1797718027" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Israel protests turn violent as Netanyahu urges toppling Eisenkot&#39;s government</span><span class="de" lang="de">Proteste in Israel werden gewalttätig, während Netanyahu zum Sturz von Eisenkots Regierung aufruft</span></h3>
+    <p class="clamp3"><span class="en">Tel Aviv protesters clashed with police Saturday, injuring 29 officers, as former PM Benjamin Netanyahu urged demonstrators to topple Eisenkot&#39;s new government.</span><span class="de" lang="de">Demonstrierende gerieten in Tel Aviv am Samstag mit der Polizei aneinander, 29 Polizisten wurden verletzt. Ex-Premierminister Benjamin Netanyahu rief die Demonstrierenden auf, die neue Regierung von Eisenkot zu Fall zu bringen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt, SRF News</div>
+  </div>
+</a><a class="card" href="#s-d5b4159d5b" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/6c77f42b-93d3-4a05-86a6-abcce20d3234_b24f7853.jpg?itok=bCQE4jpn&amp;v=1797711536" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">US believes Russia&#39;s GRU behind Serbia explosives factory blast</span><span class="de" lang="de">USA glauben, dass Russlands GRU hinter einer Explosion in einer serbischen Sprengstofffabrik steckt</span></h3>
+    <p class="clamp3"><span class="en">A New York Times report citing anonymous officials says US intelligence believes Russia&#39;s GRU caused the December 12 Pva Iskra blast in Serbia that killed 16.</span><span class="de" lang="de">Ein Bericht der New York Times, der sich auf anonyme Beamte stützt, besagt, dass der US-Geheimdienst glaubt, Russlands GRU habe die Explosion vom 12. Dezember in der Fabrik Pva Iskra in Serbien verursacht. Dabei starben 16 Menschen.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-4f322b5439" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1797702692_190811_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Robot technologies expected to help Belarus develop amid sanctions</span><span class="de" lang="de">Roboter-Technologien sollen Belarus trotz Sanktionen bei der Entwicklung helfen</span></h3>
+    <p class="clamp3"><span class="en">The president&#39;s address to the 7th Belarusian People&#39;s Congress claimed Belarus reached $100 billion GDP and $1,000 average wages in 2026, targets he stated were met.</span><span class="de" lang="de">In einer Ansprache an den 7. Belarussischen Volkskongress behauptete der Präsident, Belarus habe 2026 ein BIP von 100 Milliarden Dollar und einen durchschnittlichen Lohn von 1000 Dollar erreicht. Er gab an, diese Ziele seien erreicht worden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ee150db913" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000020_1797696395_190807_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus, Georgia discuss bilateral relations and multilateral cooperation</span><span class="de" lang="de">Belarus und Georgien besprechen bilaterale Beziehungen und multilaterale Zusammenarbeit</span></h3>
+    <p class="clamp3"><span class="en">Belarus and Georgia discussed their bilateral relations and coordination on multilateral platforms, with no specific outcomes reported.</span><span class="de" lang="de">Belarus und Georgien besprachen ihre bilateralen Beziehungen sowie die Abstimmung auf multilateralen Plattformen. Konkrete Ergebnisse wurden nicht gemeldet.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-34b671c985" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797680771_190799_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Panchenko comments on Belarus&#39;s role in large POW swap</span><span class="de" lang="de">Panchenko äussert sich zur Rolle von Belarus beim grossen Gefangenenaustausch</span></h3>
+    <p class="clamp3"><span class="en">Ukrainian journalist Diana Panchenko, in a BelTA video episode, shares her opinion on the role of Belarus and its head of state in a large POW exchange.</span><span class="de" lang="de">Die ukrainische Journalistin Diana Panchenko teilt in einer Videofolge von BelTA ihre Meinung zur Rolle von Belarus und seines Staatsoberhaupts bei einem grossen Gefangenenaustausch.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government, South China Morning Post Business.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:32 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-12-20.html">2026-12-20</a> · <a href="2026-12-19.html">2026-12-19</a> · <a href="2026-12-18.html">2026-12-18</a> · <a href="2026-12-17.html">2026-12-17</a> · <a href="2026-12-16.html">2026-12-16</a> · <a href="2026-12-15.html">2026-12-15</a> · <a href="2026-12-14.html">2026-12-14</a> · <a href="2026-12-13.html">2026-12-13</a> · <a href="2026-12-12.html">2026-12-12</a> · <a href="2026-12-11.html">2026-12-11</a> · <a href="2026-12-10.html">2026-12-10</a> · <a href="2026-12-09.html">2026-12-09</a> · <a href="2026-12-08.html">2026-12-08</a> · <a href="2026-12-07.html">2026-12-07</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-2640fbfb03" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">AI breakthroughs could threaten internet encryption, experts warn</span><span class="de" lang="de">KI-Durchbrüche könnten Internetverschlüsselung gefährden, warnen Experten</span></h2>
+    <img src="https://images.handelsblatt.com/KI0cl7Fc9ocw/cover/900/506/0/0/313/312/0.5/0.5/digital-generated-image-of-smartphone-display-with-a-key.-mobile-phone-security-key-concept.-interne.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Bitcoin lost about 30% of its value in recent weeks after US intelligence warned that AI could break some encryption. An ETH Zurich researcher says the concern is valid, but the threat is not yet real.</span><span class="de" lang="de">Bitcoin hat in den letzten Wochen rund 30 Prozent an Wert verloren, nachdem der US-Geheimdienst gewarnt hatte, dass KI einige Verschlüsselungen knacken könnte. Ein Forscher der ETH Zürich sagt, die Sorge sei berechtigt, die Bedrohung sei aber noch nicht real.</span></p>
+    
+    <ul class="en"><li>Encryption is the digital locking that protects online banking, chats and software updates.</li><li>According to SRF, the drop followed warnings from the NSA (the US National Security Agency, a spy agency) in early December.</li><li>The NSA reportedly said AI from Anthropic and OpenAI found weaknesses in encryption methods that could be exploited later.</li><li>Florian Tramèr, an AI and cybersecurity researcher at ETH Zurich, says these are so far rumours, but something seems to be behind them.</li><li>Several researchers have published their findings on the weaknesses. Nothing has been stolen yet, but the time to replace weak methods has shrunk.</li><li>Experts believe some encryption cannot be broken. There is no mathematical proof, so this remains a belief.</li><li>Tramèr thinks the AI-found methods are probably not usable yet. Hackers probably do not have them.</li><li>Bitcoin transactions are approved with digital signatures. If AI broke that, a thief could approve transfers from others&#39; wallets. Users cannot fix this alone; the whole network must agree on a change. If some people oppose it, Bitcoin could split into two currencies.</li></ul>
+    <ul class="de" lang="de"><li>Verschlüsselung ist das digitale Schloss, das Online-Banking, Chats und Software-Updates schützt.</li><li>Laut SRF folgte der Kurseinbruch auf Warnungen der NSA (der National Security Agency der USA, einem Geheimdienst) Anfang Dezember.</li><li>Die NSA soll gesagt haben, dass KI von Anthropic und OpenAI Schwachstellen in Verschlüsselungsmethoden gefunden habe, die später ausgenutzt werden könnten.</li><li>Florian Tramèr, KI- und Cybersecurity-Forscher an der ETH Zürich, sagt, dies seien bisher Gerüchte, doch scheine etwas dahinterzustecken.</li><li>Mehrere Forschende haben ihre Erkenntnisse zu den Schwachstellen veröffentlicht. Bisher wurde nichts gestohlen, doch die Zeit, schwache Methoden zu ersetzen, ist kürzer geworden.</li><li>Experten glauben, dass gewisse Verschlüsselungen nicht geknackt werden können. Es gibt keinen mathematischen Beweis, daher bleibt dies eine Annahme.</li><li>Tramèr hält es für wahrscheinlich, dass die von KI gefundenen Methoden noch nicht nutzbar sind. Hacker dürften sie nicht haben.</li><li>Bitcoin-Transaktionen werden mit digitalen Signaturen bestätigt. Würde KI dies brechen, könnte ein Dieb Überweisungen aus fremden Wallets genehmigen. Nutzer können dies nicht allein beheben; das ganze Netzwerk müsste einer Änderung zustimmen. Widersetzen sich einige, könnte sich Bitcoin in zwei Währungen aufspalten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Bitcoin holders face a possible risk, and online security may need major upgrades in the coming years.</span><span class="de" lang="de">Bitcoin-Halter sehen sich einem möglichen Risiko gegenüber, und die Online-Sicherheit könnte in den kommenden Jahren grössere Upgrades benötigen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/ki/ki-verschluesselung-in-gefahr-droht-dem-internet-der-enigma-moment/100277709.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/wirtschaft/warnung-um-kryptowaehrung-eth-professor-die-sorgen-um-den-bitcoin-sind-berechtigt" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-088508e3b8" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Federal Chancellery contacts prosecutors over US tariff dispute</span><span class="de" lang="de">Bundeskanzlei kontaktiert Bundesanwaltschaft im Zollstreit mit den USA</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/0e7169.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Swiss Federal Chancellery has contacted the Federal Prosecutor&#39;s Office over a possible breach of official secrecy. The case involves Seco chief Helene Budliger Artieda and Swiss talks on US tariffs.</span><span class="de" lang="de">Die Schweizer Bundeskanzlei hat die Bundesanwaltschaft wegen einer möglichen Verletzung des Amtsgeheimnisses kontaktiert. Der Fall betrifft Seco-Chefin Helene Budliger Artieda und die Schweizer Verhandlungen über US-Zölle.</span></p>
+    
+    <ul class="en"><li>The Federal Chancellery (the government&#39;s administrative office) contacted the Federal Prosecutor&#39;s Office (BA, Switzerland&#39;s top federal prosecutor).</li><li>The contact follows a report by the GPK-S, a parliamentary oversight committee of the Council of States, published on Wednesday.</li><li>The BA confirmed the contact to Keystone-SDA, a Swiss news agency. It said it is not currently dealing with the matter. It had earlier said it was not involved at all.</li><li>The committee asked the Federal Council (the seven-member Swiss government) this week to investigate leaks of confidential information.</li><li>The report gives a mixed verdict. Authorities saw the risks of US trade policy early in 2025, but took strategic steps without a formal Federal Council mandate.</li><li>The Economics Department (WBF) and Seco gave US authorities concrete Swiss proposals on 7 April 2025. The Federal Council had set no framework.</li><li>After the first negotiation round failed, from August 2025 authorities relied more on private business. Seco relied almost only on individual entrepreneurs.</li><li>Private people gained access to non-public information on the Swiss offer and partly took on state powers. Conflicts of interest were not checked. The Federal Council only tasked the WBF with continuing talks, without rules on how business should be involved.</li></ul>
+    <ul class="de" lang="de"><li>Die Bundeskanzlei (die Verwaltungsstelle der Regierung) hat die Bundesanwaltschaft (BA, die oberste Strafverfolgungsbehörde des Bundes) kontaktiert.</li><li>Der Kontakt erfolgt nach einem Bericht der GPK-S, der parlamentarischen Aufsichtskommission des Ständerats, der am Mittwoch veröffentlicht wurde.</li><li>Die BA bestätigte den Kontakt gegenüber der Keystone-SDA. Sie sagte, sie befasse sich derzeit nicht mit der Angelegenheit. Zuvor hatte sie erklärt, überhaupt nicht involviert zu sein.</li><li>Die Kommission hat diese Woche den Bundesrat (die siebenköpfige Schweizer Regierung) aufgefordert, Lecks vertraulicher Informationen zu untersuchen.</li><li>Der Bericht fällt gemischt aus. Die Behörden erkannten die Risiken der US-Handelspolitik früh im Jahr 2025, ergriffen aber strategische Schritte ohne formellen Auftrag des Bundesrates.</li><li>Das Wirtschaftsdepartement (WBF) und das Seco überreichten den US-Behörden am 7. April 2025 konkrete Schweizer Vorschläge. Der Bundesrat hatte keinen Rahmen festgelegt.</li><li>Nach dem Scheitern der ersten Verhandlungsrunde stützten sich die Behörden ab August 2025 stärker auf die Privatwirtschaft. Das Seco stützte sich fast ausschliesslich auf einzelne Unternehmer.</li><li>Private Personen erhielten Zugang zu nicht öffentlichen Informationen über das Schweizer Angebot und übernahmen teilweise staatliche Befugnisse. Interessenkonflikte wurden nicht geprüft. Der Bundesrat beauftragte das WBF lediglich mit der Fortführung der Gespräche, ohne Regeln, wie die Wirtschaft einbezogen werden soll.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It raises questions about how Switzerland ran its US tariff talks and who controlled them.</span><span class="de" lang="de">Es wirft Fragen auf, wie die Schweiz ihre Zollgespräche mit den USA geführt hat und wer sie kontrollierte.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/amtsgeheimnisverletzung-bundeskanzlei-kontaktiert-bundesanwaltschaft-wegen-us-zollstreit" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9e5ca45067" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Ukrainians attack Russian drone base; Romania downs drone</span><span class="de" lang="de">Ukrainer greifen russische Drohnenbasis an; Rumänien schiesst Drohne ab</span></h2>
+    <img src="https://images.handelsblatt.com/PYG3pXeZAmS1/cover/900/506/0/0/112/112/0.5/0.5/archiv-17.10.2022-ukraine-kiew-kampfdrohne-vermutlich-vom-typ-shahed-136-schahed-136-iranisch.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukraine&#39;s security service says a 66-year-old Russian planted the car bomb that killed four people in central Kyiv. He allegedly acted on orders from Russian intelligence and then fled abroad.</span><span class="de" lang="de">Der ukrainische Sicherheitsdienst SBU sagt, ein 66-jähriger Russe habe die Autobombe gelegt, die vier Menschen im Zentrum von Kiew tötete. Er soll auf Befehl des russischen Geheimdienstes gehandelt haben und danach ins Ausland geflohen sein.</span></p>
+    
+    <ul class="en"><li>The SBU (Ukraine&#39;s security service) named the suspect on Saturday, about a week after the blast.</li><li>The bomb exploded on 11 December in central Kyiv. It killed a general and three other people.</li><li>The SBU says one of the dead was a driver recruited by Russian intelligence.</li><li>According to the SBU, the suspect registered a car in his name in Ukraine. On his Russian handler&#39;s orders, he later brought it to Kyiv with a bomb inside.</li><li>Russian intelligence tracked the car and set off the bomb from a distance. Ukrainian officers were lured into the car with a false invitation to a nonexistent arms industry forum.</li><li>The suspect had already crossed from Ukraine into Poland before the explosion. He then fled via Poland to Belarus.</li><li>He is charged with terrorism resulting in death. These claims come from the SBU, and the article does not show independent checks.</li><li>The Handelsblatt headline also mentions a Ukrainian drone attack on a drone base in Russia. The text provided does not cover this.</li></ul>
+    <ul class="de" lang="de"><li>Der SBU (der ukrainische Sicherheitsdienst) nannte den Verdächtigen am Samstag, rund eine Woche nach der Explosion.</li><li>Die Bombe explodierte am 11. Dezember im Zentrum von Kiew. Sie tötete einen General und drei weitere Personen.</li><li>Laut dem SBU war eines der Todesopfer ein vom russischen Geheimdienst angeworbener Fahrer.</li><li>Dem SBU zufolge hat der Verdächtige in der Ukraine ein Auto auf seinen Namen registriert. Auf Anweisung seines russischen Führungsoffiziers brachte er es später mit einer Bombe im Innern nach Kiew.</li><li>Der russische Geheimdienst verfolgte das Auto und zündete die Bombe aus der Distanz. Ukrainische Offiziere wurden mit einer falschen Einladung zu einem angeblichen Rüstungsforum in das Auto gelockt.</li><li>Der Verdächtige hatte die Ukraine bereits vor der Explosion über die Grenze nach Polen verlassen. Danach floh er über Polen nach Belarus.</li><li>Ihm wird Terrorismus mit Todesfolge vorgeworfen. Diese Angaben stammen vom SBU, der Artikel zeigt keine unabhängigen Überprüfungen.</li><li>Die Handelsblatt-Schlagzeile erwähnt auch einen ukrainischen Drohnenangriff auf eine Drohnenbasis in Russland. Der vorliegende Text behandelt dies nicht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows Russian intelligence can recruit people to carry out deadly attacks inside Ukraine&#39;s capital.</span><span class="de" lang="de">Es zeigt, dass der russische Geheimdienst Menschen anwerben kann, um in der ukrainischen Hauptstadt tödliche Anschläge zu verüben.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/ukraine-ukrainer-greifen-russischen-drohnen-stuetzpunkt-an/27982126.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/europe/article/3378728/romania-accuses-russia-over-black-sea-drone-attacks-3-ships" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3ff7a23012" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Dobrindt draws criticism over AfD ban caution; AfD eases checks</span><span class="de" lang="de">Dobrindt erntet Kritik für Zurückhaltung bei AfD-Verbot; AfD lockert Prüfungen</span></h2>
+    <img src="https://images.handelsblatt.com/9pTG-quBCJIB/cover/900/506/0/0/121/231/0.5/0.5/german-interior-minister-alexander-dobrindt-gives-a-statement-on-real-estate-protection-in-berlin-g.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Twelve German states voted to set up a federal-state working group to study a possible ban on the AfD party. Interior minister Alexander Dobrindt doubts the plan, while the SPD wants it carried out.</span><span class="de" lang="de">Zwölf deutsche Länder stimmten für die Einrichtung einer Bund-Länder-Arbeitsgruppe, die ein mögliches AfD-Verbot prüfen soll. Innenminister Alexander Dobrindt zweifelt am Vorhaben, während die SPD es umgesetzt sehen will.</span></p>
+    
+    <ul class="en"><li>On Friday, 12 of Germany&#39;s 16 states in the Bundesrat (the upper house, made up of state governments) backed a federal-state working group.</li><li>The group would examine by 1 November 2027 whether an AfD ban application to the Federal Constitutional Court (Germany&#39;s top court) would have a chance of success.</li><li>Bavaria and Saxony-Anhalt voted against. Hesse and Saxony abstained.</li><li>Interior minister Alexander Dobrindt (CSU) opposes this group. He fears an AfD representative from Saxony-Anhalt&#39;s state government would gain access to intelligence information.</li><li>Dobrindt proposes an independent panel of six judges instead. It would assess whether individual parties are loyal to the constitution.</li><li>The CDU/CSU parliamentary group backs Dobrindt. Alexander Throm (CDU) says the states&#39; proposal is not thought through and could look politically motivated.</li><li>The SPD (the coalition partner) insists on carrying out the Bundesrat decision. Sebastian Fiedler says only the how is open, not whether. Bremen&#39;s mayor Andreas Bovenschulte says he will not accept a politically motivated delay.</li><li>Baden-Württemberg&#39;s premier Cem Özdemir (Greens) calls for compromise. He shares Dobrindt&#39;s concern about secret information, but says this can be solved organisationally.</li></ul>
+    <ul class="de" lang="de"><li>Am Freitag unterstützten 12 der 16 deutschen Länder im Bundesrat (der Länderkammer, in der die Landesregierungen vertreten sind) eine Bund-Länder-Arbeitsgruppe.</li><li>Die Gruppe würde bis 1. November 2027 prüfen, ob ein Antrag auf AfD-Verbot beim Bundesverfassungsgericht (dem obersten Gericht Deutschlands) Aussicht auf Erfolg hätte.</li><li>Bayern und Sachsen-Anhalt stimmten dagegen. Hessen und Sachsen enthielten sich.</li><li>Innenminister Alexander Dobrindt (CSU) lehnt diese Arbeitsgruppe ab. Er befürchtet, dass ein AfD-Vertreter aus der Landesregierung Sachsen-Anhalts Zugang zu Geheimdienstinformationen erhalten würde.</li><li>Dobrindt schlägt stattdessen ein unabhängiges Gremium aus sechs Richtern vor. Es würde beurteilen, ob einzelne Parteien verfassungstreu sind.</li><li>Die CDU/CSU-Bundestagsfraktion unterstützt Dobrindt. Alexander Throm (CDU) sagt, der Vorschlag der Länder sei nicht durchdacht und könnte politisch motiviert wirken.</li><li>Die SPD (der Koalitionspartner) besteht darauf, den Bundesratsbeschluss umzusetzen. Sebastian Fiedler sagt, nur das Wie sei offen, nicht das Ob. Der Bremer Bürgermeister Andreas Bovenschulte erklärt, er werde keine politisch motivierte Verzögerung akzeptieren.</li><li>Baden-Württembergs Ministerpräsident Cem Özdemir (Grüne) ruft zum Kompromiss auf. Er teilt Dobrindts Sorge um geheime Informationen, sagt aber, diese lasse sich organisatorisch lösen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcome decides whether Germany moves toward a formal check on banning the AfD.</span><span class="de" lang="de">Das Ergebnis entscheidet, ob Deutschland in Richtung einer formellen Prüfung eines AfD-Verbots geht.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/afd-verbot-dobrindt-bremst-siegmund-schafft-in-sachsen-anhalt-fakten/100279152.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/afd-verbotsverfahren-afd-verbotspruefung-spd-erwartet-unterstuetzung-von-dobrindt/100279207.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a25718f5e9" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Berlin police detain Gefährder ahead of Christmas markets, ten years after attack</span><span class="de" lang="de">Berliner Polizei nimmt Gefährder vor Weihnachtsmärkten fest, zehn Jahre nach Anschlag</span></h2>
+    <img src="https://images.handelsblatt.com/8TDb4uomrehE/cover/900/506/0/0/313/312/0.5/0.5/people-walk-at-the-christmas-market-in-maastricht-netherlands-december-18-2026.-reuters-piroschka.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Police arrested a 23-year-old German Islamist overnight in Berlin. He is a &#39;Gefährder&#39; (a person police see as a serious threat). The arrest came on the 10th anniversary of the Christmas market attack.</span><span class="de" lang="de">Die Polizei hat in der Nacht in Berlin einen 23-jährigen deutschen Islamisten festgenommen. Er gilt als «Gefährder» (eine Person, die die Polizei als ernsthafte Bedrohung einstuft). Die Festnahme erfolgte am zehnten Jahrestag des Anschlags auf den Weihnachtsmarkt.</span></p>
+    
+    <ul class="en"><li>Police confirmed he broke conditions set on him. They did not say what the conditions were.</li><li>Zeit reports the conditions followed an attack near the Christopher Street Day (CSD, a Pride parade). They include a ban on entering Christmas markets.</li><li>Zeit says he visited Christmas markets anyway, in Wolfsburg and Berlin-Spandau. Another Handelsblatt article names Dortmund instead of Wolfsburg.</li><li>Zeit says he may have been scouting the markets. It says authorities wanted to stop him becoming a danger around Christmas. Police did not confirm this.</li><li>He was arrested in Reinickendorf. A judge had to confirm &#39;Unterbindungsgewahrsam&#39; (preventive detention) the same day. It can last up to seven days.</li><li>Berlin has three Gefährder under Christmas market bans. They also wear electronic ankle tags, according to the report.</li><li>On 19 December 2016, an Islamist attacker hijacked a truck and drove it into a crowd at Breitscheidplatz. Twelve people died at once. A 13th died in 2021.</li><li>At the memorial, President Frank-Walter Steinmeier and Mayor Kai Wegner spoke. Victims&#39; group VoT Germany said the memorial is fading. It wants a national memorial for terror victims.</li></ul>
+    <ul class="de" lang="de"><li>Die Polizei bestätigte, dass er gegen ihm auferlegte Auflagen verstossen hat. Welche Auflagen dies waren, teilte sie nicht mit.</li><li>Die Zeit berichtet, die Auflagen stünden im Zusammenhang mit einem Anschlag in der Nähe des Christopher Street Day (CSD, einer Pride-Parade). Sie umfassen ein Verbot, Weihnachtsmärkte zu betreten.</li><li>Laut der Zeit besuchte er trotzdem Weihnachtsmärkte in Wolfsburg und Berlin-Spandau. Ein anderer Handelsblatt-Artikel nennt statt Wolfsburg Dortmund.</li><li>Die Zeit schreibt, er könnte die Märkte ausgekundschaftet haben. Die Behörden hätten verhindern wollen, dass er rund um Weihnachten zur Gefahr wird. Die Polizei hat dies nicht bestätigt.</li><li>Er wurde in Reinickendorf festgenommen. Ein Richter musste noch am selben Tag den «Unterbindungsgewahrsam» (Präventivhaft) bestätigen. Dieser kann bis zu sieben Tage dauern.</li><li>Berlin hat drei Gefährder, die Weihnachtsmarktverbote haben. Laut dem Bericht tragen sie zudem elektronische Fussfesseln.</li><li>Am 19. Dezember 2016 kaperte ein islamistischer Attentäter einen Lastwagen und fuhr damit in eine Menschenmenge auf dem Breitscheidplatz. Zwölf Menschen starben sofort. Ein 13. Opfer starb 2021.</li><li>Bei der Gedenkfeier sprachen Bundespräsident Frank-Walter Steinmeier und Bürgermeister Kai Wegner. Die Opferorganisation VoT Germany sagte, das Mahnmal verblasse. Sie fordert ein nationales Mahnmal für Terroropfer.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how Berlin is handling known Islamist threats around Christmas markets.</span><span class="de" lang="de">Es zeigt, wie Berlin mit bekannten islamistischen Bedrohungen rund um die Weihnachtsmärkte umgeht.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/sicherheit-ermittler-nehmen-gefaehrder-aus-sorge-vor-anschlag-fest/100279158.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/anschlag-am-breitscheidplatz-zehn-jahre-nach-terroranschlag-berlin-gedenkt-der-opfer/100279155.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d669c9496f" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">US imposes further sanctions on Iran trade amid ongoing war</span><span class="de" lang="de">USA verhängen weitere Sanktionen gegen Iran-Handel inmitten laufenden Krieges</span></h2>
+    <img src="https://images.handelsblatt.com/3gH4Sj7m-pE8/cover/900/506/1556/89/0/1465/0.5/0.5/us-secretary-of-commerce-howard-lutnick-l-listens-as-us-secretary-of-state-marco-rubio-speaks-duri.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">This live blog covers several Middle East developments. The US added new trade sanctions on Iran, and Israel tightened security in the West Bank.</span><span class="de" lang="de">Dieser Live-Ticker berichtet über mehrere Entwicklungen im Nahen Osten. Die USA haben neue Handelssanktionen gegen den Iran verhängt, und Israel hat die Sicherheit im Westjordanland verschärft.</span></p>
+    
+    <ul class="en"><li>The US imposed more sanctions on trade with Iran (penalties that block business). Targets include firms in India, Pakistan and Turkey.</li><li>The US also sanctioned eight more entities and one person for Iranian oil and petrochemical trade. The aim is to cut Iran&#39;s income from this trade.</li><li>Yemen&#39;s Huthi rebels say airstrikes on Sanaa killed seven people on Saturday. They blame Saudi Arabia, which did not comment. Huthi-run media say fuel trucks were hit.</li><li>Israel sent more troops to the West Bank, after a tip about a planned attack on Israeli civilians. Several Palestinian towns were sealed off.</li><li>The Hamas-run health ministry says at least 39 Palestinians died in Gaza since the new Israeli government under Prime Minister Gadi Eisenkot took office.</li><li>The New York Times reports the US notified Congress of arms sales worth almost $7 billion to Israel. Senate Democrat Jeanne Shaheen called the decision premature.</li><li>Israel and Germany signed a multibillion deal for precision missiles for the German army. The amount was not given. Elbit and Diehl Defense are involved.</li><li>Israel&#39;s parliament repealed a media law passed under Benjamin Netanyahu. Courts had frozen it, and the planned regulator was never set up.</li></ul>
+    <ul class="de" lang="de"><li>Die USA haben weitere Sanktionen für den Handel mit dem Iran verhängt (Strafmassnahmen, die Geschäfte blockieren). Betroffen sind Firmen in Indien, Pakistan und der Türkei.</li><li>Die USA sanktionierten zudem acht weitere Einheiten und eine Person wegen des iranischen Erdöl- und Petrochemiehandels. Ziel ist es, die Einnahmen des Iran aus diesem Handel zu senken.</li><li>Die jemenitischen Huthi-Rebellen sagen, Luftangriffe auf Sanaa hätten am Samstag sieben Menschen getötet. Sie machen Saudi-Arabien verantwortlich, das sich nicht äusserte. Von den Huthi kontrollierte Medien berichten, dass Tanklastwagen getroffen wurden.</li><li>Israel hat im Westjordanland weitere Truppen stationiert, nachdem ein Hinweis auf einen geplanten Angriff auf israelische Zivilisten eingegangen war. Mehrere palästinensische Ortschaften wurden abgeriegelt.</li><li>Das von der Hamas kontrollierte Gesundheitsministerium meldet, dass seit dem Amtsantritt der neuen israelischen Regierung unter Ministerpräsident Gadi Eisenkot mindestens 39 Palästinenser im Gazastreifen gestorben sind.</li><li>Die New York Times berichtet, die USA hätten den Kongress über Waffenverkäufe im Wert von fast 7 Milliarden Dollar an Israel informiert. Die demokratische Senatorin Jeanne Shaheen nannte die Entscheidung voreilig.</li><li>Israel und Deutschland haben einen Milliardenvertrag für Präzisionsraketen für die Bundeswehr unterzeichnet. Der Betrag wurde nicht genannt. Beteiligt sind Elbit und Diehl Defense.</li><li>Das israelische Parlament hat ein Mediengesetz aufgehoben, das unter Benjamin Netanyahu verabschiedet worden war. Gerichte hatten es ausgesetzt, und die geplante Aufsichtsbehörde wurde nie eingerichtet.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/iran-krieg-usa-verhaengen-weitere-sanktionen-gegen-iran-handel/100136895.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-46ffe03ce1" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">KNDS keeps IPO plans despite KfW stake entry</span><span class="de" lang="de">KNDS hält trotz Einstieg der KfW an Börsenplänen fest</span></h2>
+    <img src="https://images.handelsblatt.com/TMj7Z3YNi75H/cover/900/506/0/0/314/313/0.5/0.5/files-employees-work-at-8x8-wheeled-armoured-personnel-carrier-boxer-during-the-opening-of-a-new-p.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Defence group KNDS, which is German-French, still plans to list on the stock market. German family owners agreed to sell their half of the company to the German state.</span><span class="de" lang="de">Der Rüstungskonzern KNDS, der deutsch-französisch ist, plant weiterhin den Gang an die Börse. Die deutschen Familieneigentümer haben sich darauf geeinigt, ihre Hälfte des Unternehmens an den deutschen Staat zu verkaufen.</span></p>
+    
+    <ul class="en"><li>KNDS makes the Leopard 2 tank and the Boxer armoured vehicle. Its chairman, Tom Enders, said the listing (an IPO, or initial public offering) will happen when markets and owners agree.</li><li>On Friday, the German family owners signed a deal to sell their 50% stake to KfW, the German state development bank. Its value was described as billions.</li><li>France already owns the other 50%. Germany and France agreed governance rules in June, designed to protect management&#39;s independence before a listing.</li><li>The plan was to sell 20% on the stock market in summer. Falling valuations for defence firms derailed it.</li><li>As a result, Germany took 50% instead of the planned 40%. KNDS management under Jean-Paul Alary says the listing is only postponed.</li></ul>
+    <ul class="de" lang="de"><li>KNDS stellt den Kampfpanzer Leopard 2 und das Schützenpanzerfahrzeug Boxer her. Der Vorsitzende Tom Enders sagte, der Börsengang (ein IPO, also ein Initial Public Offering) finde statt, wenn Märkte und Eigentümer zustimmen.</li><li>Am Freitag unterzeichneten die deutschen Familieneigentümer eine Vereinbarung, ihre 50-Prozent-Beteiligung an die KfW, die staatliche deutsche Förderbank, zu verkaufen. Der Wert wurde als Milliardenbetrag beschrieben.</li><li>Frankreich besitzt bereits die anderen 50 Prozent. Deutschland und Frankreich haben im Juni Regeln zur Unternehmensführung vereinbart, die die Unabhängigkeit des Managements vor einem Börsengang schützen sollen.</li><li>Geplant war, im Sommer 20 Prozent an der Börse zu verkaufen. Sinkende Bewertungen von Rüstungsfirmen haben dies vereitelt.</li><li>Deshalb übernahm Deutschland 50 Prozent statt der geplanten 40 Prozent. Die Geschäftsleitung unter Jean-Paul Alary sagt, der Börsengang sei nur verschoben.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Germany now holds half of a major arms maker, so the state has a large stake in defence.</span><span class="de" lang="de">Deutschland hält nun die Hälfte eines grossen Rüstungsherstellers, der Staat hat damit einen grossen Anteil an der Rüstungsindustrie.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/unternehmen/industrie/verteidigung-knds-plant-auch-nach-einstieg-des-bundes-seinen-boersengang/100279145.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-20b8276e12" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Bundesrat approves tax laws effective January 2027, with tightening and relief</span><span class="de" lang="de">Bundesrat genehmigt Steuergesetze ab Januar 2027 mit Verschärfungen und Entlastungen</span></h2>
+    <img src="https://images.handelsblatt.com/h4suKUkopG0Y/cover/900/506/0/0/0/0/0.5/0.5/xxx.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Germany&#39;s Bundesrat (the upper house of parliament, made up of state governments) approved several tax laws just before Christmas. The laws are due to apply from January.</span><span class="de" lang="de">Deutschlands Bundesrat (die Länderkammer des Parlaments, gebildet aus den Landesregierungen) hat kurz vor Weihnachten mehrere Steuergesetze genehmigt. Die Gesetze sollen ab Januar gelten.</span></p>
+    
+    <ul class="en"><li>The preview does not list the laws or their details.</li><li>The preview says the laws include some tougher rules.</li><li>It also says the laws include some tax benefits.</li><li>The headline says the changes apply to tax year 2027.</li></ul>
+    <ul class="de" lang="de"><li>Die Vorschau nennt die Gesetze und ihre Details nicht.</li><li>Laut der Vorschau enthalten die Gesetze einige strengere Regeln.</li><li>Ausserdem enthalten die Gesetze laut der Vorschau einige steuerliche Vergünstigungen.</li><li>Der Titel besagt, dass die Änderungen für das Steuerjahr 2027 gelten.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/finanzen/steuern-recht/steuern/steuern-diese-neuen-steuerregeln-sollten-sie-jetzt-kennen/100267240.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7a8fb4a477" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Anthropic restricts Claude&#39;s use in AI training research</span><span class="de" lang="de">Anthropic beschränkt die Nutzung von Claude in der KI-Trainingsforschung</span></h2>
+    <img src="https://images.handelsblatt.com/H0Co9M-n8zeh/cover/900/506/0/0/169/249/0.5/0.5/file-photo-anthropic-logo-in-this-illustration-taken-on-november-18-2026.-reuters-dado-ruvic-illus.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">AI company Anthropic is restricting how its Claude AI model can be used for AI research. Claude will now refuse requests about pretraining, a key early stage of building AI language models.</span><span class="de" lang="de">Das KI-Unternehmen Anthropic schränkt ein, wie sein KI-Modell Claude für die KI-Forschung genutzt werden kann. Claude wird nun Anfragen zum Pretraining ablehnen, einer zentralen frühen Phase beim Aufbau von KI-Sprachmodellen.</span></p>
+    
+    <ul class="en"><li>Anthropic announced the change on Friday, local time. It says its next Opus model will be blocked from pretraining research.</li><li>Pretraining is the first phase of building large language models (LLMs), the AI systems behind chatbots.</li><li>Claude will refuse requests on training data, tokenizers (tools that split text into units), model architectures (model designs), optimizers (methods that tune learning) and scaling at all model sizes.</li><li>Anthropic also plans to slow down improvements to its public models in this research area.</li><li>The stated goal is to stop new models from far surpassing Claude Opus 5.5 in this field.</li><li>Anthropic says the aim is to prevent AI from advancing too fast and becoming hard to control.</li><li>Only one source, Handelsblatt, covers this story.</li></ul>
+    <ul class="de" lang="de"><li>Anthropic gab die Änderung am Freitag (Ortszeit) bekannt. Das nächste Opus-Modell werde von der Pretraining-Forschung ausgeschlossen.</li><li>Pretraining ist die erste Phase beim Bau grosser Sprachmodelle (LLMs), der KI-Systeme hinter Chatbots.</li><li>Claude lehnt Anfragen zu Trainingsdaten, Tokenizern (Werkzeuge, die Text in Einheiten zerlegen), Modellarchitekturen (Modellentwürfe), Optimierern (Methoden zur Anpassung des Lernens) und Skalierung bei allen Modellgrössen ab.</li><li>Anthropic plant zudem, die Verbesserungen seiner öffentlichen Modelle in diesem Forschungsbereich zu verlangsamen.</li><li>Das erklärte Ziel ist, zu verhindern, dass neue Modelle in diesem Bereich Claude Opus 5.5 weit übertreffen.</li><li>Anthropic sagt, das Ziel sei, zu verhindern, dass sich KI zu schnell entwickelt und schwer zu kontrollieren wird.</li><li>Nur eine Quelle, das Handelsblatt, berichtet über diese Meldung.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows an AI lab limiting how its own model helps build future AI models.</span><span class="de" lang="de">Es zeigt ein KI-Labor, das einschränkt, wie sein eigenes Modell beim Bau künftiger KI-Modelle helfen darf.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/technik/ki/ki-anthropic-schraenkt-ki-forschung-mit-sprachmodell-claude-ein/100279133.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f9064f9e5a" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Bilaterals III: What is the price of access to Europe?</span><span class="de" lang="de">Bilaterale III: Was kostet der Zugang zu Europa?</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-18.03.35.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A podcast discusses Bilaterals III, a new package of agreements between Switzerland and the EU. A Zurich law professor says the deal would secure market access but would also limit Swiss democracy.</span><span class="de" lang="de">Ein Podcast thematisiert die Bilateralen III, ein neues Vertragspaket zwischen der Schweiz und der EU. Ein Zürcher Rechtsprofessor sagt, der Vertrag würde den Marktzugang sichern, aber auch die Schweizer Demokratie einschränken.</span></p>
+    
+    <ul class="en"><li>Bilaterals III is a new package of agreements between Switzerland and the EU (European Union).</li><li>Zurich law professor Andreas Glaser, an expert in state, administrative and European law, speaks on the podcast &#39;Was sagt Justizia&#39;.</li><li>Glaser says a yes vote would likely secure Swiss access to the European market over the long term.</li><li>He warns it would not be a paradise: Swiss firms must also accept future EU rules they dislike.</li><li>Under dynamic legal adoption, Switzerland would take over future EU law as it changes.</li><li>Glaser says direct democracy could be limited, and the referendum (a public vote) could become ineffective.</li><li>The package does not close a gap: Swiss firms can hire foreign workers and pay them less than Swiss staff, Glaser says.</li><li>The podcast blurb says both opponents and supporters warn that a wrong vote could mean the end of Switzerland. It gives no vote date.</li></ul>
+    <ul class="de" lang="de"><li>Die Bilateralen III sind ein neues Vertragspaket zwischen der Schweiz und der EU (Europäische Union).</li><li>Der Zürcher Rechtsprofessor Andreas Glaser, ein Experte für Staats-, Verwaltungs- und Europarecht, spricht im Podcast «Was sagt Justizia».</li><li>Glaser sagt, ein Ja würde den Schweizer Zugang zum europäischen Markt langfristig wohl sichern.</li><li>Er warnt, es sei kein Paradies: Auch Schweizer Firmen müssten künftige EU-Regeln akzeptieren, die ihnen missfallen.</li><li>Bei der dynamischen Rechtsübernahme würde die Schweiz künftiges EU-Recht übernehmen, wenn es sich ändert.</li><li>Glaser sagt, die direkte Demokratie könnte eingeschränkt werden, und das Referendum (eine Volksabstimmung) könnte wirkungslos werden.</li><li>Das Paket schliesst keine Lücke: Schweizer Firmen können ausländische Arbeitskräfte anstellen und sie schlechter bezahlen als Schweizer Personal, so Glaser.</li><li>Der Podcast-Anreisser warnt, sowohl Gegner als auch Befürworter sagten, ein falscher Entscheid könnte das Ende der Schweiz bedeuten. Ein Abstimmungstermin wird nicht genannt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The vote would shape how far Swiss law follows EU law and how much voters can decide.</span><span class="de" lang="de">Die Abstimmung würde bestimmen, wie weit das Schweizer Recht dem EU-Recht folgt und wie viel die Stimmbevölkerung entscheiden kann.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/bilaterale-iii-was-ist-der-preis-fuer-den-zugang-zu-europa/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9edd5400f6" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Tech firms draw top AI talent to Zurich, pushing rents up</span><span class="de" lang="de">Tech-Firmen locken Top-KI-Talente nach Zürich und treiben die Mieten hoch</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-18-um-20.25.53.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">In an opinion column, architect Pierre de Meuron says Zurich&#39;s growth in AI jobs is worsening its housing shortage. He proposes turning empty office buildings into homes.</span><span class="de" lang="de">In einer Meinungskolumne sagt der Architekt Pierre de Meuron, das Wachstum bei KI-Jobs in Zürich verschärfe die Wohnungsknappheit. Er schlägt vor, leerstehende Bürogebäude in Wohnungen umzuwandeln.</span></p>
+    
+    <ul class="en"><li>Pierre de Meuron, with partner Jacques Herzog, designed Hamburg&#39;s Elbphilharmonie and the &#39;Jenga tower&#39; at 56 Leonard Street in Manhattan.</li><li>His Alba building in Basel has stood mostly empty three years after completion, as no firms rent whole floors.</li><li>His proposal is a &#39;dormitorium&#39;, a mix of flat and hotel with shared kitchens.</li><li>Zurich has over 545,000 jobs but just under 240,000 homes. Each new firm widens that gap.</li><li>Google employs about 5,000 people in Zurich from 85 countries. Anthropic rents space for about 150 people, and OpenAI opened an office in 2024.</li><li>Anthropic offers Zurich researchers yearly salaries of CHF 280,000 to 680,000. Many come from abroad and stay only a few years.</li><li>Several large offices stand empty. Google rented two buildings, including Müllerstrasse 16/20 in district 4 (about 15,000 square metres), but never moved in.</li><li>Converting offices is hard due to zoning rules, noise limits, slow permits, building depth and fire safety. The column urges owners to accept lower returns and asks the city and canton to require housing from companies.</li></ul>
+    <ul class="de" lang="de"><li>Pierre de Meuron entwarf zusammen mit seinem Partner Jacques Herzog die Elbphilharmonie in Hamburg und den «Jenga-Turm» an der 56 Leonard Street in Manhattan.</li><li>Sein Gebäude Alba in Basel steht drei Jahre nach der Fertigstellung weitgehend leer, da keine Firma ganze Stockwerke mieten will.</li><li>Sein Vorschlag ist ein «Dormitorium», eine Mischung aus Wohnung und Hotel mit gemeinsamen Küchen.</li><li>Zürich hat über 545&#39;000 Arbeitsplätze, aber knapp 240&#39;000 Wohnungen. Jede neue Firma vergrössert diese Lücke.</li><li>Google beschäftigt in Zürich rund 5&#39;000 Menschen aus 85 Ländern. Anthropic mietet Platz für etwa 150 Personen, und OpenAI eröffnete 2024 ein Büro.</li><li>Anthropic bietet Zürcher Forschenden Jahreslöhne von CHF 280&#39;000 bis 680&#39;000. Viele kommen aus dem Ausland und bleiben nur wenige Jahre.</li><li>Mehrere grosse Büros stehen leer. Google hat zwei Gebäude gemietet, darunter die Müllerstrasse 16/20 im Kreis 4 (rund 15&#39;000 Quadratmeter), ist aber nie eingezogen.</li><li>Der Umbau von Büros ist schwierig wegen Zonenvorschriften, Lärmgrenzen, langsamen Bewilligungen, Gebäudetiefe und Brandschutz. Die Kolumne fordert Eigentümer auf, tiefere Renditen zu akzeptieren, und verlangt, dass Stadt und Kanton von Firmen Wohnraum verlangen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Rising demand for flats from AI firms adds pressure on Zurich&#39;s already tight housing market.</span><span class="de" lang="de">Die steigende Nachfrage nach Wohnungen durch KI-Firmen erhöht den Druck auf den ohnehin angespannten Zürcher Wohnungsmarkt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/19/fuer-googler-ist-zuerich-das-paradies-auf-erden/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7df3152219" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Roland Weber: &#39;I lost a lot of money with stocks&#39;</span><span class="de" lang="de">Roland Weber: «Ich habe mit Aktien viel Geld verloren»</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-07.21.12.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Entrepreneur and author Roland Weber says he lost a lot of money on shares. He says his book &#39;Waldmeyer Finance&#39; changed how he invests.</span><span class="de" lang="de">Unternehmer und Autor Roland Weber sagt, er habe mit Aktien viel Geld verloren. Sein Buch «Waldmeyer Finance» habe verändert, wie er investiert.</span></p>
+    
+    <ul class="en"><li>Weber says he made costly bets in Japan as a young man, and later lost money on single company shares.</li><li>He says his book &#39;Waldmeyer Finance&#39; opened his eyes to better investing.</li><li>He now favours Far East ETFs (exchange-traded funds, baskets of many shares) and holds less in Europe.</li><li>He says he sold his last Nestlé shares, the Swiss food company.</li><li>Only a short teaser was readable, so the full interview details are not known.</li></ul>
+    <ul class="de" lang="de"><li>Weber sagt, er habe als junger Mann in Japan teure Wetten eingegangen und später mit Einzelaktien Geld verloren.</li><li>Sein Buch «Waldmeyer Finance» habe ihm die Augen für besseres Investieren geöffnet.</li><li>Er bevorzugt heute Fernost-ETFs (börsengehandelte Indexfonds, Körbe aus vielen Aktien) und hält weniger in Europa.</li><li>Er sagt, er habe seine letzten Nestlé-Aktien verkauft, die des Schweizer Lebensmittelkonzerns.</li><li>Nur ein kurzer Anriss war lesbar, daher sind die Details des vollständigen Interviews nicht bekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/videos/ich-habe-viel-verloren-mit-aktien/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-31ebf7618b" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Zurich University Hospital accused of wasting money on consultants</span><span class="de" lang="de">Universitätsspital Zürich unter Verdacht: Vorwurf der Verschwendung bei Beratern</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-19-um-08.15.50-1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The spokesman of Zurich&#39;s university hospital (USZ) has left. Two more media staff have reportedly left too. A Swiss business news site criticises how the hospital spends on outside consultants.</span><span class="de" lang="de">Der Sprecher des Universitätsspitals Zürich (USZ) hat das Spital verlassen. Angeblich haben auch zwei weitere Mitarbeitende der Medienstelle gekündigt. Ein Schweizer Wirtschaftsportal kritisiert, wie das Spital für externe Berater Geld ausgibt.</span></p>
+    
+    <ul class="en"><li>The USZ says the spokesman left by mutual agreement. The reason was different views on how the media work should be run.</li><li>He worked under an outside PR firm, Dynamics. The article says its partner charges rates close to CHF 1,000 an hour.</li><li>The hospital pays the firm a flat fee, not by the hour. The article says this brings the firm and its partner hundreds of thousands of francs.</li><li>The partner is a former senior figure at Credit Suisse, a major Swiss bank. She did not answer questions.</li><li>The head of external communications left months ago. The article says the post should already have been filled.</li><li>The article says the USZ also gives large jobs to outside advisers and lawyers, even though it has in-house staff.</li><li>The article links this to a crisis over heart patients: it says 70 died needlessly. Surgeons publicly dispute how much a central implant was to blame, per the Medinside medical blog.</li><li>The Tages-Anzeiger reports resistance to two new members of the USZ board, the top oversight body. Concerns include conflicts of interest and costly US hospital software.</li></ul>
+    <ul class="de" lang="de"><li>Das USZ teilt mit, der Sprecher sei im gegenseitigen Einvernehmen gegangen. Grund seien unterschiedliche Ansichten darüber gewesen, wie die Medienarbeit organisiert werden soll.</li><li>Er arbeitete für die externe PR-Agentur Dynamics. Laut Artikel verlangt deren Partnerin Stundensätze nahe bei 1000 Franken.</li><li>Das Spital bezahlt der Agentur eine Pauschale statt eines Stundenhonorars. Laut Artikel bringt dies der Agentur und ihrer Partnerin Hunderttausende Franken ein.</li><li>Die Partnerin ist eine frühere leitende Persönlichkeit der Credit Suisse, einer grossen Schweizer Bank. Sie hat keine Fragen beantwortet.</li><li>Die Leitung der externen Kommunikation ist vor Monaten gegangen. Laut Artikel hätte die Stelle bereits besetzt sein müssen.</li><li>Laut Artikel vergibt das USZ auch grosse Aufträge an externe Berater und Anwälte, obwohl es eigene Mitarbeitende hat.</li><li>Der Artikel bringt dies mit einer Krise bei Herzpatienten in Verbindung: 70 Menschen seien unnötig gestorben. Chirurgen streiten öffentlich ab, wie stark ein zentrales Implantat schuld war, so der Medizin-Blog Medinside.</li><li>Der Tages-Anzeiger berichtet über Widerstand gegen zwei neue Mitglieder des USZ-Verwaltungsrats, dem obersten Aufsichtsgremium. Bedenken betreffen Interessenkonflikte und teure US-Spitalsoftware.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The USZ is publicly funded, so how it spends taxpayers&#39; money matters.</span><span class="de" lang="de">Das USZ wird öffentlich finanziert, daher ist wichtig, wie es Steuergelder ausgibt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/19/geld-verpulvern-am-unispital-zuerich/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-917479476b" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Pfister: Merz not a warmonger, disagrees with SVP&#39;s Dettling</span><span class="de" lang="de">Pfister: Merz ist kein Kriegstreiber – Widerspruch zu SVP-Dettling</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/7f8795.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">SVP president Marcel Dettling accused German Chancellor Friedrich Merz of stoking war. Swiss Defence Minister Martin Pfister publicly disagreed with him.</span><span class="de" lang="de">SVP-Präsident Marcel Dettling wirft Bundeskanzler Friedrich Merz vor, Krieg zu schüren. Schweizer Verteidigungsminister Martin Pfister widerspricht ihm öffentlich.</span></p>
+    
+    <ul class="en"><li>In an interview with the NZZ am Sonntag, a Swiss Sunday paper, Dettling said Merz was stoking war in Ukraine. He said Merz&#39;s arms buildup was dangerous.</li><li>Dettling leads the SVP, Switzerland&#39;s largest party.</li><li>On SRF, Pfister said: &#39;Friedrich Merz is not a warmonger.&#39; Pfister is a member of the Federal Council, the Swiss government.</li><li>Pfister said Europe must take more responsibility for its security if the US pulls back. He said Switzerland benefits from Germany&#39;s efforts.</li><li>He said he does not know Dettling&#39;s motives. He said the Federal Council sees the situation very differently, partly based on the Federal Intelligence Service (NDB).</li><li>Dettling&#39;s remarks partly match the views of Germany&#39;s AfD party and Russian positions.</li><li>Earlier this week, a defence ministry body warned of more foreign influence attempts. It said Russian actors spread disinformation daily, especially about Ukraine.</li><li>German ambassador Markus Potzel called Dettling&#39;s remarks &#39;misleading&#39;. He said Dettling should help Switzerland prepare for the Russian threat.</li></ul>
+    <ul class="de" lang="de"><li>Im Interview mit der NZZ am Sonntag, einer Schweizer Sonntagszeitung, sagte Dettling, Merz schüre in der Ukraine den Krieg. Merz’ Aufrüstung sei gefährlich.</li><li>Dettling führt die SVP, die grösste Partei der Schweiz.</li><li>Auf SRF sagte Pfister: «Friedrich Merz ist kein Kriegstreiber.» Pfister ist Mitglied des Bundesrats, der Schweizer Regierung.</li><li>Pfister sagte, Europa müsse mehr Verantwortung für seine Sicherheit übernehmen, falls sich die USA zurückziehen. Die Schweiz profitiere von den Anstrengungen Deutschlands.</li><li>Er wisse nicht, was Dettling antreibe. Der Bundesrat sehe die Lage sehr anders, unter anderem gestützt auf den Nachrichtendienst des Bundes (NDB).</li><li>Dettlings Aussagen decken sich teilweise mit Positionen der deutschen AfD und mit russischen Positionen.</li><li>Schon diese Woche warnte eine Stelle des Verteidigungsdepartements vor weiteren Versuchen ausländischer Einflussnahme. Russische Akteure verbreiteten täglich Desinformation, besonders über die Ukraine.</li><li>Der deutsche Botschafter Markus Potzel nannte Dettlings Aussagen «irreführend». Dettling solle helfen, die Schweiz auf die russische Bedrohung vorzubereiten.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows open disagreement inside Switzerland over Ukraine and European defence.</span><span class="de" lang="de">Es zeigt, dass in der Schweiz offen über die Ukraine und die europäische Verteidigung gestritten wird.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/wirbel-um-svp-aussagen-merz-ist-kein-kriegstreiber-pfister-widerspricht-dettling" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0eb481be4d" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">France protests: 73,000 demonstrators met by 70,000 police</span><span class="de" lang="de">Frankreich-Proteste: 73’000 Demonstrierende, 70’000 Polizisten</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/48bf43.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Yellow vest (Gilets jaunes) protesters held nationwide rallies in France on Saturday. Police used tear gas and made hundreds of arrests.</span><span class="de" lang="de">Gelbwesten (Gilets jaunes) hielten am Samstag landesweit Kundgebungen in Frankreich ab. Die Polizei setzte Tränengas ein und nahm Hunderte Personen fest.</span></p>
+    
+    <ul class="en"><li>The movement called the protests against high living costs, social inequality and welfare cuts. It was the tenth protest Saturday.</li><li>The Interior Ministry counted about 73,000 people, including 5,500 in Paris. One photo caption instead says the ministry gave about 600 for Paris, so the figures conflict.</li><li>Interior Minister Laurent Nuñez deployed 70,000 police and gendarmes, the French military police.</li><li>By early afternoon, police in the Paris region had carried out more than 7,000 preventive checks.</li><li>Nuñez told the TV channel BFMTV that 662 people were arrested during the day.</li><li>Paris banned the planned march from Place de la République to Place de la Nation. Authorities allowed a standing rally at Cours de Vincennes instead, which the yellow vest coordination told people to skip.</li><li>Several other cities also banned marches through their centres.</li><li>In Marseille, Mayor Benoît Payan said people tried to loot and damage shops. In Bordeaux, police clashed with masked people, and fireworks were fired.</li></ul>
+    <ul class="de" lang="de"><li>Die Bewegung rief zu den Protesten gegen hohe Lebenshaltungskosten, soziale Ungleichheit und Sozialabbau auf. Es war der zehnte Protest am Samstag.</li><li>Das Innenministerium zählte rund 73’000 Menschen, darunter 5’500 in Paris. Eine Bildlegende nennt dagegen rund 600 Personen in Paris laut Ministerium, die Angaben widersprechen sich also.</li><li>Innenminister Laurent Nuñez setzte 70’000 Polizisten und Gendarmen ein, die französische Militärpolizei.</li><li>Am frühen Nachmittag hatte die Polizei in der Region Paris über 7’000 präventive Kontrollen durchgeführt.</li><li>Nuñez sagte dem Fernsehsender BFMTV, tagsüber seien 662 Personen festgenommen worden.</li><li>Paris verbot den geplanten Marsch von der Place de la République zur Place de la Nation. Stattdessen erlaubten die Behörden eine stehende Kundgebung am Cours de Vincennes. Die Koordination der Gelbwesten rief dazu auf, dieser Kundgebung fernzubleiben.</li><li>Auch mehrere andere Städte verboten Märsche durch ihre Zentren.</li><li>In Marseille sagte Bürgermeister Benoît Payan, Leute hätten versucht, Läden zu plündern und zu beschädigen. In Bordeaux kam es zu Zusammenstössen zwischen der Polizei und vermummten Personen, und es wurden Feuerwerkskörper gezündet.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Anger over living costs continues in France, and some protests are turning violent.</span><span class="de" lang="de">Die Wut über die Lebenskosten hält in Frankreich an, und einige Proteste werden gewalttätig.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/proteste-in-frankreich-zehntausende-demonstrierende-und-ebenso-viele-sicherheitskraefte" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6ead096ff9" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">First Swiss ICC judge Mettraux accepts possible US sanctions</span><span class="de" lang="de">Erster Schweizer IStGH-Richter Mettraux akzeptiert mögliche US-Sanktionen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/f847db.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Guénaël Mettraux, a Swiss jurist, is the first Swiss judge at the International Criminal Court (ICC). He accepts the risk of US sanctions against him.</span><span class="de" lang="de">Guénaël Mettraux, ein Schweizer Jurist, wird der erste Schweizer Richter am Internationalen Strafgerichtshof (IStGH). Er akzeptiert das Risiko von US-Sanktionen gegen sich.</span></p>
+    
+    <ul class="en"><li>The ICC is a court that tries serious crimes such as war crimes and genocide.</li><li>Member states of the Rome Statute, the court&#39;s founding treaty, elected him in late November. His term is nine years.</li><li>The US has never recognised the ICC. It calls the court politicised and objects to its jurisdiction over US and Israeli nationals.</li><li>US sanctions can cut off access to US-controlled services. Mettraux said some sanctioned colleagues lost access to credit cards.</li><li>He listed online shopping, Microsoft, Apple, Prime and Netflix as services he may lose. He said he will read books instead.</li><li>He calls himself a &#39;lightning rod&#39; and says he accepts the personal costs so the court can keep working.</li><li>He is worried that a country treats international judges like terrorists. He says this may show the court&#39;s potential, which he finds encouraging.</li><li>He says the multilateral system, where many countries cooperate, is breaking down. He says international law is losing importance.</li></ul>
+    <ul class="de" lang="de"><li>Der IStGH ist ein Gericht, das schwere Verbrechen wie Kriegsverbrechen und Völkermord verhandelt.</li><li>Die Mitgliedstaaten des Römischen Statuts, des Gründungsvertrags des Gerichts, wählten ihn Ende November. Seine Amtszeit beträgt neun Jahre.</li><li>Die USA haben den IStGH nie anerkannt. Sie bezeichnen das Gericht als politisiert und lehnen seine Zuständigkeit für US-amerikanische und israelische Staatsangehörige ab.</li><li>US-Sanktionen können den Zugang zu Dienstleistungen unter US-Kontrolle abschneiden. Mettraux sagte, einige sanktionierte Kollegen hätten den Zugang zu Kreditkarten verloren.</li><li>Als Dienste, die er verlieren könnte, nannte er Online-Shopping, Microsoft, Apple, Prime und Netflix. Er sagte, er werde stattdessen Bücher lesen.</li><li>Er bezeichnet sich selbst als «Blitzableiter» und sagt, er nehme die persönlichen Kosten in Kauf, damit das Gericht weiterarbeiten kann.</li><li>Er ist besorgt, dass ein Land internationale Richter wie Terroristen behandelt. Dies könne auch das Potenzial des Gerichts zeigen, was er ermutigend findet.</li><li>Er sagt, das multilaterale System, in dem viele Länder zusammenarbeiten, zerfalle. Das Völkerrecht verliere an Bedeutung.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">US pressure on international courts can directly affect the daily lives of judges.</span><span class="de" lang="de">Der Druck der USA auf internationale Gerichte kann den Alltag der Richter direkt betreffen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/dialog/internationales-strafgericht-erster-schweizer-am-icc-mettraux-nimmt-us-sanktionen-in-kauf" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a5622c8919" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Swiss report: emergency aid grows at the expense of development aid</span><span class="de" lang="de">Schweizer Bericht: Nothilfe wächst auf Kosten der Entwicklungshilfe</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/1785b3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Switzerland is shifting its aid budget toward emergency relief. US aid cuts have left gaps in projects across the world.</span><span class="de" lang="de">Die Schweiz verschiebt ihr Hilfsbudget zugunsten der Nothilfe. US-Kürzungen in der Hilfe haben weltweit Lücken in Projekten hinterlassen.</span></p>
+    
+    <ul class="en"><li>Deza, the Swiss government&#39;s development agency, runs projects in about 40 countries.</li><li>Deza&#39;s Markus Schrader says the loss of US funding is felt in every region where Switzerland works.</li><li>Americans were active almost everywhere Switzerland works. In recent years they provided 50% of humanitarian aid, the short-term life-saving help.</li><li>Without US money, some health ministry departments and local doctors could lose funding. Schrader warns that the systems could collapse.</li><li>Switzerland is now reviewing each project to see whether it can still work with less money.</li><li>In June, the Federal Council (the Swiss government) decided to move money from long-term development to emergency aid, such as disaster relief.</li><li>Andreas Missbach of Alliance Sud, a Swiss aid group, says this is like strengthening the fire brigade at the cost of fire prevention.</li><li>Alliance Sud warns that today&#39;s development work prevents tomorrow&#39;s crises. It wants more money for both areas.</li></ul>
+    <ul class="de" lang="de"><li>Deza, die Entwicklungsagentur der Schweizer Regierung, führt Projekte in rund 40 Ländern durch.</li><li>Markus Schrader von der Deza sagt, der Wegfall der US-Gelder sei in jeder Region spürbar, in der die Schweiz tätig ist.</li><li>Die Amerikaner waren fast überall aktiv, wo auch die Schweiz tätig ist. In den letzten Jahren stellten sie 50% der humanitären Hilfe bereit, der kurzfristigen lebensrettenden Hilfe.</li><li>Ohne US-Gelder könnten einige Abteilungen von Gesundheitsministerien und lokale Ärzte ihre Finanzierung verlieren. Schrader warnt, die Systeme könnten zusammenbrechen.</li><li>Die Schweiz prüft nun jedes Projekt, ob es mit weniger Geld noch funktionieren kann.</li><li>Im Juni beschloss der Bundesrat (die Schweizer Regierung), Geld von der langfristigen Entwicklungshilfe in die Nothilfe zu verschieben, etwa für Katastrophenhilfe.</li><li>Andreas Missbach von der Alliance Sud, einem Schweizer Hilfswerk, sagt, das sei, als würde man die Feuerwehr auf Kosten der Brandverhütung stärken.</li><li>Die Alliance Sud warnt, die heutige Entwicklungsarbeit verhindere die Krisen von morgen. Sie fordert mehr Geld für beide Bereiche.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/bundesbericht-zu-hilfsgeldern-schweiz-staerkt-die-nothilfe-auf-kosten-der-entwicklungshilfe" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7559015687" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Wetzikon hospital continues operating after bankruptcy, under Swiss Medical Network</span><span class="de" lang="de">Spital Wetzikon läuft nach Konkurs weiter – Swiss Medical Network übernimmt</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/326b82.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Spital Wetzikon, a hospital in canton Zurich, has gone bankrupt. A private clinic group will run it from Monday, so patient care continues.</span><span class="de" lang="de">Das Spital Wetzikon im Kanton Zürich ist in Konkurs gegangen. Eine private Klinikgruppe führt es ab Montag, damit die Patientenversorgung weitergeht.</span></p>
+    
+    <ul class="en"><li>The hospital is owned by 12 local municipalities. It has about 150 beds and 900 staff.</li><li>On Friday, the Hinwil district court rejected a debt settlement plan (a Nachlassvertrag) and opened bankruptcy proceedings.</li><li>Creditors owed 195 million francs voted against the plan. That meant the required two-thirds majority by amount was clearly missed.</li><li>Most creditors had backed the plan, but they were owed only about 30 million francs in total.</li><li>The failed plan would have brought in Thurmed, a hospital group from canton Thurgau.</li><li>The crisis began in 2024, when the hospital could not refinance a 170 million franc bond (a loan from investors) due in June.</li><li>Building work on a new wing and renovation of a 1970s bed tower has been stopped since spring 2024.</li><li>Private clinic group Swiss Medical Network and real estate firm Infracore now run operations. They carry all the financial risk.</li></ul>
+    <ul class="de" lang="de"><li>Das Spital gehört 12 Gemeinden der Region. Es hat rund 150 Betten und 900 Angestellte.</li><li>Am Freitag wies das Bezirksgericht Hinwil einen Nachlassvertrag ab und eröffnete das Konkursverfahren.</li><li>Gläubiger mit Forderungen von 195 Millionen Franken stimmten gegen den Plan. Damit wurde die nötige Zweidrittelmehrheit nach Summe klar verfehlt.</li><li>Die meisten Gläubiger hatten dem Plan zugestimmt, doch ihre Forderungen betrugen insgesamt nur rund 30 Millionen Franken.</li><li>Der gescheiterte Plan hätte die Spitalgruppe Thurmed aus dem Kanton Thurgau einbezogen.</li><li>Die Krise begann 2024, als das Spital eine im Juni fällige Anleihe über 170 Millionen Franken (ein Darlehen von Investoren) nicht refinanzieren konnte.</li><li>Bauarbeiten an einem neuen Trakt und die Sanierung eines Bettenhochhauses aus den 1970er-Jahren sind seit Frühling 2024 gestoppt.</li><li>Die private Klinikgruppe Swiss Medical Network und die Immobilienfirma Infracore führen den Betrieb nun. Sie tragen das gesamte finanzielle Risiko.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Patients and staff should notice no change day to day, but creditors still face an uncertain outcome.</span><span class="de" lang="de">Patienten und Personal dürften im Alltag keine Veränderung bemerken, doch die Gläubiger müssen weiterhin mit einem ungewissen Ausgang rechnen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/nach-konkurs-betrieb-vorerst-gesichert-spital-wetzikon-wird-fortgefuehrt" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5de9d27758" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Several killed and injured in drone attacks in Zaporizhzhia region</span><span class="de" lang="de">Mehrere Tote und Verletzte bei Drohnenangriffen in der Region Saporischschja</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d8c2ea.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Fighting in Ukraine killed and injured several people. Romania accuses Russia of drone attacks on ships in the Black Sea.</span><span class="de" lang="de">Die Kämpfe in der Ukraine haben mehrere Menschen getötet und verletzt. Rumänien wirft Russland Drohnenangriffe auf Handelsschiffe im Schwarzen Meer vor.</span></p>
+    
+    <ul class="en"><li>Russian and Ukrainian forces fought with drones and artillery in the Zaporizhzhia region. Several people were killed and injured.</li><li>Romanian President Nicusor Dan says Russian drones hit merchant ships in the Black Sea.</li><li>Romania shot down a drone in its own airspace.</li><li>Ukraine attacked an oil refinery in southern Russia.</li><li>Ukrainian drones damaged homes in Rostov-on-Don, a city in southern Russia.</li><li>Russia accuses Ukraine of escalating the conflict in the Black Sea.</li><li>Russian President Vladimir Putin ordered an expansion of the army for the fifth time this year.</li><li>The source is a live-blog summary. It gives no exact casualty numbers and little detail on each incident.</li></ul>
+    <ul class="de" lang="de"><li>Russische und ukrainische Truppen kämpften in der Region Saporischschja mit Drohnen und Artillerie. Mehrere Menschen wurden getötet und verletzt.</li><li>Der rumänische Präsident Nicusor Dan sagt, russische Drohnen hätten Handelsschiffe im Schwarzen Meer getroffen.</li><li>Rumänien hat in seinem eigenen Luftraum eine Drohne abgeschossen.</li><li>Die Ukraine griff eine Erdölraffinerie in Südrussland an.</li><li>Ukrainische Drohnen beschädigten Wohnhäuser in Rostow am Don, einer Stadt in Südrussland.</li><li>Russland wirft der Ukraine vor, den Konflikt im Schwarzen Meer zu eskalieren.</li><li>Der russische Präsident Wladimir Putin hat in diesem Jahr zum fünften Mal eine Aufstockung der Armee angeordnet.</li><li>Die Quelle ist die Zusammenfassung eines Live-Blogs. Sie nennt keine genauen Opferzahlen und wenig Details zu den einzelnen Vorfällen.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-tote-und-verletzte-bei-angriffen-in-der-region-saporischja" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-110eb998c4" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">United States approves US$6 billion in arms sales to Israel</span><span class="de" lang="de">USA genehmigen Waffenverkäufe im Wert von 6 Milliarden US-Dollar an Israel</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/d6235a4d-581c-468d-8ab5-e4d62274cc45_099f1523.jpg?itok=IF8TXqeH&amp;v=1797661860" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The White House approved a $6 billion weapons sale to Israel. A Democratic senator who opposes the deal says it skipped Congress.</span><span class="de" lang="de">Das Weisse Haus hat einen Waffenverkauf im Wert von 6 Milliarden US-Dollar an Israel genehmigt. Eine demokratische Senatorin, die das Geschäft ablehnt, sagt, der Kongress sei übergangen worden.</span></p>
+    
+    <ul class="en"><li>Senator Jeanne Shaheen, a Democrat, says the White House approved the sale without the usual approval from Congress, the US legislature.</li><li>Shaheen issued a press release on Friday condemning the sale.</li><li>She says she is optimistic about Israel&#39;s new leadership, after hardline Prime Minister Benjamin Netanyahu was recently voted out of office.</li><li>She is concerned that delivering tens of thousands of pounds of offensive bombs is premature.</li><li>The source is a preview, so the rest of the article, including any official response, is unknown.</li></ul>
+    <ul class="de" lang="de"><li>Senatorin Jeanne Shaheen, Demokratin, sagt, das Weisse Haus habe den Verkauf ohne die übliche Zustimmung des Kongresses, des US-Parlaments, genehmigt.</li><li>Shaheen veröffentlichte am Freitag eine Medienmitteilung, in der sie den Verkauf verurteilt.</li><li>Sie sagt, sie sei optimistisch, was die neue israelische Führung betrifft, nachdem der harte Premierminister Benjamin Netanyahu kürzlich abgewählt wurde.</li><li>Sie ist besorgt, dass die Lieferung von Zehntausenden Pfund offensiver Bomben verfrüht sei.</li><li>Die Quelle ist eine Vorschau. Daher ist der Rest des Artikels, einschliesslich einer allfälligen offiziellen Stellungnahme, unbekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3378699/united-states-approves-us6-billion-arms-sales-israel" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-49d46b7311" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Cuba warns of &#39;hell on Earth&#39; for any invader after Trump threats</span><span class="de" lang="de">Kuba warnt Angreifer vor «Hölle auf Erden» nach Trump-Drohungen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ffec2772-5069-48f9-8e08-a594a223f892_1fd96cfd.jpg?itok=aIRJstnW&amp;v=1797736130" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Cuban President Miguel Diaz-Canel warned that anyone who attacks Cuba would face &#39;hell on Earth&#39;. He was responding to threats from US President Donald Trump.</span><span class="de" lang="de">Der kubanische Präsident Miguel Diaz-Canel warnte, wer Kuba angreife, werde die «Hölle auf Erden» erleben. Er reagierte auf Drohungen von US-Präsident Donald Trump.</span></p>
+    
+    <ul class="en"><li>He spoke on Saturday, the final day of Cuba&#39;s legislative session (a sitting of its parliament).</li><li>He said he does not want a military confrontation with the United States.</li><li>He said Havana has prepared &#39;the theatre of operations&#39;, so any invader would face &#39;hell on Earth&#39;.</li><li>The headline describes the threats as Trump&#39;s threats to topple Cuba&#39;s government.</li><li>The source is only a preview. It cuts off while discussing US action that is being speculated about.</li></ul>
+    <ul class="de" lang="de"><li>Er sprach am Samstag, dem letzten Tag der Legislativsitzung Kubas (einer Sitzung des Parlaments).</li><li>Er sagte, er wolle keine militärische Konfrontation mit den Vereinigten Staaten.</li><li>Er sagte, Havanna habe «den Operationsschauplatz» vorbereitet, weshalb jeder Eindringling die «Hölle auf Erden» erleben würde.</li><li>Die Schlagzeile beschreibt die Drohungen als Trumps Drohungen, die Regierung Kubas zu stürzen.</li><li>Die Quelle ist nur eine Vorschau. Sie bricht ab, während sie über mögliche US-Massnahmen spricht, über die spekuliert wird.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/americas/article/3378739/cuba-fires-back-trumps-toppling-threats-hell-earth-warning" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c42bfd16c4" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">AI and mathematics: Hong Kong scholar questions value of human minds</span><span class="de" lang="de">KI und Mathematik: Hongkonger Forscher stellt den Wert des menschlichen Denkens infrage</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/4067d490-062d-4d3b-988d-09752689a032_79aa2476.jpg?itok=DwUOVSgJ&amp;v=1797605240" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">OpenAI, a US artificial intelligence (AI) company, released 12 maths manuscripts, or draft research papers. One claims a proof of a famous 167-year-old problem.</span><span class="de" lang="de">OpenAI, ein US-Unternehmen für künstliche Intelligenz (KI), hat 12 mathematische Manuskripte veröffentlicht, also Entwürfe von Forschungsarbeiten. Eines behauptet, ein berühmtes, 167 Jahre altes Problem gelöst zu haben.</span></p>
+    
+    <ul class="en"><li>One of the papers claims a proof of an extended version of the Riemann hypothesis.</li><li>The Riemann hypothesis is an unsolved problem about how prime numbers (numbers divisible only by 1 and themselves) are spread out.</li><li>Many mathematicians regard it as one of the greatest mysteries in mathematics.</li><li>Yuan Xiaoming, a maths professor at the University of Hong Kong, comments on the release.</li><li>He says AI now handles most of the logical work once a problem is clearly defined.</li><li>He argues that human value is shifting from calculation to defining problems and applying solutions.</li><li>The article does not say whether experts have checked the claimed proof.</li></ul>
+    <ul class="de" lang="de"><li>Eine der Arbeiten behauptet, eine erweiterte Version der Riemann-Hypothese bewiesen zu haben.</li><li>Die Riemann-Hypothese ist ein ungelöstes Problem darüber, wie Primzahlen (Zahlen, die nur durch 1 und sich selbst teilbar sind) verteilt sind.</li><li>Viele Mathematiker sehen sie als eines der grössten Rätsel der Mathematik.</li><li>Yuan Xiaoming, Professor für Mathematik an der Universität Hongkong, kommentiert die Veröffentlichung.</li><li>Er sagt, KI übernehme heute den grössten Teil der logischen Arbeit, sobald ein Problem klar definiert sei.</li><li>Er argumentiert, der menschliche Wert verlagere sich vom Rechnen hin zum Definieren von Problemen und zur Anwendung von Lösungen.</li><li>Der Artikel sagt nicht, ob Experten den behaupteten Beweis überprüft haben.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">AI is taking over more hard maths work, so human skills in this field are changing.</span><span class="de" lang="de">KI übernimmt zunehmend anspruchsvolle mathematische Arbeit, daher verändern sich die menschlichen Fähigkeiten in diesem Bereich.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/tech/tech-trends/article/3378671/ai-flexes-maths-muscles-hong-kong-scholar-ponders-usefulness-human-minds" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-b5decf86de" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Vance heckled at AmericaFest amid Republican rift over Iran war</span><span class="de" lang="de">Vance an AmericaFest ausgebuht – Republikaner uneins über Iran-Krieg</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ddea80d4-be5c-47ae-9f0e-fa44d82b2287_20550866.jpg?itok=vAlhzQen&amp;v=1797733493" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US Vice-President J.D. Vance faced repeated boos and heckling at a conservative youth event in Phoenix. The crowd showed open division over the Iran war.</span><span class="de" lang="de">US-Vizepräsident J.D. Vance wurde an einem konservativen Jugendanlass in Phoenix mehrfach ausgebuht und niedergeschrien. Die Menge zeigte offen die Spaltung über den Iran-Krieg.</span></p>
+    
+    <ul class="en"><li>Vance spoke on Saturday at AmericaFest, a conference run by Turning Point USA, a conservative youth group.</li><li>Such events are usually friendly to Republicans, but this crowd was hostile.</li><li>As he took the stage, some young attendees chanted &#39;Never Vance&#39; and &#39;End the War&#39;.</li><li>Vance acknowledged the boos. He said some people wished the administration had made more progress.</li><li>The Republican Party is split over the Iran war, after losses in last month&#39;s midterm elections.</li><li>Midterms are US national elections held halfway through a president&#39;s term.</li><li>Vance pitched a populist message, attacking illegal immigrants and corporate America.</li></ul>
+    <ul class="de" lang="de"><li>Vance sprach am Samstag an der AmericaFest, einer Konferenz von Turning Point USA, einer konservativen Jugendorganisation.</li><li>Solche Anlässe sind meist republikanerfreundlich, doch dieses Publikum war feindselig.</li><li>Als er die Bühne betrat, skandierten einige junge Teilnehmende «Never Vance» und «End the War».</li><li>Vance anerkannte die Buhrufe. Er sagte, einige Leute hätten sich gewünscht, dass die Regierung mehr Fortschritte gemacht hätte.</li><li>Die Republikanische Partei ist wegen des Iran-Kriegs gespalten, nach den Verlusten bei den Zwischenwahlen im letzten Monat.</li><li>Zwischenwahlen sind nationale US-Wahlen, die in der Mitte der Amtszeit eines Präsidenten stattfinden.</li><li>Vance vertrat eine populistische Botschaft und griff illegale Einwanderer und die amerikanischen Grosskonzerne an.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3378736/vance-confronts-hecklers-americafest-republican-rift-deepens-over-iran-war" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9102741d11" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Israel protests turn violent as Netanyahu urges toppling Eisenkot&#39;s government</span><span class="de" lang="de">Proteste in Israel werden gewalttätig, während Netanyahu zum Sturz von Eisenkots Regierung aufruft</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/bb0fc430-09d8-4ba3-89f6-983774be15ac_90d5a45a.jpg?itok=SDRjbbdx&amp;v=1797718027" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Thousands protested in Tel Aviv against Israel&#39;s new government, led by Prime Minister Gadi Eisenkot. The protests turned violent, and former prime minister Benjamin Netanyahu urged them on.</span><span class="de" lang="de">Tausende protestierten in Tel Aviv gegen die neue israelische Regierung unter Premierminister Gadi Eisenkot. Die Proteste wurden gewalttätig, und der frühere Premierminister Benjamin Netanyahu spornte sie an.</span></p>
+    
+    <ul class="en"><li>Eisenkot&#39;s government took office about a week and a half ago, after Netanyahu&#39;s government lost power.</li><li>This was the second weekend of protests in a row. Times of Israel called them the largest and most violent since the change of government.</li><li>In a video, Netanyahu urged supporters to keep protesting until the &#39;government of deception&#39; falls, and to avoid violence.</li><li>Protesters blocked Tel Aviv&#39;s Ayalon highway, lit bonfires, and threw stones, iron bars and fireworks. Some trees were set on fire.</li><li>Sources disagree on injuries. SCMP reports 29 police officers injured. Handelsblatt, citing police, reports more than 40 injured and dozens of arrests.</li><li>Police used water cannons and stun grenades (loud, blinding devices) to clear the road.</li><li>Eisenkot&#39;s minority government holds 54 of the Knesset&#39;s 120 seats (Israel&#39;s parliament). It needs votes from Arab parties, which are not in the government.</li><li>Netanyahu calls the coalition &#39;the left&#39;. It also includes the centrist Yashar party, the right-wing Yisrael Beiteinu party and the ultra-Orthodox United Torah Judaism party.</li></ul>
+    <ul class="de" lang="de"><li>Eisenkots Regierung hat vor etwa anderthalb Wochen die Amtsgeschäfte übernommen, nachdem Netanyahus Regierung die Macht verloren hatte.</li><li>Es war das zweite Wochenende in Folge mit Protesten. Die Times of Israel nannten sie die grössten und gewalttätigsten seit dem Regierungswechsel.</li><li>In einem Video forderte Netanyahu seine Anhänger auf, weiter zu protestieren, bis die «Regierung der Täuschung» falle, und Gewalt zu vermeiden.</li><li>Demonstrierende blockierten den Ayalon-Highway in Tel Aviv, zündeten Feuer an und warfen Steine, Eisenstangen und Feuerwerkskörper. Einige Bäume wurden in Brand gesetzt.</li><li>Die Quellen widersprechen sich bei den Verletzten. Die SCMP meldet 29 verletzte Polizisten. Das Handelsblatt meldet unter Berufung auf die Polizei mehr als 40 Verletzte und Dutzende Festnahmen.</li><li>Die Polizei setzte Wasserwerfer und Blendgranaten (laute, blendende Geräte) ein, um die Strasse zu räumen.</li><li>Eisenkots Minderheitsregierung hält 54 der 120 Sitze in der Knesset (Israels Parlament). Sie ist auf Stimmen der arabischen Parteien angewiesen, die nicht in der Regierung sitzen.</li><li>Netanyahu nennt die Koalition «die Linke». Sie umfasst auch die zentristische Partei Yashar, die rechtsgerichtete Partei Yisrael Beiteinu und die ultraorthodoxe Partei United Torah Judaism.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The government depends on Arab parties for votes, so its majority is fragile.</span><span class="de" lang="de">Die Regierung ist für Stimmen auf arabische Parteien angewiesen, daher ist ihre Mehrheit fragil.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3378731/israel-protests-turn-violent-netanyahu-calls-toppling-eisenkots-government" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/international/nach-machtwechsel-in-israel-netanjahu-ruft-zu-protesten-bis-zum-regierungssturz-auf/100279198.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/israel-netanjahu-bei-protest-sie-werden-uns-nicht-zum-schweigen-bringen/100279151.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/machtwechsel-in-israel-rechte-opposition-protestiert-gegen-israelische-regierung/100279182.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/nahost/krieg-im-nahen-osten-tel-aviv-rechte-opposition-protestiert-gegen-regierung" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d5b4159d5b" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">US believes Russia&#39;s GRU behind Serbia explosives factory blast</span><span class="de" lang="de">USA glauben, dass Russlands GRU hinter einer Explosion in einer serbischen Sprengstofffabrik steckt</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/6c77f42b-93d3-4a05-86a6-abcce20d3234_b24f7853.jpg?itok=bCQE4jpn&amp;v=1797711536" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US intelligence reportedly believes Russia&#39;s military spy agency caused a deadly explosives factory blast in Serbia. The New York Times reported this claim.</span><span class="de" lang="de">Laut Berichten glaubt der US-Geheimdienst, dass der russische Militärgeheimdienst eine tödliche Explosion in einer Sprengstofffabrik in Serbien verursacht hat. Die New York Times hat diese Behauptung veröffentlicht.</span></p>
+    
+    <ul class="en"><li>The GRU (Russia&#39;s military intelligence agency) is believed to be behind the blast.</li><li>The explosion hit the Pva Iskra explosives factory on December 12 in Baric, a small town.</li><li>Baric is about 30 km (20 miles) southwest of Belgrade, Serbia&#39;s capital.</li><li>The blast killed 16 people and injured more than 1,800, including over 20 Chinese nationals.</li><li>The New York Times cited anonymous American officials and an allied source. The preview cuts off there.</li><li>This is a preview only, so the evidence and any official response are not visible.</li></ul>
+    <ul class="de" lang="de"><li>Der GRU (russischer Militärgeheimdienst) soll hinter der Explosion stecken.</li><li>Die Explosion traf am 12. Dezember die Sprengstofffabrik Pva Iskra in Baric, einer kleinen Stadt.</li><li>Baric liegt etwa 30 km (20 Meilen) südwestlich von Belgrad, der Hauptstadt Serbiens.</li><li>Bei der Explosion starben 16 Menschen, über 1800 wurden verletzt, darunter mehr als 20 chinesische Staatsangehörige.</li><li>Die New York Times berief sich auf anonyme amerikanische Beamte und eine verbündete Quelle. Der Vorschautext endet an dieser Stelle.</li><li>Dies ist nur eine Vorschau. Die Beweise und mögliche offizielle Reaktionen sind daher nicht ersichtlich.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">If confirmed, it would link a deadly European blast to Russian military intelligence.</span><span class="de" lang="de">Falls sich dies bestätigt, würde eine tödliche Explosion in Europa mit dem russischen Militärgeheimdienst in Verbindung gebracht.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/europe/article/3378730/us-believes-russia-was-behind-serbia-explosives-factory-blast-report-says" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4f322b5439" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Robot technologies expected to help Belarus develop amid sanctions</span><span class="de" lang="de">Roboter-Technologien sollen Belarus trotz Sanktionen bei der Entwicklung helfen</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1797702692_190811_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus&#39;s president said in an address that the country met two economic targets for 2026. The headline also mentions robot technologies, which the preview does not cover.</span><span class="de" lang="de">Der Präsident von Belarus sagte in einer Ansprache, das Land habe im Jahr 2026 zwei wirtschaftliche Ziele erreicht. Die Schlagzeile erwähnt auch Roboter-Technologien, die im Vorschautext nicht behandelt werden.</span></p>
+    
+    <ul class="en"><li>The president made the claim in an address to the Belarusian people and Parliament.</li><li>The speech was at the third session of the 7th Belarusian People&#39;s Congress.</li><li>He said Belarus reached a GDP (gross domestic product, the total value of goods and services produced) of $100 billion.</li><li>He also said average wages reached $1,000 per month.</li><li>The headline says robot technologies should help development despite sanctions. The preview does not explain this.</li><li>The figures come from the president&#39;s own statement, from BelTA, Belarus&#39;s state news agency.</li></ul>
+    <ul class="de" lang="de"><li>Der Präsident machte die Aussage in einer Ansprache an das belarussische Volk und das Parlament.</li><li>Die Rede fand an der dritten Sitzung des 7. Belarussischen Volkskongresses statt.</li><li>Er sagte, Belarus habe ein BIP (Bruttoinlandprodukt, also der Gesamtwert aller produzierten Waren und Dienstleistungen) von 100 Milliarden Dollar erreicht.</li><li>Ausserdem sagte er, die durchschnittlichen Löhne hätten 1000 Dollar pro Monat erreicht.</li><li>Die Schlagzeile besagt, Roboter-Technologien sollten trotz Sanktionen zur Entwicklung beitragen. Der Vorschautext erklärt dies nicht.</li><li>Die Zahlen stammen aus der eigenen Erklärung des Präsidenten und von BelTA, der staatlichen Nachrichtenagentur von Belarus.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/robot-technologies-expected-to-help-belarus-develop-amid-sanctions-190811-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ee150db913" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus, Georgia discuss bilateral relations and multilateral cooperation</span><span class="de" lang="de">Belarus und Georgien besprechen bilaterale Beziehungen und multilaterale Zusammenarbeit</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000020_1797696395_190807_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus and Georgia discussed their bilateral relations. They also talked about working together on multilateral platforms.</span><span class="de" lang="de">Belarus und Georgien besprachen ihre bilateralen Beziehungen. Sie sprachen auch darüber, auf multilateralen Plattformen zusammenzuarbeiten.</span></p>
+    
+    <ul class="en"><li>Bilateral relations means ties between two countries. Multilateral platforms are forums with several countries.</li><li>The parties exchanged opinions on coordinating their cooperation in those forums.</li><li>The source is a short BelTA preview. It gives no dates, outcomes or specific topics.</li></ul>
+    <ul class="de" lang="de"><li>Bilaterale Beziehungen sind Beziehungen zwischen zwei Ländern. Multilaterale Plattformen sind Foren mit mehreren Ländern.</li><li>Die Parteien tauschten Meinungen über die Abstimmung ihrer Zusammenarbeit in diesen Foren aus.</li><li>Die Quelle ist eine kurze Vorschau von BelTA. Sie nennt keine Daten, Ergebnisse oder konkreten Themen.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/politics/view/belarus-georgia-discuss-bilateral-relations-interaction-on-multilateral-platforms-190807-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-34b671c985" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Panchenko comments on Belarus&#39;s role in large POW swap</span><span class="de" lang="de">Panchenko äussert sich zur Rolle von Belarus beim grossen Gefangenenaustausch</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1797680771_190799_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukrainian journalist Diana Panchenko gave her view on Belarus&#39;s role in a large prisoner swap. She spoke on a BelTA video program.</span><span class="de" lang="de">Die ukrainische Journalistin Diana Panchenko äusserte sich zur Rolle von Belarus bei einem grossen Gefangenenaustausch. Sie sprach in einer Videosendung von BelTA.</span></p>
+    
+    <ul class="en"><li>A POW (prisoner of war) swap is an exchange of captured soldiers between sides.</li><li>Panchenko spoke in a new episode of &#34;V Teme [On Point]&#34;, a BelTA project.</li><li>BelTA is Belarus&#39;s state news agency, so the program is state-run media.</li><li>The headline calls Belarus a &#34;magnet for good deeds&#34; and praises the Belarusian head of state.</li><li>The preview does not give the swap&#39;s size, date or other details.</li></ul>
+    <ul class="de" lang="de"><li>Ein Austausch von Kriegsgefangenen (POW, prisoner of war) ist der Austausch gefangener Soldaten zwischen den Konfliktparteien.</li><li>Panchenko sprach in einer neuen Folge von «V Teme [On Point]», einem Projekt von BelTA.</li><li>BelTA ist die staatliche Nachrichtenagentur von Belarus. Die Sendung stammt also von staatlichen Medien.</li><li>Die Schlagzeile bezeichnet Belarus als «Magnet für gute Taten» und lobt das belarussische Staatsoberhaupt.</li><li>Der Vorschautext nennt weder die Grösse noch das Datum des Austauschs oder andere Details.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/magnet-for-good-deeds-panchenko-on-belarus-role-in-large-pow-swap-190799-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
