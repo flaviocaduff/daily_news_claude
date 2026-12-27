@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2026-12-27</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Sunday, 27 December 2026</span><span class="de" lang="de">Sonntag, 27. Dezember 2026</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">25 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 5 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 2:59</span>
+  <audio controls preload="none" src="2026-12-27.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-f99fbbdd39" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/QzWkRftijcMQ/cover/900/506/0/0/0/625/0.5/0.5/archiv-12.05.2026-belgien-bruessel-der-finnische-verteidigungsminister-antti-haekkaenen-spricht-mi.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class=""><span class="rank">1</span><span class="en">Finland and Poland report suspected Russian airspace violations</span><span class="de" lang="de">Finnland und Polen melden mutmassliche russische Luftraumverletzungen</span></h3>
+    <p class=""><span class="en">The Finnish air force shot down a suspected Russian missile over central Finland on Wednesday, and Poland reports similar incidents.</span><span class="de" lang="de">Die finnische Luftwaffe hat am Mittwoch über Mittelfinnland einen mutmasslichen russischen Marschflugkörper abgeschossen, und Polen meldet ähnliche Vorfälle.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News, South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-8dc0c4efd9" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/whLjtmniy2b-/cover/900/506/0/0/107/106/0.5/0.5/coinbase.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">Hackers steal corporate funds from crypto exchange Coinbase</span><span class="de" lang="de">Hacker stehlen Firmengelder der Krypto-Börse Coinbase</span></h3>
+    <p class="clamp3"><span class="en">Coinbase says customer funds were not affected by the attack, but corporate funds were stolen and the company is working to recover them.</span><span class="de" lang="de">Coinbase sagt, Kundengelder seien vom Angriff nicht betroffen gewesen, Firmengelder seien aber gestohlen worden, und die Firma arbeitet daran, sie zurückzuholen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-e535281e45" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/198d4b3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">Ebola outbreak out of control: over 7,000 deaths in DR Congo</span><span class="de" lang="de">Ebola-Ausbruch ausser Kontrolle: über 7000 Tote in der DR Kongo</span></h3>
+    <p class="clamp3"><span class="en">Nearly 14,000 confirmed Ebola cases and over 7,000 deaths have been recorded in eight provinces of DR Congo, with North Kivu hit hardest.</span><span class="de" lang="de">In acht Provinzen der DR Kongo wurden fast 14&#39;000 bestätigte Ebola-Fälle und über 7000 Todesfälle registriert, am stärksten betroffen ist Nord-Kivu.</span></p>
+    
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-beef27b3fe" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/mrYfA-OW6Sas/cover/900/506/0/0/107/106/0.5/0.5/lage-in-kuba.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Cuba rules out surrender to US amid military tensions</span><span class="de" lang="de">Kuba schliesst Kapitulation vor den USA aus inmitten militärischer Spannungen</span></h3>
+    <p class="clamp3"><span class="en">Havana warns of a possible US attack, citing a US warship off its coast and tanker aircraft stationed in Florida.</span><span class="de" lang="de">Havanna warnt vor einem möglichen US-Angriff und verweist auf ein US-Kriegsschiff vor seiner Küste und Tankflugzeuge in Florida.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post, SRF News</div>
+  </div>
+</a><a class="card" href="#s-75113fb208" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/EpSlTfin8eoI/cover/900/506/0/0/0/0/0.5/0.5/chinesische-e-autos-vor-dem-export.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">China&#39;s automaker profits fall nearly 30% despite record exports</span><span class="de" lang="de">Gewinne chinesischer Autohersteller sinken um fast 30 Prozent trotz Rekordexporten</span></h3>
+    <p class="clamp3"><span class="en">Chinese carmakers&#39; profits have dropped almost 30 percent as record exports fail to offset a deep crisis in the domestic market.</span><span class="de" lang="de">Die Gewinne chinesischer Autobauer sind um fast 30 Prozent gesunken, weil Rekordexporte die tiefe Krise auf dem Heimmarkt nicht auffangen können.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e4a6de5c44" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/NO9iFv8Qi5GX/cover/900/506/31/97/90/178/0.5/0.5/flagge-von-israel.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Israel reports killing senior Hezbollah member; Iraq on high alert</span><span class="de" lang="de">Israel meldet Tötung eines hochrangigen Hisbollah-Mitglieds; Irak in höchster Alarmbereitschaft</span></h3>
+    <p class="clamp3"><span class="en">Israel says it killed a senior Hezbollah member in Lebanon, while Iraq placed its armed forces on highest alert and an Iraqi militia claimed an attack on Kuwait.</span><span class="de" lang="de">Israel sagt, es habe ein hochrangiges Hisbollah-Mitglied im Libanon getötet, während der Irak seine Streitkräfte in höchste Alarmbereitschaft versetzte und eine irakische Miliz einen Angriff auf Kuwait für sich reklamierte.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> South China Morning Post</div>
+  </div>
+</a><a class="card" href="#s-e874ff5760" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/qMoHJHtwqYJ6/cover/900/506/0/0/107/106/0.5/0.5/ukraine-krieg-charkiw.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Russia resumes missile strikes on Kyiv after Christmas truce</span><span class="de" lang="de">Russland nimmt Raketenangriffe auf Kyiv nach Weihnachtswaffenruhe wieder auf</span></h3>
+    <p class="clamp3"><span class="en">After a 48-hour Christmas ceasefire, Russian missiles hit Kyiv, knocking out water and power; repair timelines remain unclear.</span><span class="de" lang="de">Nach einer 48-stündigen Weihnachtswaffenruhe trafen russische Raketen Kyiv und legten Wasser und Strom lahm; wann die Reparaturen abgeschlossen sind, ist unklar.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-2726187e27" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/d3n7fjE3GN8q/cover/900/506/0/0/53/54/0.5/0.5/wettbewerbsfaehige-stromkosten-und-verlaessliche-energiepolitische-rahmenbedingungen-sind-entscheidend.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">German industrial output falls for fifth consecutive period</span><span class="de" lang="de">Industrieproduktion in Deutschland sinkt zum fünften Mal in Folge</span></h3>
+    <p class="clamp3"><span class="en">German industrial production has declined for the fifth consecutive period, with more firms closing and growing doubts about Germany as a production location.</span><span class="de" lang="de">Die Industrieproduktion in Deutschland ist zum fünften Mal in Folge gesunken; immer mehr Firmen schliessen, und die Zweifel am Standort Deutschland wachsen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-3d3c3b1911" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/deU7kKGucWHu/cover/900/506/0/0/117/116/0.5/0.5/archiv-11.01.2019-baden-wuerttemberg-neckarsulm-illustration-tasten-einer-beleuchteten-tastatu.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">AI-driven attacks push up cyber insurance claims</span><span class="de" lang="de">KI-gestützte Angriffe treiben Schadenfälle bei Cyberversicherungen in die Höhe</span></h3>
+    <p class="clamp3"><span class="en">AI-enabled attacks are driving up cyber insurance claims after years of falling premiums, though Munich Re still sees &#39;huge growth potential&#39; in the market.</span><span class="de" lang="de">Mit KI durchgeführte Angriffe lassen die Schadenmeldungen bei Cyberversicherungen steigen, nachdem die Prämien jahrelang gefallen waren; Munich Re sieht im Markt dennoch «enormes Wachstumspotenzial».</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">2</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-44303f8b75" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/SVP-Huebscher2-706x1024.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Zurich government seats up in April 2027 election</span><span class="de" lang="de">Zurich: Vier Regierungssitze stehen im April 2027 zur Wahl</span></h3>
+    <p class="clamp3"><span class="en">Four of seven seats on the Zurich cantonal government come up for election in April 2027, with FDP&#39;s Andri Silberschmidt among the candidates the bourgeois parties must win.</span><span class="de" lang="de">Vier der sieben Sitze im Regierungsrat des Kantons Zurich werden im April 2027 gewählt; unter den Kandidaten, welche die bürgerlichen Parteien gewinnen müssen, ist FDP-Mann Andri Silberschmidt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-99c2f6fcc9" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Switzerland alone in running to host 2038 Winter Olympics</span><span class="de" lang="de">Schweiz allein im Rennen um Olympische Winterspiele 2038</span></h3>
+    <p class="clamp3"><span class="en">Switzerland is the only candidate in the IOC&#39;s process for the 2038 Winter Olympics, 90 years after St. Moritz last hosted the Games.</span><span class="de" lang="de">Die Schweiz ist im Verfahren des IOC für die Olympischen Winterspiele 2038 die einzige Bewerberin, 90 Jahre nachdem St. Moritz die Spiele zuletzt ausgerichtet hat.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-4e435763ac" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/c16493.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">OSCE chair: Norway, Azerbaijan, Austria, Armenia through 2030</span><span class="de" lang="de">OSCE-Vorsitz: Norwegen, Aserbaidschan, Österreich und Armenien bis 2030</span></h3>
+    <p class="clamp3"><span class="en">The OSCE Council recommends Norway, Azerbaijan, Austria and Armenia as chairing countries through 2030, after Georgia dropped its objection.</span><span class="de" lang="de">Der OSCE-Rat empfiehlt Norwegen, Aserbaidschan, Österreich und Armenien als Vorsitzländer bis 2030, nachdem Georgien seinen Einspruch zurückgezogen hat.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e4f08de3ab" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d38df8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Serbia votes Sunday; Radomir Saicic expected to win presidency</span><span class="de" lang="de">Serbien wählt am Sonntag; Radomir Saicic dürfte die Präsidentschaft gewinnen</span></h3>
+    <p class="clamp3"><span class="en">Serbia elects a new president on Sunday, and the candidate backed by the student movement, Radomir Saicic, is expected to win.</span><span class="de" lang="de">Serbien wählt am Sonntag einen neuen Präsidenten. Der Kandidat der Studentenbewegung, Radomir Saicic, dürfte gewinnen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> BelTA</div>
+  </div>
+</a><a class="card" href="#s-ceac2048bd" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/59fe59b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Nigeria: about 40 dead in crush at food aid distribution</span><span class="de" lang="de">Nigeria: rund 40 Tote bei Gedränge an Lebensmittelausgabe</span></h3>
+    <p class="clamp3"><span class="en">A crush at food donation handouts in Nigeria killed around 40 people, and similar incidents have happened before.</span><span class="de" lang="de">Bei einem Gedränge an Lebensmittelspenden in Nigeria sind rund 40 Menschen ums Leben gekommen. Ähnliche Vorfälle hat es schon früher gegeben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e9e9196924" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bc1c9f.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Robotics boom raises question of how schools prepare children</span><span class="de" lang="de">Robotik-Boom wirft Frage auf, wie Schulen Kinder vorbereiten</span></h3>
+    <p class="clamp3"><span class="en">Growing automation is reshaping work, and the article examines how schools are preparing students for this change.</span><span class="de" lang="de">Die zunehmende Automatisierung verändert die Arbeitswelt. Der Artikel untersucht, wie Schulen die Lernenden auf diesen Wandel vorbereiten.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-0131a5e127" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/fed036.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Avalanche danger closes several roads in Tyrol and East Tyrol</span><span class="de" lang="de">Lawinengefahr sperrt mehrere Strassen in Tirol und Osttirol</span></h3>
+    <p class="clamp3"><span class="en">Several roads in Tyrol and East Tyrol are closed due to avalanche danger, with further avalanches possible.</span><span class="de" lang="de">Mehrere Strassen in Tirol und Osttirol sind wegen Lawinengefahr gesperrt. Weitere Lawinen sind möglich.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9757c69cf0" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/594764.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Frölunda beats US College Selects 4-3 at Spengler Cup</span><span class="de" lang="de">Frölunda schlägt US College Selects 4:3 am Spengler Cup</span></h3>
+    <p class="clamp3"><span class="en">Swedish team Frölunda won the Spengler Cup match against the US Collegiate Selects 4-3, scoring three goals within 83 seconds.</span><span class="de" lang="de">Der schwedische Klub Frölunda gewann am Spengler Cup gegen die US Collegiate Selects 4:3 und erzielte innerhalb von 83 Sekunden drei Tore.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-e435853f0c" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/e4a33324-0603-4ef1-b04e-078cf0310e9b_8f6ab47d.jpg?itok=dw0YAroI&amp;v=1798299141" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Houthi drone strike on Yemen school kills 7, wounds 60</span><span class="de" lang="de">Huthi-Drohnenangriff auf Schule im Jemen tötet 7, verletzt 60</span></h3>
+    <p class="clamp3"><span class="en">A Houthi drone strike hit a school sheltering displaced people in Taiz, Yemen, killing seven civilians and wounding 60, according to the government military spokesperson.</span><span class="de" lang="de">Ein Drohnenangriff der Huthi traf eine Schule in Taiz im Jemen, in der Vertriebene untergebracht waren. Laut dem Militärsprecher der Regierung wurden sieben Zivilisten getötet und 60 verletzt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-5999bab341" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/cb7bbdb7-4095-41cf-bee9-77023ee749ae_3a582531.jpg?itok=8uXg8GbK&amp;v=1798269744" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Optimism fades in US-China ties as Xi-Trump final years begin</span><span class="de" lang="de">Optimismus in den US-China-Beziehungen schwindet, wenn die letzten Jahre von Xi und Trump beginnen</span></h3>
+    <p class="clamp3"><span class="en">Trump and Xi met four times in 2026 and preserved a fragile trade truce, but optimism is fading as political calculations shift on both sides heading into 2027.</span><span class="de" lang="de">Trump und Xi trafen sich 2026 viermal und bewahrten einen fragilen Handelswaffenstillstand. Der Optimismus schwindet jedoch, weil sich auf beiden Seiten die politischen Überlegungen vor 2027 verschieben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-b442f738b1" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/032a84cd-9664-468b-843b-9c172994fa9b_54f39993.jpg?itok=Lkup0HKA&amp;v=1798265030" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Lawmakers urge Hong Kong to weigh firms&#39; capacity on cybersecurity rules</span><span class="de" lang="de">Gesetzgeber fordern Hongkong auf, die Kapazitäten der Firmen bei den Cybersicherheitsregeln zu berücksichtigen</span></h3>
+    <p class="clamp3"><span class="en">Hong Kong lawmakers and a business association say the proposed 48-hour mandatory breach reporting and fines may be too burdensome for MSMEs needing more time to identify affected clients.</span><span class="de" lang="de">Hongkonger Gesetzgeber und ein Wirtschaftsverband sagen, die vorgeschlagene obligatorische Meldepflicht bei Datenlecks innerhalb von 48 Stunden und die Bussen könnten für MSMEs zu belastend sein. Diese brauchen mehr Zeit, um betroffene Kunden zu ermitteln.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-41c80e2bf3" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/fe46a849-cf01-4306-a5d1-709bd0e306c3_8824c233.jpg?itok=2BZHaFNl&amp;v=1798003524" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">China&#39;s navy pairs manned patrol planes with drones to hunt submarines</span><span class="de" lang="de">Chinas Marine kombiniert bemannte Patrouillenflugzeuge mit Drohnen zur U-Boot-Jagd</span></h3>
+    <p class="clamp3"><span class="en">A Chinese military magazine reports a PLA Navy anti-submarine patrol aircraft teamed with a drone in an exercise earlier this year to search for a simulated hostile submarine.</span><span class="de" lang="de">Eine chinesische Militärzeitschrift berichtet, dass ein Patrouillenflugzeug der PLA-Marine zur U-Boot-Abwehr bei einer Übung früher in diesem Jahr mit einer Drohne zusammenarbeitete. Gemeinsam suchten sie nach einem simulierten feindlichen U-Boot.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-fb8d8aa138" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/27/b0349136-d97f-4822-8b28-5185fda90b50_7679c323.jpg?itok=zL816ahQ&amp;v=1798342081" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Livi Bank suspends FPS transfers after detecting unusual app activity</span><span class="de" lang="de">Livi Bank setzt FPS-Überweisungen aus, nachdem ungewöhnliche App-Aktivität festgestellt wurde</span></h3>
+    <p class="clamp3"><span class="en">Bank of China (HK)-backed virtual bank Livi suspended Faster Payment System transfers after flagging limited unusual app activity, with no unauthorised transactions found and no restoration date given.</span><span class="de" lang="de">Die virtuelle Bank Livi, unterstützt von der Bank of China (HK), hat Überweisungen über das Faster Payment System ausgesetzt. Grund ist begrenzte ungewöhnliche App-Aktivität. Es wurden keine unautorisierten Transaktionen gefunden, und es wurde kein Datum für die Wiederherstellung genannt.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-dad16bc982" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/dad789c5-c5c1-44be-bd80-7618baaf9ca7_c1b22bc1.jpg?itok=N2RFFJWk&amp;v=1798292675" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">AI-generated microdramas outpace live-action hit on Chinese platform</span><span class="de" lang="de">Von KI erstellte Mikrodramen überholen Hit mit echten Schauspielern auf chinesischer Plattform</span></h3>
+    <p class="clamp3"><span class="en">A live-action microdrama with over 1 billion views trailed AI-generated shows in popularity on its streaming platform, signalling a shift in China&#39;s microdrama industry.</span><span class="de" lang="de">Ein Mikrodrama mit echten Schauspielern und über 1 Milliarde Aufrufen lag auf seiner Streaming-Plattform bei der Beliebtheit hinter von KI generierten Serien. Dies signalisiert einen Wandel in Chinas Mikrodrama-Branche.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">2</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-af59f60ad9" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798295683_191086_big.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Expert: 2027 will be a turning point in cognitive warfare and beyond</span><span class="de" lang="de">Expertin: 2027 wird ein Wendepunkt in der kognitiven Kriegsführung und darüber hinaus</span></h3>
+    <p class="clamp3"><span class="en">MGIMO professor Elena Ponomareva says 2027 will be a turning point in cognitive warfare, citing Russia&#39;s push to win the &#39;war of ideas&#39; domestically.</span><span class="de" lang="de">MGIMO-Professorin Elena Ponomareva sagt, 2027 werde ein Wendepunkt in der kognitiven Kriegsführung sein. Sie verweist auf Russlands Bestreben, den «Krieg der Ideen» im Inland zu gewinnen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-ddd6051daa" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1798291789_191083_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Dairy, beef production seen as key growth drivers for Vitebsk Oblast agriculture</span><span class="de" lang="de">Milchwirtschaft und Rindfleischproduktion gelten als wichtige Wachstumstreiber für die Landwirtschaft im Gebiet Witebsk</span></h3>
+    <p class="clamp3"><span class="en">Vitebsk Oblast Governor Pavel Muraveiko says dairy complexes and beef cattle farming will drive regional agricultural growth, reporting to Lukashenko on 26 December.</span><span class="de" lang="de">Der Gouverneur des Gebiets Witebsk, Pavel Muraveiko, sagt, Milchkomplexe und Rindermast werden das regionale Wachstum in der Landwirtschaft vorantreiben. Er berichtete am 26. Dezember Präsident Lukashenko darüber.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Tech, TLDR AI, TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware, Swiss Federal Government.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:32 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2026-12-27.html">2026-12-27</a> · <a href="2026-12-26.html">2026-12-26</a> · <a href="2026-12-25.html">2026-12-25</a> · <a href="2026-12-24.html">2026-12-24</a> · <a href="2026-12-23.html">2026-12-23</a> · <a href="2026-12-22.html">2026-12-22</a> · <a href="2026-12-21.html">2026-12-21</a> · <a href="2026-12-20.html">2026-12-20</a> · <a href="2026-12-19.html">2026-12-19</a> · <a href="2026-12-18.html">2026-12-18</a> · <a href="2026-12-17.html">2026-12-17</a> · <a href="2026-12-16.html">2026-12-16</a> · <a href="2026-12-15.html">2026-12-15</a> · <a href="2026-12-14.html">2026-12-14</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-f99fbbdd39" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Finland and Poland report suspected Russian airspace violations</span><span class="de" lang="de">Finnland und Polen melden mutmassliche russische Luftraumverletzungen</span></h2>
+    <img src="https://images.handelsblatt.com/QzWkRftijcMQ/cover/900/506/0/0/0/625/0.5/0.5/archiv-12.05.2026-belgien-bruessel-der-finnische-verteidigungsminister-antti-haekkaenen-spricht-mi.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Finland says it shot down a likely Russian cruise missile on Wednesday. On Friday it reported a possible Russian aircraft violation of its airspace.</span><span class="de" lang="de">Finnland sagt, es habe am Mittwoch einen wahrscheinlich russischen Marschflugkörper abgeschossen. Am Freitag meldete es eine mögliche Verletzung seines Luftraums durch ein russisches Flugzeug.</span></p>
+    
+    <ul class="en"><li>A cruise missile is a pilotless, long-range missile. Finland&#39;s government says the one shot down is very likely Russian and carried explosives.</li><li>The air force tracked the object from the border with fighter jets. It fired on it over central Finland, where few people were at risk.</li><li>President Alexander Stubb said there is no sign it was aimed at Finland specifically.</li><li>On Friday evening, the defence ministry reported a possible Russian military aircraft violation near Porvoo, in southern Finland. Border guards are investigating.</li><li>SRF&#39;s analyst Fredy Gsteiger says the missile type is KH-101. Russia does not officially export it, and few other countries have it.</li><li>Gsteiger says a navigation error, with the missile meant for Ukraine, cannot be ruled out. If it was deliberate, NATO would have to respond.</li><li>The Kremlin spokesman Peskov said the missile could have come from anywhere. SRF calls that implausible.</li><li>NATO chief Mark Rutte pledged full support to Finland. NATO has not called urgent talks or invoked Article 5, its mutual defence clause. The US has stayed silent. SCMP only shows a preview: Poland&#39;s army said a Russian drone crashed on its territory on Saturday.</li></ul>
+    <ul class="de" lang="de"><li>Ein Marschflugkörper ist ein unbemannter Flugkörper mit grosser Reichweite. Die finnische Regierung sagt, der abgeschossene sei sehr wahrscheinlich russisch gewesen und habe Sprengstoff getragen.</li><li>Die Luftwaffe verfolgte das Objekt mit Kampfjets von der Grenze aus. Sie schoss es über Mittelfinnland ab, wo kaum Menschen gefährdet waren.</li><li>Präsident Alexander Stubb sagte, es gebe keine Anzeichen dafür, dass es speziell gegen Finnland gerichtet war.</li><li>Am Freitagabend meldete das Verteidigungsministerium eine mögliche Verletzung des Luftraums durch ein russisches Militärflugzeug nahe Porvoo in Südfinnland. Grenzwächter untersuchen den Fall.</li><li>SRF-Analyst Fredy Gsteiger sagt, der Flugkörpertyp ist KH-101. Russland exportiert ihn offiziell nicht, und nur wenige andere Länder besitzen ihn.</li><li>Gsteiger sagt, ein Navigationsfehler sei nicht auszuschliessen, wenn der Flugkörper für die Ukraine bestimmt war. Wäre es absichtlich geschehen, müsste die NATO reagieren.</li><li>Der Kreml-Sprecher Peskow sagte, der Flugkörper könnte von überall her stammen. SRF nennt das unglaubwürdig.</li><li>NATO-Chef Mark Rutte sicherte Finnland volle Unterstützung zu. Die NATO hat keine dringenden Gespräche einberufen und Artikel 5, ihre gegenseitige Verteidigungsklausel, nicht ausgelöst. Die USA haben sich nicht geäussert. SCMP zeigt nur eine Vorschau: Polens Armee sagte, am Samstag sei eine russische Drohne auf ihrem Staatsgebiet abgestürzt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Fears grow that the war in Ukraine could spill over into NATO countries.</span><span class="de" lang="de">Es wächst die Sorge, dass der Krieg in der Ukraine auf NATO-Staaten übergreifen könnte.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/verteidigung-finnland-und-polen-melden-mutmassliche-luftraumverletzungen-durch-russland/100280312.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/vorfaelle-in-nato-staat-irrtum-oder-angriff-russland-verletzt-erneut-finnischen-luftraum" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-8dc0c4efd9" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Hackers steal corporate funds from crypto exchange Coinbase</span><span class="de" lang="de">Hacker stehlen Firmengelder der Krypto-Börse Coinbase</span></h2>
+    <img src="https://images.handelsblatt.com/whLjtmniy2b-/cover/900/506/0/0/107/106/0.5/0.5/coinbase.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Coinbase, a US crypto exchange where people trade digital currencies, says hackers stole company funds. Customer money was not affected.</span><span class="de" lang="de">Coinbase, eine US-Krypto-Börse, an der Menschen digitale Währungen handeln, sagt, Hacker hätten Firmengelder gestohlen. Kundengelder waren nicht betroffen.</span></p>
+    
+    <ul class="en"><li>Hackers exploited a programming bug and took &#39;a small amount&#39; from company funds, Coinbase said on Friday. The bug is now fixed.</li><li>Security chief Jeff Lunglhofer said on X that the company is pursuing those responsible and trying to recover the money.</li><li>Coinbase confirmed the attack only after an unverified post on X claimed about $80 million was taken. Coinbase gave no exact sum.</li><li>Rival Binance lost $6.3 billion to thieves two months ago, Handelsblatt reports.</li><li>Worries that AI could crack digital security codes also weigh on the whole crypto market.</li><li>SRF&#39;s live ticker lists more Swiss cases on the same day. RailAway data on about 31,000 customers leaked; passwords and payment data stayed safe.</li><li>Electronics retailer Interdiscount, part of the Coop group, was hit. Order-related data leaked. Other victims include Zermatt Bergbahnen and online services in canton Solothurn.</li></ul>
+    <ul class="de" lang="de"><li>Hacker nutzten einen Programmierfehler aus und nahmen «einen kleinen Betrag» aus den Firmengeldern, wie Coinbase am Freitag mitteilte. Der Fehler ist inzwischen behoben.</li><li>Sicherheitschef Jeff Lunglhofer schrieb auf X, die Firma verfolge die Verantwortlichen und versuche, das Geld zurückzuholen.</li><li>Coinbase bestätigte den Angriff erst, nachdem ein nicht überprüfter Beitrag auf X behauptet hatte, es seien rund 80 Millionen Dollar abgeflossen. Coinbase nannte keine genaue Summe.</li><li>Die Konkurrentin Binance verlor vor zwei Monaten 6,3 Milliarden Dollar an Diebe, berichtet das Handelsblatt.</li><li>Befürchtungen, dass KI digitale Sicherheitscodes knacken könnte, belasten auch den gesamten Kryptomarkt.</li><li>Der Live-Ticker von SRF nennt am selben Tag weitere Schweizer Fälle. Daten von RailAway über rund 31&#39;000 Kundinnen und Kunden sind abgeflossen; Passwörter und Zahlungsdaten blieben sicher.</li><li>Die Elektronikhändlerin Interdiscount, Teil der Coop-Gruppe, war betroffen. Bestelldaten sind abgeflossen. Weitere Opfer sind die Zermatt Bergbahnen und Online-Dienste im Kanton Solothurn.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how often companies, including Swiss ones, are hit by cyberattacks.</span><span class="de" lang="de">Es zeigt, wie häufig Firmen, auch Schweizer, Ziel von Cyberangriffen werden.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/krypto-hacker-erbeuten-firmengelder-bei-kryptoboerse-coinbase/100280358.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-firmengelder-bei-kryptoboerse-coinbase" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e535281e45" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Ebola outbreak out of control: over 7,000 deaths in DR Congo</span><span class="de" lang="de">Ebola-Ausbruch ausser Kontrolle: über 7000 Tote in der DR Kongo</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/198d4b3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Ebola outbreak in DR Congo (Congo-Kinshasa) has killed more than 7,000 people. The virus is spreading faster than control measures can stop it.</span><span class="de" lang="de">Der Ebola-Ausbruch in der DR Kongo (Kongo-Kinshasa) hat über 7000 Menschen getötet. Das Virus breitet sich schneller aus, als die Massnahmen es eindämmen können.</span></p>
+    
+    <ul class="en"><li>Government data published Saturday show 7,021 deaths. Ebola is a deadly virus. In mid-December, there were 6,635 deaths.</li><li>Nearly 14,000 confirmed cases are registered in eight provinces. In mid-December, there were 13,278 infected people.</li><li>The death rate among infected people, meaning the share who died, passed 50% in December. More than half of those infected have died.</li><li>Most new infections are in North Kivu province. In some areas there, the death rate is above 60%.</li><li>Experts say a high death rate points to gaps in monitoring, case detection and access to medical care.</li><li>The African disease agency Africa CDC says over 60% of deaths happen outside Ebola treatment centres.</li><li>The outbreak was declared on 15 May. It is Congo&#39;s 17th and worst so far. It is caused by the Bundibugyo variant of Ebola virus.</li><li>No approved vaccine or treatment exists for this variant. Only West Africa&#39;s 2014–2016 epidemic was bigger, with over 28,600 infected and over 11,000 dead.</li></ul>
+    <ul class="de" lang="de"><li>Regierungsdaten, die am Samstag veröffentlicht wurden, zeigen 7021 Todesfälle. Ebola ist ein tödliches Virus. Mitte Dezember waren es 6635 Todesfälle.</li><li>Fast 14&#39;000 bestätigte Fälle sind in acht Provinzen registriert. Mitte Dezember waren 13&#39;278 Menschen infiziert.</li><li>Die Sterblichkeit unter Infizierten, also der Anteil der Gestorbenen, überschritt im Dezember 50 Prozent. Mehr als die Hälfte der Infizierten ist gestorben.</li><li>Die meisten neuen Infektionen gibt es in der Provinz Nord-Kivu. In einigen Gebieten dort liegt die Sterblichkeit über 60 Prozent.</li><li>Experten sagen, eine hohe Sterblichkeit weise auf Lücken bei der Überwachung, bei der Fallerkennung und beim Zugang zu medizinischer Versorgung hin.</li><li>Die afrikanische Seuchenbehörde Africa CDC sagt, über 60 Prozent der Todesfälle ereignen sich ausserhalb von Ebola-Behandlungszentren.</li><li>Der Ausbruch wurde am 15. Mai erklärt. Es ist der 17. und bisher schlimmste Ausbruch im Kongo. Er wird durch die Bundibugyo-Variante des Ebolavirus verursacht.</li><li>Für diese Variante gibt es keinen zugelassenen Impfstoff und keine Behandlung. Nur die Epidemie in Westafrika 2014–2016 war grösser, mit über 28&#39;600 Infizierten und über 11&#39;000 Toten.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/ausbruch-ausser-kontrolle-mehr-als-7000-ebola-tote-in-kongo-kinshasa" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-beef27b3fe" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Cuba rules out surrender to US amid military tensions</span><span class="de" lang="de">Kuba schliesst Kapitulation vor den USA aus inmitten militärischer Spannungen</span></h2>
+    <img src="https://images.handelsblatt.com/mrYfA-OW6Sas/cover/900/506/0/0/107/106/0.5/0.5/lage-in-kuba.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Cuba&#39;s president says Cuba will not surrender if the US attacks. US warships and aircraft have moved near Cuba, fuelling talk of a possible US operation.</span><span class="de" lang="de">Kubas Präsident sagt, Kuba werde nicht kapitulieren, falls die USA angreifen. US-Kriegsschiffe und Flugzeuge haben sich in die Nähe Kubas bewegt und befeuern Spekulationen über eine mögliche US-Operation.</span></p>
+    
+    <ul class="en"><li>President Miguel Díaz-Canel spoke in Santa Clara, state media reported. He said there would be &#39;no surrender and no surprises&#39;.</li><li>A US warship was seen off Cuba&#39;s coast. The US military moved at least 22 tanker aircraft, planes that refuel other planes, to Florida bases over 24 hours, flight data shows (SCMP). The bases are 145 km from Cuba.</li><li>A Reuters-verified video shows the US ship &#39;USS Hershel Woody Williams&#39; about 12 km off Cuba on Christmas Eve, with helicopters on deck.</li><li>US Southern Command, the military region covering the Caribbean, says it is running naval and amphibious exercises. These include near Guantánamo Bay, a US naval base in Cuba that the US has controlled since 1903.</li><li>NBC News reported that several hundred soldiers may move to Guantánamo for exercises in the coming weeks. The Pentagon (US defence ministry) calls such moves routine and does not comment on hypothetical operations.</li><li>On 3 January 2026, US forces struck Caracas at night and captured Venezuelan leader Nicolás Maduro. They took him to New York. Trump has threatened Cuba since then.</li><li>Trump wants political and economic change in communist-led Cuba. He has also threatened to take over the island. He said something will happen within two years.</li><li>Washington has squeezed Cuba&#39;s oil supply with tariff threats on oil suppliers and a blockade of sanctioned Venezuelan tankers. The result is long power cuts, shortages and a severe economic crisis. Havana says the US embargo breaks international law.</li></ul>
+    <ul class="de" lang="de"><li>Präsident Miguel Díaz-Canel sprach in Santa Clara, berichteten staatliche Medien. Er sagte, es werde «keine Kapitulation und keine Überraschungen» geben.</li><li>Ein US-Kriegsschiff wurde vor Kubas Küste gesichtet. Das US-Militär verlegte innerhalb von 24 Stunden mindestens 22 Tankflugzeuge, also Flugzeuge, die andere Flugzeuge betanken, zu Stützpunkten in Florida, wie Flugdaten zeigen (SCMP). Die Stützpunkte sind 145 km von Kuba entfernt.</li><li>Ein von Reuters geprüftes Video zeigt das US-Schiff «USS Hershel Woody Williams» am Heiligabend etwa 12 km vor Kuba, mit Helikoptern auf dem Deck.</li><li>Das US Southern Command, das für die Karibik zuständige Militärkommando, sagt, es führe Marine- und Landungsübungen durch. Diese finden unter anderem nahe der Guantánamo Bay statt, einem US-Marinestützpunkt auf Kuba, den die USA seit 1903 kontrollieren.</li><li>NBC News berichtete, dass in den kommenden Wochen mehrere hundert Soldaten für Übungen nach Guantánamo verlegt werden könnten. Das Pentagon (US-Verteidigungsministerium) nennt solche Verlegungen routinemässig und äussert sich nicht zu hypothetischen Operationen.</li><li>Am 3. Januar 2026 griffen US-Streitkräfte nachts Caracas an und nahmen den venezolanischen Machthaber Nicolás Maduro gefangen. Sie brachten ihn nach New York. Seither hat Trump Kuba gedroht.</li><li>Trump will politischen und wirtschaftlichen Wandel im kommunistisch regierten Kuba. Er hat auch gedroht, die Insel zu übernehmen. Er sagte, innerhalb von zwei Jahren werde etwas passieren.</li><li>Washington hat Kubas Ölversorgung unter Druck gesetzt: mit Zolldrohungen gegen Öllieferanten und einer Blockade sanktionierter venezolanischer Tanker. Die Folge sind lange Stromausfälle, Engpässe und eine schwere Wirtschaftskrise. Havanna sagt, das US-Embargo verstosse gegen das Völkerrecht.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/spannungen-usa-kuba-kuba-schliesst-kapitulation-vor-den-usa-aus/100280352.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/americas/article/3379419/us-military-tight-lipped-after-warship-spotted-cubas-coast" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.srf.ch/news/international/us-kriegsschiff-vor-kuba-maritime-und-amphibische-uebungen-us-militaer-haelt-sich-bedeckt" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-75113fb208" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">China&#39;s automaker profits fall nearly 30% despite record exports</span><span class="de" lang="de">Gewinne chinesischer Autohersteller sinken um fast 30 Prozent trotz Rekordexporten</span></h2>
+    <img src="https://images.handelsblatt.com/EpSlTfin8eoI/cover/900/506/0/0/0/0/0.5/0.5/chinesische-e-autos-vor-dem-export.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Profits at China&#39;s big carmakers fell almost 30% in the first 11 months of this year. Exports boomed, but weak home demand and price wars hurt the industry.</span><span class="de" lang="de">Die Gewinne der grossen chinesischen Autohersteller sind in den ersten elf Monaten dieses Jahres um fast 30 Prozent gesunken. Die Exporte boomten, doch die schwache Nachfrage im Inland und Preiskriege setzen der Branche zu.</span></p>
+    
+    <ul class="en"><li>China&#39;s statistics office published the figures on Sunday. Profits at the larger carmakers fell 28.5% compared with the same period last year.</li><li>Domestic car sales fell 23% to about 19 million vehicles, according to the CAAM car makers&#39; association.</li><li>Car exports rose more than 62%, to over 10 million vehicles for the first time.</li><li>Beijing is trying to stop the heavy discounting between carmakers. The price war continues.</li><li>Industrial profits overall rose 14.8%. About two-thirds of that gain came from electronics, whose profits more than doubled, helped by the AI boom.</li><li>Overall industrial profit growth slowed sharply in November, to 4.9%, down from 20.1% in October.</li><li>Separately, Handelsblatt reports Chinese brands reached about 18.7% of plug-in hybrid and electric car sales in Europe, January to November. A year earlier it was 9.7%. Plug-in hybrids have a petrol engine and a battery that charges from a socket. Data came from the firm Dataforce.</li><li>BMW, Mercedes and Volkswagen together held about 21.8% of that market, over six points less than a year earlier. For battery-only electric cars, the gap to Chinese brands is still larger.</li></ul>
+    <ul class="de" lang="de"><li>Chinas Statistikamt veröffentlichte die Zahlen am Sonntag. Die Gewinne der grösseren Autohersteller sanken im Vergleich zum Vorjahreszeitraum um 28,5 Prozent.</li><li>Der Absatz im Inland sank um 23 Prozent auf rund 19 Millionen Fahrzeuge, laut dem Autoverband CAAM.</li><li>Die Autoexporte stiegen um mehr als 62 Prozent auf über 10 Millionen Fahrzeuge, erstmals überhaupt.</li><li>Peking versucht, die starken Rabatte zwischen den Autoherstellern zu stoppen. Der Preiskrieg geht weiter.</li><li>Die Industriegewinne insgesamt stiegen um 14,8 Prozent. Rund zwei Drittel dieses Zuwachses kamen aus der Elektronikbranche, deren Gewinne sich mehr als verdoppelten, unterstützt vom KI-Boom.</li><li>Das Wachstum der Industriegewinne insgesamt verlangsamte sich im November stark auf 4,9 Prozent, nach 20,1 Prozent im Oktober.</li><li>Das Handelsblatt berichtet zudem, dass chinesische Marken von Januar bis November rund 18,7 Prozent der Verkäufe von Plug-in-Hybriden und Elektroautos in Europa erreichten. Ein Jahr zuvor waren es 9,7 Prozent. Plug-in-Hybride haben einen Benzinmotor und eine Batterie, die an der Steckdose geladen wird. Die Daten stammen von der Firma Dataforce.</li><li>BMW, Mercedes und Volkswagen hielten zusammen rund 21,8 Prozent dieses Marktes, über sechs Prozentpunkte weniger als ein Jahr zuvor. Bei reinen Batterie-Elektroautos ist der Abstand zu chinesischen Marken noch grösser.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Chinese brands are taking market share from German carmakers in Europe.</span><span class="de" lang="de">Chinesische Marken erobern in Europa Marktanteile von deutschen Autoherstellern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/konjunktur-gewinne-in-chinas-autobranche-brechen-um-fast-30-prozent-ein/100280380.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/unternehmen/industrie/autobauer-so-greift-china-2027-die-europaeischen-hersteller-an/100275966.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e4a6de5c44" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Israel reports killing senior Hezbollah member; Iraq on high alert</span><span class="de" lang="de">Israel meldet Tötung eines hochrangigen Hisbollah-Mitglieds; Irak in höchster Alarmbereitschaft</span></h2>
+    <img src="https://images.handelsblatt.com/NO9iFv8Qi5GX/cover/900/506/31/97/90/178/0.5/0.5/flagge-von-israel.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Israel says it killed Hezbollah&#39;s chief of staff, Bilal Abu Issa, in an air strike near Beirut. It is the first Israeli strike near the Lebanese capital in months.</span><span class="de" lang="de">Israel sagt, es habe Hisbollahs Stabschef Bilal Abu Issa bei einem Luftangriff nahe Beirut getötet. Es ist der erste israelische Angriff in der Nähe der libanesischen Hauptstadt seit Monaten.</span></p>
+    
+    <ul class="en"><li>The strike hit Dohat al-Hoss, a few kilometres south of Beirut. Hezbollah is a Lebanese armed group and political party. It had not commented at first.</li><li>Lebanese security sources said at least one person died. There may be more victims.</li><li>The Israeli army said Abu Issa had held the post for about a year. Israeli media say he is the third Hezbollah chief of staff Israel has killed.</li><li>The army said it acted to remove an “imminent threat”. It gave no further details. Israel&#39;s new prime minister, Gadi Eisenkot, leads the government.</li><li>Israeli journalist Barak Ravid reports Israel informed the US government in advance.</li><li>A US-brokered ceasefire has held since 19 June 2026, but both sides accuse each other of violations. Israel still controls parts of south Lebanon, which the Lebanese government calls illegal occupation.</li><li>Military analyst Danny Citrinowicz sees a risk of escalation. Hezbollah can hardly leave the killing unanswered, and Iran must weigh a possible response.</li><li>Hezbollah has protested since early December against a plan by Prime Minister Nawaf Salam&#39;s government to disarm the group. Israel and the US also demand disarmament. Hezbollah refuses until Israel withdraws from the south and stops its attacks.</li></ul>
+    <ul class="de" lang="de"><li>Der Angriff traf Dohat al-Hoss, einige Kilometer südlich von Beirut. Die Hisbollah ist eine libanesische bewaffnete Gruppe und politische Partei. Sie hatte zunächst nicht Stellung genommen.</li><li>Libanesische Sicherheitskreise sagten, mindestens eine Person sei gestorben. Es könnte weitere Opfer geben.</li><li>Die israelische Armee sagte, Abu Issa habe den Posten etwa ein Jahr lang innegehabt. Israelische Medien sagen, er sei der dritte Stabschef der Hisbollah, den Israel getötet hat.</li><li>Die Armee erklärte, sie habe gehandelt, um eine «unmittelbar bevorstehende Bedrohung» zu beseitigen. Weitere Details nannte sie nicht. Israels neuer Ministerpräsident Gadi Eisenkot führt die Regierung.</li><li>Der israelische Journalist Barak Ravid berichtet, Israel habe die US-Regierung im Voraus informiert.</li><li>Ein von den USA vermittelter Waffenstillstand hält seit dem 19. Juni 2026, doch beide Seiten werfen einander Verstösse vor. Israel kontrolliert weiterhin Teile des Südlibanons, was die libanesische Regierung als illegale Besetzung bezeichnet.</li><li>Der Militäranalyst Danny Citrinowicz sieht die Gefahr einer Eskalation. Die Hisbollah kann die Tötung kaum unbeantwortet lassen, und der Iran muss eine mögliche Reaktion abwägen.</li><li>Die Hisbollah protestiert seit Anfang Dezember gegen einen Plan von Ministerpräsident Nawaf Salam, die Gruppe zu entwaffnen. Auch Israel und die USA fordern die Entwaffnung. Die Hisbollah lehnt dies ab, bis Israel sich aus dem Süden zurückzieht und seine Angriffe einstellt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">A strike this close to Beirut raises the risk of wider fighting in the region.</span><span class="de" lang="de">Ein Angriff in dieser Nähe zu Beirut erhöht das Risiko eines breiteren Kriegs in der Region.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/nahost-konflikt-israel-meldet-toetung-von-hochrangigem-hisbollah-mitglied-im-libanon/100136895.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/israel-hisbollah-konflikt-erstmals-seit-monaten-greift-israel-wieder-nahe-beirut-an/100280344.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.scmp.com/news/world/middle-east/article/3379424/israel-says-it-killed-hezbollah-chief-staff-lebanon" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e874ff5760" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Russia resumes missile strikes on Kyiv after Christmas truce</span><span class="de" lang="de">Russland nimmt Raketenangriffe auf Kyiv nach Weihnachtswaffenruhe wieder auf</span></h2>
+    <img src="https://images.handelsblatt.com/qMoHJHtwqYJ6/cover/900/506/0/0/107/106/0.5/0.5/ukraine-krieg-charkiw.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Russia fired missiles and drones at Ukraine soon after a two-day, US-brokered Christmas ceasefire ended on Friday evening. One person died in Kyiv, and thousands of flats lost heating.</span><span class="de" lang="de">Russland feuerte Raketen und Drohnen auf die Ukraine, kurz nachdem am Freitagabend eine zweitägige, von den USA vermittelte Weihnachtswaffenruhe endete. In Kyiv starb eine Person, und Tausende Wohnungen verloren die Heizung.</span></p>
+    
+    <ul class="en"><li>The truce ended at 22:01 Central European Time. Russia then fired ballistic missiles, which fall steeply after flight, and attack drones at Ukraine.</li><li>Kyiv mayor Vitali Klitschko reported explosions and told residents to stay in shelters. Military-linked warning apps counted about a dozen missiles hitting the city.</li><li>Ukraine&#39;s civil defence said one person died and 13 were hurt in Kyiv. A hit on infrastructure cut the water supply.</li><li>SRF, citing President Volodymyr Zelensky, reports 3,000 flats in Kyiv have no heating. Russia confirmed it shelled a power plant in Kyiv&#39;s Darnytsia district.</li><li>Power cuts hit Kyiv and the regions of Volyn, Zhytomyr and Zaporizhzhia. Repairs and district heating restoration are expected to take several days. The power company Yasno aims for at least one short power supply per household each day.</li><li>In the city of Zaporizhzhia, a nine-storey block was hit. The regional administration reported one dead and several injured.</li><li>Zelensky accused Putin of trying to discredit US diplomacy. He said Russia attacked heavily just before and after the truce.</li><li>During the truce, both sides reported violations at the front. Russia counted 5,924 by Ukraine, mostly from small piloted FPV drones. Ukraine counted 7,383 by Russia and 129 Russian assaults.</li></ul>
+    <ul class="de" lang="de"><li>Die Waffenruhe endete um 22:01 Uhr mitteleuropäischer Zeit. Danach feuerte Russland ballistische Raketen, die nach dem Flug steil abstürzen, sowie Angriffsdrohnen auf die Ukraine.</li><li>Der Bürgermeister von Kyiv, Vitali Klitschko, meldete Explosionen und forderte die Bevölkerung auf, in Schutzräumen zu bleiben. Militärnahe Warn-Apps zählten rund ein Dutzend Raketen, die die Stadt trafen.</li><li>Der ukrainische Zivilschutz teilte mit, in Kyiv sei eine Person gestorben und 13 seien verletzt worden. Ein Treffer an der Infrastruktur unterbrach die Wasserversorgung.</li><li>Die SRF berichtet unter Berufung auf Präsident Volodymyr Zelensky, dass in Kyiv 3000 Wohnungen ohne Heizung sind. Russland bestätigte, dass es ein Kraftwerk im Stadtteil Darnytsia in Kyiv beschossen hat.</li><li>In Kyiv sowie in den Regionen Volyn, Zhytomyr und Zaporizhzhia kam es zu Stromausfällen. Reparaturen und die Wiederherstellung der Fernwärme dürften mehrere Tage dauern. Der Energieversorger Yasno strebt für jeden Haushalt täglich mindestens eine kurze Stromversorgung an.</li><li>In der Stadt Zaporizhzhia wurde ein neungeschossiger Wohnblock getroffen. Die Regionalverwaltung meldete einen Toten und mehrere Verletzte.</li><li>Zelensky warf Putin vor, die US-Diplomatie in Misskredit bringen zu wollen. Er sagte, Russland habe kurz vor und nach der Waffenruhe massiv angegriffen.</li><li>Während der Waffenruhe meldeten beide Seiten Verstösse an der Front. Russland zählte 5924 Verstösse der Ukraine, vor allem durch kleine, bemannte FPV-Drohnen. Die Ukraine zählte 7383 Verstösse durch Russland und 129 russische Angriffe.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Repeated strikes on Kyiv&#39;s power and heating leave many households without heat in winter.</span><span class="de" lang="de">Wiederholte Angriffe auf Stromnetz und Heizung in Kyiv lassen im Winter viele Haushalte ohne Wärme.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/ukraine-krieg-nach-weihnachtspause-schiesst-russland-wieder-mit-raketen/100280260.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-selenski-3000-wohnungen-in-kiew-ohne-heizung" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-2726187e27" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">German industrial output falls for fifth consecutive period</span><span class="de" lang="de">Industrieproduktion in Deutschland sinkt zum fünften Mal in Folge</span></h2>
+    <img src="https://images.handelsblatt.com/d3n7fjE3GN8q/cover/900/506/0/0/53/54/0.5/0.5/wettbewerbsfaehige-stromkosten-und-verlaessliche-energiepolitische-rahmenbedingungen-sind-entscheidend.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Federation of German Industry (BDI), the main industry lobby group, says German industry is in worsening trouble. Production will fall for a fifth straight year in 2026.</span><span class="de" lang="de">Der Bundesverband der Deutschen Industrie (BDI), der wichtigste Industrieverband, sagt, die Lage der deutschen Industrie verschlechtere sich. Die Produktion wird 2026 das fünfte Jahr in Folge sinken.</span></p>
+    
+    <ul class="en"><li>BDI managing director Tanja Gönner told the German Press Agency (dpa), “the situation is getting worse”. She blamed the loss of investment and production abroad.</li><li>The BDI expects industrial output to fall 1.5% in 2026. Many firms are running at low capacity.</li><li>Earlier BDI figures show about 15,000 industrial jobs are lost each month.</li><li>Gönner said small and mid-sized firms are closing. Supply chains are breaking as a result.</li><li>She said lost production does not come back. She called on the federal government to improve conditions so firms invest in Germany again.</li></ul>
+    <ul class="de" lang="de"><li>BDI-Geschäftsführerin Tanja Gönner sagte der Deutschen Presse-Agentur (dpa): «Die Lage wird schlechter». Sie machte dafür den Verlust von Investitionen und Produktion im Ausland verantwortlich.</li><li>Der BDI erwartet für 2026 einen Rückgang der Industrieproduktion um 1,5 Prozent. Viele Firmen sind nur schwach ausgelastet.</li><li>Frühere BDI-Zahlen zeigen, dass jeden Monat rund 15&#39;000 Industriearbeitsplätze verloren gehen.</li><li>Gönner sagte, kleine und mittlere Firmen würden schliessen. Dadurch brechen die Lieferketten auseinander.</li><li>Verlorene Produktion komme nicht zurück, sagte sie. Sie forderte die Bundesregierung auf, die Rahmenbedingungen zu verbessern, damit Firmen wieder in Deutschland investieren.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Continued job losses and factory closures weaken Germany&#39;s industrial base and local employment.</span><span class="de" lang="de">Anhaltender Stellenabbau und Fabrikschliessungen schwächen die industrielle Basis Deutschlands und die Beschäftigung vor Ort.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/industrie-lage-spitzt-sich-zu-produktion-geht-zurueck/100280305.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3d3c3b1911" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">AI-driven attacks push up cyber insurance claims</span><span class="de" lang="de">KI-gestützte Angriffe treiben Schadenfälle bei Cyberversicherungen in die Höhe</span></h2>
+    <img src="https://images.handelsblatt.com/deU7kKGucWHu/cover/900/506/0/0/117/116/0.5/0.5/archiv-11.01.2019-baden-wuerttemberg-neckarsulm-illustration-tasten-einer-beleuchteten-tastatu.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hackers using AI are causing more insurance claims. Some cyber insurers may now have to raise prices or drop products.</span><span class="de" lang="de">Hacker, die KI einsetzen, verursachen mehr Versicherungsfälle. Einige Cyberversicherer müssen nun möglicherweise die Preise erhöhen oder Produkte streichen.</span></p>
+    
+    <ul class="en"><li>Cyber insurance pays companies for losses caused by hacks. Prices have fallen for years.</li><li>Jürgen Reinhart, cyber chief at Munich Re, says some insurers may have set prices too low.</li><li>Reinhart believes some insurers entered the market at prices that were barely profitable.</li><li>With claims now high, some insurers risk losing money. Reinhart expects some to raise premiums (yearly fees) or withdraw products.</li><li>Munich Re is a reinsurer (an insurer for other insurers) listed in Germany&#39;s DAX, the top stock index.</li><li>Munich Re wrote 1.7 billion dollars in cyber premiums in 2025. It estimates the global market at 15 to 16 billion dollars.</li><li>Munich Re says it has always priced more cautiously. It will shrink its cyber portfolio slightly at year-end, exiting some unprofitable business.</li></ul>
+    <ul class="de" lang="de"><li>Eine Cyberversicherung zahlt Firmen Schäden, die durch Hackerangriffe entstehen. Die Prämien sind jahrelang gesunken.</li><li>Jürgen Reinhart, Cyber-Chef bei Munich Re, sagt, einige Versicherer hätten ihre Preise möglicherweise zu tief angesetzt.</li><li>Reinhart glaubt, dass einige Versicherer zu Preisen in den Markt eingestiegen sind, die kaum Gewinn abwarfen.</li><li>Da die Schadenfälle nun hoch sind, riskieren einige Versicherer Verluste. Reinhart erwartet, dass einige die Prämien (Jahresbeiträge) erhöhen oder Produkte zurückziehen.</li><li>Munich Re ist ein Rückversicherer (ein Versicherer für Versicherer) und im DAX, dem wichtigsten deutschen Aktienindex, gelistet.</li><li>Munich Re nahm 2025 Cyber-Prämien von 1,7 Milliarden Dollar ein. Den weltweiten Markt schätzt der Konzern auf 15 bis 16 Milliarden Dollar.</li><li>Munich Re sagt, sie habe ihre Prämien schon immer vorsichtiger kalkuliert. Zum Jahresende wird sie ihr Cyber-Portfolio leicht verkleinern und sich aus einigen unrentablen Geschäften zurückziehen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Companies may pay higher premiums for cyber cover, or some policies may disappear.</span><span class="de" lang="de">Firmen könnten für Cyberversicherungen höhere Prämien zahlen, oder einzelne Policen könnten ganz verschwinden.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-zu-knapp-kalkuliert-cyberversicherer-muessen-preise-erhoehen/100278511.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-44303f8b75" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Zurich government seats up in April 2027 election</span><span class="de" lang="de">Zurich: Vier Regierungssitze stehen im April 2027 zur Wahl</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/SVP-Huebscher2-706x1024.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">This Inside Paradeplatz column is opinion. It looks at the April vote for the Zurich cantonal government, the regional executive.</span><span class="de" lang="de">Diese Kolumne von Inside Paradeplatz ist eine Meinung. Sie befasst sich mit der Aprilwahl für den Regierungsrat des Kantons Zurich, die kantonale Exekutive.</span></p>
+    
+    <ul class="en"><li>Four of the seven seats in the Zurich cantonal government are up for election in April.</li><li>Centre-right parties have held the majority so far. Two newcomers must win to keep it, according to the column.</li><li>The two newcomers are Andri Silberschmidt of the FDP (Free Democratic Party) and Martin Hübscher of the SVP (Swiss People&#39;s Party).</li><li>The column says Silberschmidt looks set to win after the first polls. Hübscher risks being left out.</li><li>Hübscher was photographed with Natalie Rickli, a current Zurich government member. The column calls his joke about her sexist and dumb.</li><li>Hübscher was also pictured with Jacqueline Badran, a left-wing national councillor. The column says this wins him votes on both wings.</li><li>Silberschmidt was pictured in the Kronenhalle, a Zurich restaurant, wearing a sweater. The column jokes that its booking system was once hacked.</li><li>Silberschmidt says he began a banking apprenticeship at the Zürcher Kantonalbank at 15. The column speculates a wealthy father-in-law may fund his campaign, without giving proof.</li></ul>
+    <ul class="de" lang="de"><li>Vier der sieben Sitze im Regierungsrat des Kantons Zurich stehen im April zur Wahl.</li><li>Die Mitte-rechts-Parteien stellen bisher die Mehrheit. Laut der Kolumne müssen zwei Neulinge gewinnen, damit sie diese halten können.</li><li>Die beiden Neulinge sind Andri Silberschmidt von der FDP (Freisinnig-Demokratische Partei) und Martin Hübscher von der SVP (Schweizerische Volkspartei).</li><li>Die Kolumne schreibt, Silberschmidt scheine nach den ersten Umfragen gewinnen zu können. Hübscher riskiere, nicht gewählt zu werden.</li><li>Hübscher wurde zusammen mit Natalie Rickli, einem aktuellen Mitglied der Zurich-Regierung, fotografiert. Die Kolumne nennt seinen Witz über sie sexistisch und dumm.</li><li>Hübscher wurde auch mit Jacqueline Badran, einer linken Nationalrätin, abgebildet. Die Kolumne sagt, ihm bringe das Stimmen aus beiden Flügeln.</li><li>Silberschmidt wurde im Restaurant Kronenhalle in Zurich im Pullover abgebildet. Die Kolumne scherzt, das Reservationssystem des Lokals sei einmal gehackt worden.</li><li>Silberschmidt sagt, er habe mit 15 eine Banklehre bei der Zürcher Kantonalbank begonnen. Die Kolumne vermutet, ein vermögender Schwiegervater könnte seinen Wahlkampf finanzieren, liefert dafür aber keine Belege.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The April vote decides who sits in the Zurich cantonal government, which sets regional policy.</span><span class="de" lang="de">Die Aprilwahl entscheidet, wer im Regierungsrat des Kantons Zurich sitzt, der die kantonale Politik bestimmt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/26/andri-in-der-kronenhalle-huebscher-mit-badrin-im-blick/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-99c2f6fcc9" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Switzerland alone in running to host 2038 Winter Olympics</span><span class="de" lang="de">Schweiz allein im Rennen um Olympische Winterspiele 2038</span></h2>
+    
+    
+    <p class="gist"><span class="en">Switzerland is the only candidate in talks with the IOC (International Olympic Committee) to host the 2038 Winter Olympics. The final decision comes in April 2027.</span><span class="de" lang="de">Die Schweiz ist die einzige Kandidatin in Gesprächen mit dem IOC (International Olympic Committee) über die Austragung der Olympischen Winterspiele 2038. Die endgültige Entscheidung fällt im April 2027.</span></p>
+    
+    <ul class="en"><li>The IOC admitted Switzerland alone into its &#39;Targeted Dialogue&#39;, a talks phase for selected bidders.</li><li>The IOC will decide in late April 2027 in Punta Cana, Dominican Republic.</li><li>The Swiss plan uses ten cantons and 14 municipalities. Existing venues would be reused, with temporary facilities only where needed.</li><li>Parliament approved a federal contribution of 200 million Swiss francs (CHF). The Council of States voted 43 to 0 for it.</li><li>Another 200 million francs from private backers would cover any losses (a deficit guarantee).</li><li>Over 80% of funding would come from private money, ticket sales and IOC payments. The model still must prove itself in negotiations.</li><li>The IOC still wants guarantees from cantons and municipalities. The private guarantee and some temporary venues are still under negotiation.</li><li>Swiss Olympic president Ruth Metzler-Arnold is a former justice minister who knows Bern&#39;s politics well.</li></ul>
+    <ul class="de" lang="de"><li>Das IOC hat die Schweiz als einzige Bewerberin in den «Targeted Dialogue» aufgenommen, eine Gesprächsphase für ausgewählte Bewerber.</li><li>Das IOC entscheidet Ende April 2027 in Punta Cana in der Dominikanischen Republik.</li><li>Der Schweizer Plan stützt sich auf zehn Kantone und 14 Gemeinden. Bestehende Sportanlagen würden genutzt, provisorische Anlagen nur, wo nötig.</li><li>Das Parlament genehmigte einen Bundesbeitrag von 200 Millionen Franken (CHF). Der Ständerat stimmte mit 43 zu 0 Stimmen dafür.</li><li>Weitere 200 Millionen Franken von privaten Geldgebern würden allfällige Verluste decken (eine Defizitgarantie).</li><li>Über 80 Prozent der Finanzierung würden aus privaten Mitteln, Ticketverkäufen und Zahlungen des IOC stammen. Das Modell muss sich in den Verhandlungen noch bewähren.</li><li>Das IOC verlangt weiterhin Garantien von Kantonen und Gemeinden. Die private Garantie und einige provisorische Anlagen sind noch in Verhandlung.</li><li>Die Präsidentin von Swiss Olympic, Ruth Metzler-Arnold, ist eine ehemalige Justizministerin und kennt die Berner Politik bestens.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">If the IOC accepts the bid, Switzerland would host Winter Olympics for the first time since 1948.</span><span class="de" lang="de">Falls das IOC die Bewerbung annimmt, würde die Schweiz zum ersten Mal seit 1948 Olympische Winterspiele austragen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/26/olympia-2038-schweiz-greift-nach-letztem-schnee/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4e435763ac" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">OSCE chair: Norway, Azerbaijan, Austria, Armenia through 2030</span><span class="de" lang="de">OSCE-Vorsitz: Norwegen, Aserbaidschan, Österreich und Armenien bis 2030</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/c16493.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The OSCE&#39;s Permanent Council recommended four countries as chairs for 2027 to 2030. Georgia dropped its opposition to a Swiss compromise.</span><span class="de" lang="de">Der Ständige Rat der OSCE empfahl vier Länder als Vorsitz für 2027 bis 2030. Georgien zog seine Opposition gegen einen Schweizer Kompromiss zurück.</span></p>
+    
+    <ul class="en"><li>The OSCE (Organization for Security and Co-operation in Europe) has 57 member states. It is based in Vienna and is the world&#39;s largest regional security body.</li><li>The recommended chairs are Norway, Azerbaijan, Austria and Armenia. Foreign ministers still need to confirm them.</li><li>Swiss Federal Councillor (minister) Ignazio Cassis, the current chair, called the decision &#39;a big step&#39; on X.</li><li>Georgia had earlier rejected the Swiss compromise. It now agrees, and a working group will study an alphabetical rotation system.</li><li>The decision goes through a five-day silence procedure. It passes unless a member objects in writing.</li><li>Foreign ministers failed to agree on a chair at their December meeting in Lugano. All members must agree for decisions to pass.</li><li>Cassis warned that without a chair, the OSCE could be paralysed. He said the US and Russia must show political will.</li><li>Norway&#39;s Prime Minister Jonas Støre said the US, Germany, France and Britain asked his country to chair. He said Russia would not block it.</li></ul>
+    <ul class="de" lang="de"><li>Die OSCE (Organisation für Sicherheit und Zusammenarbeit in Europa) hat 57 Mitgliedstaaten. Sie hat ihren Sitz in Wien und ist die grösste regionale Sicherheitsorganisation der Welt.</li><li>Als Vorsitz empfohlen sind Norwegen, Aserbaidschan, Österreich und Armenien. Die Aussenministerinnen und Aussenminister müssen sie noch bestätigen.</li><li>Bundesrat Ignazio Cassis, der aktuelle Vorsitzende, nannte den Entscheid auf X «einen grossen Schritt».</li><li>Georgien hatte den Schweizer Kompromiss zuvor abgelehnt. Nun stimmt es zu, und eine Arbeitsgruppe wird ein System mit alphabetischer Rotation prüfen.</li><li>Der Entscheid durchläuft ein fünftägiges Schweigeverfahren. Er gilt als angenommen, sofern kein Mitglied schriftlich Einspruch erhebt.</li><li>Die Aussenminister konnten sich an ihrem Treffen im Dezember in Lugano nicht auf einen Vorsitz einigen. Für Entscheide müssen alle Mitglieder zustimmen.</li><li>Cassis warnte, ohne Vorsitz könnte die OSCE gelähmt werden. Die USA und Russland müssten politischen Willen zeigen.</li><li>Norwegens Premierminister Jonas Støre sagte, die USA, Deutschland, Frankreich und Grossbritannien hätten sein Land gebeten, den Vorsitz zu übernehmen. Russland werde dies nicht blockieren.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The OSCE is one of few forums where Russia and Ukraine&#39;s Western allies both sit, so its health matters.</span><span class="de" lang="de">Die OSCE ist eines der wenigen Foren, in denen Russland und die westlichen Verbündeten der Ukraine gemeinsam sitzen, deshalb ist ihre Funktionsfähigkeit wichtig.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/nach-langem-ringen-einigung-auf-osze-vorsitz-loesung-georgien-gibt-widerstand-auf" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e4f08de3ab" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Serbia votes Sunday; Radomir Saicic expected to win presidency</span><span class="de" lang="de">Serbien wählt am Sonntag; Radomir Saicic dürfte die Präsidentschaft gewinnen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/d38df8.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Radomir Saicic is set to succeed Aleksandar Vucic as Serbia&#39;s president. Vucic resigned in September and cannot run again because of a term limit.</span><span class="de" lang="de">Radomir Saicic wird voraussichtlich Aleksandar Vucic als Präsident Serbiens ablösen. Vucic trat im September zurück und darf wegen der Amtszeitbeschränkung nicht erneut antreten.</span></p>
+    
+    <ul class="en"><li>Vucic&#39;s party will not field its own candidate, likely to avoid another defeat.</li><li>Another win for the student list, which took the October parliamentary election, is seen as a formality.</li><li>Saicic is a professor of organic chemistry at the University of Belgrade. Colleagues know him as strict but fair.</li><li>He says the office&#39;s constitutional limits were exceeded for years. The constitution makes the presidency mostly ceremonial. Real power lies with the prime minister.</li><li>Vucic nonetheless made all key decisions as president, despite that limited role.</li><li>Saicic is conservative and right-wing, with nationalist remarks. He called Kosovo &#39;temporarily occupied&#39; and wants it fully back in Serbia someday, without saying how.</li><li>He said Russia has done more for Serbia&#39;s territorial integrity than the government. He wants good ties with Russia and the EU. He calls EU membership a separate political decision.</li><li>After his 1992 doctorate, he spent several months as a commander in the war. Where and what he did is unknown, which worries Croatia and Bosnia-Herzegovina. BelTA, the Belarusian state news agency, only reports election-monitoring contacts. Only previews were readable.</li></ul>
+    <ul class="de" lang="de"><li>Vucics Partei stellt keinen eigenen Kandidaten auf, wohl um eine weitere Niederlage zu vermeiden.</li><li>Ein weiterer Sieg der Studentenliste, die bei der Parlamentswahl im Oktober gewonnen hat, gilt als Formsache.</li><li>Saicic ist Professor für organische Chemie an der Universität Belgrad. Kollegen kennen ihn als streng, aber gerecht.</li><li>Er sagt, die verfassungsmässigen Grenzen des Amts seien jahrelang überschritten worden. Die Verfassung macht die Präsidentschaft vor allem zu einem repräsentativen Amt. Die eigentliche Macht liegt beim Premierminister.</li><li>Vucic traf als Präsident trotz dieser begrenzten Rolle alle wichtigen Entscheidungen.</li><li>Saicic ist konservativ und rechts, mit nationalistischen Äusserungen. Er bezeichnete das Kosovo als «vorübergehend besetzt» und will es eines Tages vollständig zurück in Serbien, ohne zu sagen, wie.</li><li>Er sagte, Russland habe mehr für die territoriale Integrität Serbiens getan als die Regierung. Er wünscht gute Beziehungen zu Russland und zur EU. Den EU-Beitritt nennt er eine eigenständige politische Entscheidung.</li><li>Nach seinem Doktorat 1992 verbrachte er mehrere Monate als Kommandant im Krieg. Wo und was er genau tat, ist unbekannt, was Kroatien und Bosnien-Herzegowina beunruhigt. BelTA, die staatliche belarussische Nachrichtenagentur, berichtet nur über Kontakte zur Wahlbeobachtung. Nur Vorschauen waren lesbar.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/praesidentschaftswahlen-serbien-wer-ist-der-designierte-praesident-radomir-saicic" target="_blank" rel="noopener">SRF News</a> · <a href="https://eng.belta.by/politics/view/election-commissions-of-belarus-serbia-discuss-presidential-election-campaign-191089-2026/" target="_blank" rel="noopener">BelTA</a> · <a href="https://eng.belta.by/politics/view/belarusian-observers-start-monitoring-presidential-election-in-serbia-191085-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ceac2048bd" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Nigeria: about 40 dead in crush at food aid distribution</span><span class="de" lang="de">Nigeria: rund 40 Tote bei Gedränge an Lebensmittelausgabe</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/59fe59b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Crowds rushing for free food at Christmas handouts in Nigeria killed about 40 people. Two incidents happened on consecutive days.</span><span class="de" lang="de">Menschenmengen, die bei Weihnachtsausgaben nach kostenlosem Essen drängten, haben in Nigeria rund 40 Menschen getötet. Zwei Vorfälle ereigneten sich an aufeinanderfolgenden Tagen.</span></p>
+    
+    <ul class="en"><li>On the second Christmas day, about 20 women were trampled in Bauchi state, in the north.</li><li>The deaths happened at the governor&#39;s annual Christmas event at his residence. The crowd broke through the gate.</li><li>On the first Christmas day, 19 people died in Calabar, in the southeast state of Cross River.</li><li>In Calabar, a crowd stormed a senator&#39;s property, expecting him to hand out rice. The senator says he invited no one. Police are investigating.</li><li>In December 2024, 67 people died in three similar incidents in one week. Among them were 35 children at a party in Ibadan.</li><li>Nigeria has about 240 million people, with very large income gaps. The UN World Food Programme says about 35 million people face acute hunger.</li><li>Ongoing violence is worsening hunger, especially in the north.</li></ul>
+    <ul class="de" lang="de"><li>Am zweiten Weihnachtstag wurden im nördlichen Bundesstaat Bauchi rund 20 Frauen niedergetrampelt.</li><li>Die Todesfälle ereigneten sich bei der jährlichen Weihnachtsveranstaltung des Gouverneurs in seiner Residenz. Die Menge durchbrach das Tor.</li><li>Am ersten Weihnachtstag starben in Calabar, im südöstlichen Bundesstaat Cross River, 19 Menschen.</li><li>In Calabar stürmte eine Menschenmenge das Grundstück eines Senators, in der Erwartung, dass er Reis verteilen werde. Der Senator sagt, er habe niemanden eingeladen. Die Polizei ermittelt.</li><li>Im Dezember 2024 kamen bei drei ähnlichen Vorfällen innerhalb einer Woche 67 Menschen ums Leben. Darunter waren 35 Kinder bei einer Feier in Ibadan.</li><li>Nigeria hat rund 240 Millionen Einwohner, mit sehr grossen Einkommensunterschieden. Das Welternährungsprogramm der UNO spricht von rund 35 Millionen Menschen, die akut von Hunger bedroht sind.</li><li>Anhaltende Gewalt verschärft den Hunger, besonders im Norden.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/ausgabe-von-weihnachtsspenden-nigeria-dutzende-tote-bei-gedraenge-um-essensspenden" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e9e9196924" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Robotics boom raises question of how schools prepare children</span><span class="de" lang="de">Robotik-Boom wirft Frage auf, wie Schulen Kinder vorbereiten</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/bc1c9f.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Lucerne University of Teacher Education (PH Luzern) is teaching schoolchildren about robotics with industry help. The aim is to get more girls into technical careers.</span><span class="de" lang="de">Die Pädagogische Hochschule Luzern (PH Luzern) unterrichtet Schulkinder mit Unterstützung der Industrie in Robotik. Ziel ist es, mehr Mädchen für technische Berufe zu gewinnen.</span></p>
+    
+    <ul class="en"><li>PH Luzern works with elevator maker Schindler in Ebikon, Lucerne. Schindler uses robots to assemble parts inside elevator shafts.</li><li>Teachers will be able to use local examples in lessons. Lecturer Andrea Maria Schmid says children should meet robotics already in primary school.</li><li>The non-profit IngCH Mint for our future supports the project. MINT means maths, computing, natural sciences and technology. Its head is Lea Hasler.</li><li>Recent PISA 2025 data shows girls and boys score equally well in science. PISA is an international school test run by the OECD.</li><li>Girls still choose technical jobs less often. Experts blame a lack of role models and gender stereotypes.</li><li>Most primary teachers are women. Schmid says women feel less capable of teaching robotics, due to stereotypes.</li><li>A Swiss MINT study found parents expect less technical ability from daughters than from sons.</li><li>Schindler&#39;s HR head, Dominique Widmer, says girls link technology with dirt and hard physical work. She wants earlier hands-on experience. Schindler still gets enough applications, but expects a skilled-worker shortage.</li></ul>
+    <ul class="de" lang="de"><li>Die PH Luzern arbeitet mit dem Aufzughersteller Schindler in Ebikon bei Luzern zusammen. Schindler setzt Roboter ein, um Teile in Aufzugschächten zu montieren.</li><li>Lehrpersonen sollen lokale Beispiele im Unterricht nutzen können. Dozentin Andrea Maria Schmid sagt, Kinder sollten schon in der Primarschule mit Robotik in Kontakt kommen.</li><li>Die gemeinnützige Organisation IngCH Mint for our future unterstützt das Projekt. MINT steht für Mathematik, Informatik, Naturwissenschaften und Technik. Ihre Leiterin ist Lea Hasler.</li><li>Neue Daten von PISA 2025 zeigen, dass Mädchen und Jungen in Naturwissenschaften gleich gut abschneiden. PISA ist ein internationaler Schultest, der von der OECD durchgeführt wird.</li><li>Mädchen wählen technische Berufe trotzdem seltener. Fachleute führen dies auf fehlende Vorbilder und Geschlechterstereotype zurück.</li><li>Die meisten Primarlehrpersonen sind Frauen. Schmid sagt, Frauen fühlen sich wegen Stereotypen weniger fähig, Robotik zu unterrichten.</li><li>Eine Schweizer MINT-Studie zeigt, dass Eltern den Töchtern weniger technische Fähigkeiten zutrauen als den Söhnen.</li><li>Dominique Widmer, Leiter Human Resources bei Schindler, sagt, Mädchen verbänden Technik mit Schmutz und harter körperlicher Arbeit. Widmer wünscht sich früher praktische Erfahrungen. Schindler erhält noch genügend Bewerbungen, rechnet aber mit einem Fachkräftemangel.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/roboter-in-der-industrie-robotik-boomt-wie-bringen-wir-das-unseren-kindern-bei" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-0131a5e127" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Avalanche danger closes several roads in Tyrol and East Tyrol</span><span class="de" lang="de">Lawinengefahr sperrt mehrere Strassen in Tirol und Osttirol</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/fed036.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Heavy snow in Austria&#39;s Tyrol and East Tyrol has blocked roads and raised avalanche danger. Several roads stay closed.</span><span class="de" lang="de">Starker Schneefall im österreichischen Tirol und Osttirol hat Strassen blockiert und die Lawinengefahr erhöht. Mehrere Strassen bleiben gesperrt.</span></p>
+    
+    <ul class="en"><li>Three roads in East Tyrol remain closed, including those through the Defereggental and Virgental valleys. Authorities expect the closures to last until Saturday.</li><li>Roads in the Zillertal and Pitztal valleys have reopened. A road near Landeck also reopened after a rockfall.</li><li>Avalanche warnings are at level four on the five-step scale. Authorities expect many spontaneous and large avalanches.</li><li>A helicopter is flying reconnaissance for the avalanche commissions. Authorities review the situation continuously and will consider lifting closures.</li><li>On Friday, a 52-year-old man and his 17-year-old son were hit by an avalanche on the Dachstein. Both were lightly injured and rescued.</li><li>They were skiing off-piste in deep fresh snow. They had avalanche gear and probably triggered the slide themselves. Other skiers alerted help.</li><li>Up to one metre of new snow is forecast in some regions. Lower areas saw heavy rain.</li><li>A mudslide in Matrei in East Tyrol moved 300 metres downhill and buried a path. No one was hurt, and no buildings were damaged. Salzburg and Upper Austria also had heavy snow at high altitudes.</li></ul>
+    <ul class="de" lang="de"><li>Drei Strassen in Osttirol bleiben gesperrt, darunter jene durch das Defereggental und das Virgental. Die Behörden rechnen damit, dass die Sperren bis Samstag andauern.</li><li>Strassen in den Tälern Zillertal und Pitztal sind wieder offen. Auch eine Strasse bei Landeck wurde nach einem Steinschlag wieder freigegeben.</li><li>Die Lawinenwarnung steht auf Stufe vier der fünfstufigen Skala. Die Behörden erwarten viele spontane und grosse Lawinen.</li><li>Ein Helikopter fliegt für die Lawinenkommissionen Erkundungsflüge. Die Behörden beurteilen die Lage laufend und prüfen, Sperren aufzuheben.</li><li>Am Freitag wurden ein 52-jähriger Mann und sein 17-jähriger Sohn am Dachstein von einer Lawine erfasst. Beide wurden leicht verletzt und gerettet.</li><li>Sie fuhren abseits der Pisten durch tiefen Neuschnee. Sie hatten Lawinenausrüstung dabei und haben die Lawine vermutlich selbst ausgelöst. Andere Skifahrer alarmierten die Rettung.</li><li>In einigen Regionen werden bis zu einem Meter Neuschnee erwartet. In tieferen Lagen fiel starker Regen.</li><li>Ein Murenabgang in Matrei in Osttirol ging 300 Meter talwärts und verschüttete einen Weg. Niemand wurde verletzt, und Gebäude wurden nicht beschädigt. Auch Salzburg und Oberösterreich hatten in höheren Lagen starken Schnee.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/international/schnee-in-oesterreich-strassen-in-tirol-und-osttirol-wegen-lawinengefahr-gesperrt" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9757c69cf0" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Frölunda beats US College Selects 4-3 at Spengler Cup</span><span class="de" lang="de">Frölunda schlägt US College Selects 4:3 am Spengler Cup</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/594764.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Frölunda, a Swedish ice hockey club, beat the US Collegiate Selects 4-3 in the opening game of the Spengler Cup in Davos. The game was decided in the third period.</span><span class="de" lang="de">Frölunda, ein schwedischer Eishockeyklub, gewann das Eröffnungsspiel des Spengler Cups in Davos gegen die US Collegiate Selects 4:3. Die Entscheidung fiel im dritten Drittel.</span></p>
+    
+    <ul class="en"><li>The Spengler Cup is a traditional ice hockey tournament in Davos, Switzerland.</li><li>The US side is a team of college players, averaging 21.5 years old. Michael Hage scored the first goal in the 11th minute.</li><li>Frölunda goalie Lars Johansson, 39, left after a collision about 14 minutes in. Tobias Normann replaced him.</li><li>Henrik Tömmernes equalised on a power play (a numerical advantage) in the 26th minute, 19 seconds after an opponent&#39;s penalty.</li><li>Martins Lavins put the US ahead 2-1 in the 45th minute.</li><li>Three goals came within 83 seconds of the 49th to 51st minutes. Frölunda led 3-2 after Liam Elofsson scored, then Chris Pelosi made it 3-3.</li><li>Liam Dower Nilsson scored the winner about four minutes before the end, set up by Elofsson.</li><li>Frölunda missed chances to add an empty-net goal late on. The US nearly equalised, but Normann made a strong save.</li></ul>
+    <ul class="de" lang="de"><li>Der Spengler Cup ist ein traditionsreiches Eishockeyturnier in Davos, Schweiz.</li><li>Die US-Mannschaft besteht aus Collegespielern mit einem Durchschnittsalter von 21,5 Jahren. Michael Hage erzielte in der 11. Minute das erste Tor.</li><li>Frölunda-Goalie Lars Johansson, 39, verliess nach einem Zusammenprall etwa in der 14. Minute das Feld. Tobias Normann kam für ihn.</li><li>Henrik Tömmernes glich in der 26. Minute im Powerplay (einer zahlenmässigen Überzahl) aus, 19 Sekunden nach einer Strafe gegen einen Gegner.</li><li>Martins Lavins brachte die USA in der 45. Minute mit 2:1 in Führung.</li><li>Drei Tore fielen innerhalb von 83 Sekunden zwischen der 49. und 51. Minute. Frölunda führte 3:2, nachdem Liam Elofsson getroffen hatte, dann glich Chris Pelosi zum 3:3 aus.</li><li>Liam Dower Nilsson erzielte rund vier Minuten vor Schluss den Siegtreffer, vorbereitet von Elofsson.</li><li>Frölunda verpasste in der Schlussphase Chancen, mit einem Treffer ins leere Tor nachzulegen. Die USA kamen dem Ausgleich nahe, doch Normann hielt stark.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/sport/eishockey/spengler-cup/3-tore-innert-83-sekunden-mit-viel-spektakel-froelunda-ringt-die-college-boys-nieder" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e435853f0c" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Houthi drone strike on Yemen school kills 7, wounds 60</span><span class="de" lang="de">Huthi-Drohnenangriff auf Schule im Jemen tötet 7, verletzt 60</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/e4a33324-0603-4ef1-b04e-078cf0310e9b_8f6ab47d.jpg?itok=dw0YAroI&amp;v=1798299141" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Houthi drone strike hit a school sheltering displaced people in Taiz, Yemen, on Saturday. Seven civilians died and 60 were wounded, according to the government.</span><span class="de" lang="de">Ein Drohnenangriff der Huthi traf am Samstag eine Schule in Taiz im Jemen, in der Vertriebene Schutz gefunden hatten. Laut der Regierung starben sieben Zivilisten, 60 wurden verletzt.</span></p>
+    
+    <ul class="en"><li>The school in Taiz, a city in central Yemen, was sheltering displaced people when it was hit.</li><li>The figures come from Majed Abdullah Al-Nuzaily, military spokesperson for Yemen&#39;s internationally recognised government, posting on social media.</li><li>Al-Nuzaily said the Houthis keep committing crimes against civilians in Taiz.</li><li>The Houthis are an armed group in Yemen that is aligned with Iran.</li><li>The strike comes amid escalating fighting between the Houthis and government forces.</li><li>This is a short preview. The text cuts off, so the Houthis&#39; response and other details are not included.</li></ul>
+    <ul class="de" lang="de"><li>Die Schule in Taiz, einer Stadt im Zentrum des Jemen, beherbergte Vertriebene, als sie getroffen wurde.</li><li>Die Angaben stammen von Majed Abdullah Al-Nuzaily, dem Militärsprecher der international anerkannten Regierung des Jemen, der sie in den sozialen Medien veröffentlichte.</li><li>Al-Nuzaily sagte, die Huthi begingen weiterhin Verbrechen gegen Zivilisten in Taiz.</li><li>Die Huthi sind eine bewaffnete Gruppe im Jemen, die mit dem Iran verbündet ist.</li><li>Der Angriff erfolgt inmitten eskalierender Kämpfe zwischen den Huthi und Regierungstruppen.</li><li>Dies ist eine kurze Vorschau. Der Text bricht ab, daher fehlen die Reaktion der Huthi und weitere Details.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/middle-east/article/3379414/houthi-drone-strike-yemen-school-kills-7-wounds-60" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5999bab341" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Optimism fades in US-China ties as Xi-Trump final years begin</span><span class="de" lang="de">Optimismus in den US-China-Beziehungen schwindet, wenn die letzten Jahre von Xi und Trump beginnen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/cb7bbdb7-4095-41cf-bee9-77023ee749ae_3a582531.jpg?itok=8uXg8GbK&amp;v=1798269744" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Optimism about US-China ties is fading as 2027 begins. US President Donald Trump and Chinese leader Xi Jinping met four times in 2026.</span><span class="de" lang="de">Der Optimismus über die US-China-Beziehungen schwindet mit Beginn des Jahres 2027. US-Präsident Donald Trump und der chinesische Staatschef Xi Jinping trafen sich 2026 viermal.</span></p>
+    
+    <ul class="en"><li>2026 started with cautious hope for better US-China relations, after more than a decade of tension.</li><li>Trump and Xi met four times during the year and showed public friendliness.</li><li>Their meetings helped keep a fragile trade truce in place, a pause in trade fights such as tariffs.</li><li>Strategic competition between the two powers continued beneath the surface.</li><li>The article says political calculations are shifting on both sides, and the truce&#39;s durability is now in doubt.</li><li>This is a short preview. The text cuts off, so specific plans and details are not included.</li></ul>
+    <ul class="de" lang="de"><li>2026 begann mit vorsichtiger Hoffnung auf bessere US-China-Beziehungen, nach mehr als einem Jahrzehnt der Spannungen.</li><li>Trump und Xi trafen sich im Laufe des Jahres viermal und zeigten sich öffentlich freundlich.</li><li>Ihre Treffen halfen, einen fragilen Handelswaffenstillstand aufrechtzuerhalten, also eine Pause in Handelskonflikten wie Zöllen.</li><li>Der strategische Wettbewerb zwischen den beiden Mächten ging unter der Oberfläche weiter.</li><li>Der Artikel sagt, dass sich die politischen Überlegungen auf beiden Seiten verschieben und die Dauerhaftigkeit des Waffenstillstands nun fraglich ist.</li><li>Dies ist eine kurze Vorschau. Der Text bricht ab, daher fehlen konkrete Pläne und Details.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">US-China ties shape global trade and tariffs, which can affect prices and supply chains.</span><span class="de" lang="de">Die US-China-Beziehungen prägen den globalen Handel und die Zölle, was Preise und Lieferketten beeinflussen kann.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/china/diplomacy/article/3379392/final-two-years-xi-trump-what-can-they-do-each-other" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-b442f738b1" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Lawmakers urge Hong Kong to weigh firms&#39; capacity on cybersecurity rules</span><span class="de" lang="de">Gesetzgeber fordern Hongkong auf, die Kapazitäten der Firmen bei den Cybersicherheitsregeln zu berücksichtigen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/032a84cd-9664-468b-843b-9c172994fa9b_54f39993.jpg?itok=Lkup0HKA&amp;v=1798265030" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Hong Kong lawmakers and a business group want the proposed 48-hour data breach reporting rule to account for firms&#39; capacity to comply.</span><span class="de" lang="de">Hongkonger Gesetzgeber und ein Wirtschaftsverband wollen, dass die vorgeschlagene Meldepflicht für Datenlecks innerhalb von 48 Stunden die Fähigkeit der Firmen zur Einhaltung berücksichtigt.</span></p>
+    
+    <ul class="en"><li>The government proposes 18 new measures to strengthen Hong Kong&#39;s cybersecurity after a recent wave of cyberattacks.</li><li>One proposal requires data users to notify the privacy watchdog and affected people within 48 hours of a data breach.</li><li>The changes would amend the Personal Data (Privacy) Ordinance, Hong Kong&#39;s main personal data privacy law.</li><li>Lawmaker Peter Shiu Ka-fai, who represents the wholesale and retail sector, said on Saturday that many micro, small and medium-sized enterprises (MSMEs) are concerned.</li><li>Firms may need more than 48 hours to find out which clients a breach affected.</li><li>Lawmakers and a business association urge authorities to weigh firms&#39; ability to meet the requirements and fines.</li><li>They also urge authorities to strike a balance on what must be reported.</li><li>The article does not give the size of the fines or when the proposal will be decided.</li></ul>
+    <ul class="de" lang="de"><li>Die Regierung schlägt 18 neue Massnahmen vor, um Hongkongs Cybersicherheit nach einer jüngsten Welle von Cyberangriffen zu stärken.</li><li>Ein Vorschlag verpflichtet Datenverantwortliche, den Datenschutzbeauftragten und die betroffenen Personen innerhalb von 48 Stunden nach einem Datenleck zu benachrichtigen.</li><li>Die Änderungen würden die Personal Data (Privacy) Ordinance ändern, Hongkongs wichtigstes Gesetz zum Schutz personenbezogener Daten.</li><li>Gesetzgeber Peter Shiu Ka-fai, der den Gross- und Detailhandel vertritt, sagte am Samstag, dass viele Kleinst-, Klein- und mittlere Unternehmen (MSMEs) besorgt seien.</li><li>Firmen benötigen unter Umständen mehr als 48 Stunden, um herauszufinden, welche Kunden von einem Datenleck betroffen sind.</li><li>Gesetzgeber und ein Wirtschaftsverband fordern die Behörden auf, die Fähigkeit der Firmen zur Erfüllung der Anforderungen und der Bussen zu berücksichtigen.</li><li>Sie fordern die Behörden zudem auf, ein Gleichgewicht bei der Frage zu finden, was gemeldet werden muss.</li><li>Der Artikel nennt weder die Höhe der Bussen noch den Zeitpunkt, zu dem über den Vorschlag entschieden wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Companies holding customer data in Hong Kong could face tighter reporting deadlines and fines.</span><span class="de" lang="de">Firmen, die in Hongkong Kundendaten speichern, könnten strengeren Meldefristen und Bussen gegenüberstehen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3379384/consider-firms-capacity-handle-heightened-cybersecurity-measures-lawmakers-urge" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-41c80e2bf3" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">China&#39;s navy pairs manned patrol planes with drones to hunt submarines</span><span class="de" lang="de">Chinas Marine kombiniert bemannte Patrouillenflugzeuge mit Drohnen zur U-Boot-Jagd</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/fe46a849-cf01-4306-a5d1-709bd0e306c3_8824c233.jpg?itok=2BZHaFNl&amp;v=1798003524" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Chinese military magazine says China&#39;s navy now pairs crewed patrol planes with drones to hunt submarines. It cited a recent exercise.</span><span class="de" lang="de">Eine chinesische Militärzeitschrift sagt, Chinas Marine setzt bei der U-Boot-Jagd nun bemannte Patrouillenflugzeuge mit Drohnen zusammen. Sie verwies auf eine jüngste Übung.</span></p>
+    
+    <ul class="en"><li>The magazine describes China&#39;s anti-submarine warfare (ASW, hunting enemy submarines) as increasingly built on crewed aircraft and drones.</li><li>In the exercise, a People&#39;s Liberation Army (PLA, China&#39;s military) Navy patrol plane worked with an unmanned aerial vehicle (UAV, a drone).</li><li>Together they searched for a simulated hostile submarine, in coordinated sweeps.</li><li>The magazine says this points to a shift toward integrated, networked operations. Only a short preview was readable, so exercise details are missing.</li></ul>
+    <ul class="de" lang="de"><li>Die Zeitschrift beschreibt die U-Boot-Abwehr (ASW, die Jagd auf feindliche U-Boote) als zunehmend auf bemannten Flugzeugen und Drohnen aufgebaut.</li><li>Bei der Übung arbeitete ein Patrouillenflugzeug der People&#39;s Liberation Army (PLA, Chinas Militär) Navy mit einem unbemannten Luftfahrzeug (UAV, einer Drohne) zusammen.</li><li>Gemeinsam suchten sie in koordinierten Suchflügen nach einem simulierten feindlichen U-Boot.</li><li>Die Zeitschrift sagt, dies deute auf eine Entwicklung hin zu integrierten, vernetzten Einsätzen hin. Nur eine kurze Vorschau war lesbar, daher fehlen Details zur Übung.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It signals China is adding drones to its naval anti-submarine capabilities.</span><span class="de" lang="de">Es zeigt, dass China seinen Fähigkeiten zur U-Boot-Abwehr bei der Marine Drohnen hinzufügt.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/china/military/article/3379080/how-chinas-navy-teaming-manned-patrol-planes-drones-hunt-submarines" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-fb8d8aa138" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Livi Bank suspends FPS transfers after detecting unusual app activity</span><span class="de" lang="de">Livi Bank setzt FPS-Überweisungen aus, nachdem ungewöhnliche App-Aktivität festgestellt wurde</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/27/b0349136-d97f-4822-8b28-5185fda90b50_7679c323.jpg?itok=zL816ahQ&amp;v=1798342081" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Livi Bank, a Hong Kong app-only bank, has suspended instant transfers on its app after spotting unusual activity. It has not said when they will return.</span><span class="de" lang="de">Livi Bank, eine Hongkonger Bank, die ausschliesslich per App funktioniert, hat Sofortüberweisungen in ihrer App ausgesetzt, nachdem sie ungewöhnliche Aktivität festgestellt hat. Sie hat nicht gesagt, wann diese wieder verfügbar sein werden.</span></p>
+    
+    <ul class="en"><li>Livi Bank is a virtual bank (a bank that works only through an app, with no branches). Bank of China (Hong Kong) backs it.</li><li>Faster Payment System (FPS, Hong Kong&#39;s instant bank transfer service) is suspended for Livi customers.</li><li>On Friday, the bank found &#34;limited unusual activity&#34; on its app. It said on Saturday.</li><li>Livi reports no unauthorised transactions so far. It apologised for the inconvenience and cited network security as the reason.</li><li>Only a short preview was readable, so further details are not available.</li></ul>
+    <ul class="de" lang="de"><li>Livi Bank ist eine virtuelle Bank (eine Bank, die nur über eine App funktioniert, ohne Filialen). Die Bank of China (Hongkong) unterstützt sie.</li><li>Das Faster Payment System (FPS, Hongkongs Dienst für Sofortüberweisungen) ist für Livi-Kunden ausgesetzt.</li><li>Am Freitag stellte die Bank in ihrer App «begrenzte ungewöhnliche Aktivität» fest. Sie teilte dies am Samstag mit.</li><li>Livi meldet bisher keine unautorisierten Transaktionen. Sie entschuldigte sich für die Unannehmlichkeiten und nannte die Netzwerksicherheit als Grund.</li><li>Nur eine kurze Vorschau war lesbar, daher sind keine weiteren Details verfügbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Customers cannot make instant transfers until the bank restores the service.</span><span class="de" lang="de">Kunden können keine Sofortüberweisungen tätigen, bis die Bank den Dienst wiederherstellt.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/hong-kong/society/article/3379431/hong-kongs-livi-bank-suspends-fps-transfers-app-after-detecting-unusual-activity" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-dad16bc982" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">AI-generated microdramas outpace live-action hit on Chinese platform</span><span class="de" lang="de">Von KI erstellte Mikrodramen überholen Hit mit echten Schauspielern auf chinesischer Plattform</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/dad789c5-c5c1-44be-bd80-7618baaf9ca7_c1b22bc1.jpg?itok=N2RFFJWk&amp;v=1798292675" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">AI-generated short dramas are outdrawing human-made ones on a Chinese platform. A veteran producer says this signals a major shift in the industry.</span><span class="de" lang="de">Von KI generierte Kurzdramen übertreffen von Menschen gemachte auf einer chinesischen Plattform. Ein erfahrener Produzent sagt, dies signalisiere einen grossen Wandel in der Branche.</span></p>
+    
+    <ul class="en"><li>Microdramas are short, serialised videos made for phones. China leads the trend, according to the article.</li><li>Producer Xu Guodong, with nearly two decades in entertainment, made a live-action microdrama. He spent almost six months casting top actors.</li><li>The live-action show drew more than 1 billion views and won an industry award in September.</li><li>On the platform where it streamed, it still ranked below AI-generated shows in popularity.</li><li>Xu sees this as a warning that another industry shift is under way. The preview did not give more detail.</li></ul>
+    <ul class="de" lang="de"><li>Mikrodramen sind kurze, in Folgen erscheinende Videos für Smartphones. Laut dem Artikel ist China bei diesem Trend führend.</li><li>Produzent Xu Guodong, der seit fast zwei Jahrzehnten in der Unterhaltungsbranche tätig ist, drehte ein Mikrodrama mit echten Schauspielern. Er verbrachte fast sechs Monate damit, Top-Darsteller zu besetzen.</li><li>Die Show mit echten Schauspielern erreichte über 1 Milliarde Aufrufe und gewann im September einen Branchenpreis.</li><li>Auf der Plattform, auf der sie gestreamt wurde, lag sie bei der Beliebtheit weiterhin hinter von KI generierten Shows.</li><li>Xu sieht darin eine Warnung, dass ein weiterer Branchenwandel im Gange ist. Die Vorschau gab keine weiteren Details.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">AI-made shows may replace human-made productions in a growing short-video market.</span><span class="de" lang="de">Von KI erstellte Shows könnten menschlich produzierte Produktionen in einem wachsenden Markt für Kurzvideos ersetzen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/economy/china-economy/article/3379253/can-ai-topple-live-action-china-leads-trend-microdramas-captivate-global-audiences" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-af59f60ad9" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Expert: 2027 will be a turning point in cognitive warfare and beyond</span><span class="de" lang="de">Expertin: 2027 wird ein Wendepunkt in der kognitiven Kriegsführung und darüber hinaus</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798295683_191086_big.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A Russian academic, speaking on a Belarusian state news outlet&#39;s show, says 2027 will be a turning point in cognitive warfare. Cognitive warfare means influencing how people think.</span><span class="de" lang="de">Eine russische Wissenschaftlerin sagt in einer Sendung eines staatlichen belarussischen Nachrichtenportals, 2027 werde ein Wendepunkt in der kognitiven Kriegsführung sein. Kognitive Kriegsführung bedeutet, die Art und Weise zu beeinflussen, wie Menschen denken.</span></p>
+    
+    <ul class="en"><li>Elena Ponomareva is a political science professor at Moscow State Institute of International Relations (MGIMO), a Russian university.</li><li>She spoke on BelTA&#39;s &#34;V Teme&#34; (&#34;On Point&#34;) show. BelTA is Belarus&#39;s state news agency.</li><li>She said an ideological agenda is taking shape in Russian society. The aim is to win what she calls the &#34;war of ideas.&#34;</li><li>Only a short preview was readable, so her specific claims about 2027 are not available.</li></ul>
+    <ul class="de" lang="de"><li>Elena Ponomareva ist Professorin für Politikwissenschaft am Moskauer Staatlichen Institut für Internationale Beziehungen (MGIMO), einer russischen Universität.</li><li>Sie sprach in der Sendung «V Teme» («Auf den Punkt») von BelTA. BelTA ist die staatliche Nachrichtenagentur Belarus&#39;.</li><li>Sie sagte, in der russischen Gesellschaft bilde sich eine ideologische Agenda heraus. Ziel sei es, den von ihr so genannten «Krieg der Ideen» zu gewinnen.</li><li>Nur eine kurze Vorschau war lesbar, daher sind ihre konkreten Aussagen zu 2027 nicht verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/expert-2027-will-be-a-turning-point-in-cognitive-warfare-and-beyond-191086-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ddd6051daa" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Dairy, beef production seen as key growth drivers for Vitebsk Oblast agriculture</span><span class="de" lang="de">Milchwirtschaft und Rindfleischproduktion gelten als wichtige Wachstumstreiber für die Landwirtschaft im Gebiet Witebsk</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1798291789_191083_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The governor of Vitebsk Oblast, a region in Belarus, named dairy and beef farming as the main growth drivers for regional agriculture. He said this after reporting to President Aleksandr Lukashenko.</span><span class="de" lang="de">Der Gouverneur des Gebiets Witebsk in Belarus nannte Milchwirtschaft und Rindermast als wichtigste Wachstumstreiber für die regionale Landwirtschaft. Dies sagte er, nachdem er Präsident Aleksandr Lukashenko Bericht erstattet hatte.</span></p>
+    
+    <ul class="en"><li>Pavel Muraveiko, governor of Vitebsk Oblast, made the statements to reporters.</li><li>He had just given a report to Belarusian President Aleksandr Lukashenko on 26 December.</li><li>He said building dairy complexes (large dairy farm sites) will drive growth.</li><li>Beef cattle farming is also named as a primary growth driver.</li><li>BelTA, the Belarusian state news agency, reported this. Only a short preview was readable, so no figures or timelines are available.</li></ul>
+    <ul class="de" lang="de"><li>Pavel Muraveiko, Gouverneur des Gebiets Witebsk, machte die Aussagen gegenüber Journalisten.</li><li>Er hatte dem belarussischen Präsidenten Aleksandr Lukashenko am 26. Dezember gerade Bericht erstattet.</li><li>Er sagte, der Bau von Milchkomplexen (grosse Milchviehbetriebe) werde das Wachstum vorantreiben.</li><li>Auch die Rindermast wird als wichtiger Wachstumstreiber genannt.</li><li>BelTA, die staatliche belarussische Nachrichtenagentur, berichtete darüber. Nur eine kurze Vorschau war lesbar, daher sind keine Zahlen oder Zeitpläne verfügbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/dairy-beef-production-seen-as-key-growth-drivers-for-vitebsk-oblast-agriculture-191083-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
