@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+
+<title>Daily Brief · 2027-01-01</title>
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--text:#16161a;--muted:#5f5f66;--line:#e3e0da;
+  --accent:#c2410c;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --ph-l:46%;--ph-s:58%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f11;--card:#1a1a1e;--text:#f1f1f3;--muted:#a3a3ad;--line:#2a2a30;
+  --accent:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.4);--ph-l:34%;--ph-s:45%;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:3px solid var(--text)}
+.mast .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mast h1{margin:2px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+.mast .stats{color:var(--muted);font-size:.9rem}
+
+/* thumbnails + placeholders */
+.img{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h) var(--ph-s) var(--ph-l)),hsl(calc(var(--h) + 40) var(--ph-s) calc(var(--ph-l) - 12%)))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
+  color:rgba(255,255,255,.92);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-align:center}
+
+/* cards */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:hsl(var(--h) 70% 38%);}
+@media (prefers-color-scheme:dark){.tag{color:hsl(var(--h) 80% 70%)}}
+.card h3{margin:0;font-size:1.08rem;line-height:1.28;font-weight:780;letter-spacing:-.012em}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.also{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:4px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Top N */
+.top{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:22px}
+.top .card:first-child{grid-row:span 2}
+.top .card:first-child h3{font-size:clamp(1.4rem,2.6vw,1.95rem);line-height:1.15;font-weight:850;letter-spacing:-.025em}
+.top .card:first-child p{font-size:1.02rem}
+.top .card:first-child .img{aspect-ratio:auto;flex:1;min-height:240px}
+.top .card:first-child .body{flex:0 0 auto;padding:16px 20px 20px}
+.top .card:not(:first-child) h3{font-size:1.2rem}
+.top .rank{color:var(--accent);margin-right:6px}
+
+/* sections */
+section.sec{margin-top:44px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.55rem;font-weight:850;letter-spacing:-.02em}
+.sec h2::before{content:"";width:6px;height:1.05em;border-radius:3px;background:hsl(var(--h) 65% 50%);align-self:center}
+.sec h2 .n{font-size:.85rem;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{text-decoration:underline}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .top .card:first-child{grid-row:auto}
+  .top .card:first-child .img{aspect-ratio:16/10;flex:none;min-height:0}
+}
+
+/* story view: opens when a card is tapped (#s-<id>), no JS needed */
+.story{display:none}
+.story:target{display:block;position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}
+.story .in{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+.story .back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--accent)}
+.story h2{margin:6px 0 14px;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;background:var(--line)}
+.story ul{margin:0 0 18px;padding-left:1.2em;font-size:1.08rem}
+.story li{margin:0 0 10px}
+.story .gist{font-size:1.15rem;line-height:1.5;margin:0 0 16px}
+.story .why{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+.story .note{font-size:.85rem;color:var(--muted)}
+.story .srcs{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.story .srcs a{text-decoration:underline;color:var(--text)}
+body:has(.story:target){overflow:hidden}
+.fallback{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0;font-size:.9rem}
+.pod{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.pod audio{flex:1;min-width:0;height:36px}
+
+/* EN/DE toggle: a hidden checkbox (first child of body) switches every .en/.de pair; works without JS */
+#de:not(:checked) ~ * .de,#de:checked ~ * .en{display:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;cursor:pointer;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;user-select:none;-webkit-tap-highlight-color:transparent}
+.lang b{padding:5px 11px;color:var(--muted)}
+#de:not(:checked) ~ * .lang .le,#de:checked ~ * .lang .ld{background:var(--text);color:var(--bg)}
+.mast .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.story .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.story .bar .back{margin:0}
+</style>
+</head>
+<body>
+<input type="checkbox" id="de" hidden>
+<script>(function(){var c=document.getElementById("de");function s(){document.documentElement.lang=c.checked?"de":"en"}
+try{c.checked=localStorage.getItem("lang")==="de"}catch(e){}s();
+c.addEventListener("change",function(){s();try{localStorage.setItem("lang",c.checked?"de":"en")}catch(e){}})})()</script>
+
+
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="kicker">Daily Brief</div>
+    <h1><span class="en">Friday, 1 January 2027</span><span class="de" lang="de">Freitag, 1. Januar 2027</span></h1>
+  </div>
+  <div class="right"><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label>
+  <div class="stats">34 <span class="en">stories</span><span class="de" lang="de">Meldungen</span> · 7 <span class="en">sections</span><span class="de" lang="de">Rubriken</span></div></div>
+</header>
+
+
+
+<div class="pod"><span><span class="en">Listen (German)</span><span class="de" lang="de">Anhören</span> · 3:25</span>
+  <audio controls preload="none" src="2027-01-01.mp3"></audio></div>
+
+
+
+
+
+<div class="top">
+  <a class="card" href="#s-c401de79e7" style="--h:215">
+  <div class="img">
+    <div class="ph">bleepingcomputer.com</div>
+    <img src="https://www.bleepstatic.com/content/hl-images/2026/12/30/WeakCrypto01.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">TLDR Tech</span>
+    <h3 class=""><span class="rank">1</span><span class="en">NSA flags weaknesses in DSA, Diffie-Hellman, and elliptic curve cryptography</span><span class="de" lang="de">NSA warnt vor Schwachstellen in DSA, Diffie-Hellman und Kryptografie mit elliptischen Kurven</span></h3>
+    <p class=""><span class="en">The NSA says AI-driven mathematical discoveries weaken DSA, deprecated Diffie-Hellman groups, and pairing-based cryptography, which it says should be mitigated immediately, though practicality and exploitation are unknown.</span><span class="de" lang="de">Die NSA schreibt, dass KI-gestützte mathematische Entdeckungen DSA, veraltete Diffie-Hellman-Gruppen und paarungsbasierte Kryptografie schwächen. Diese Schwachstellen sollten sofort entschärft werden, wobei unklar ist, wie praktikabel und ausnutzbar sie sind.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-4e3e67b8ae" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/3qzWOmtOSy6C/cover/900/506/0/0/257/257/0.5/0.5/uss-lincoln-returns-home.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="rank">2</span><span class="en">US weighs further steps against Iran as oil prices rise sharply</span><span class="de" lang="de">USA erwägen weitere Schritte gegen Iran, Ölpreise steigen stark</span></h3>
+    <p class="clamp3"><span class="en">US officials discuss next steps against Iran as oil prices jump; Houthis reportedly laid sea mines in the Red Sea; Iran&#39;s foreign minister says it is ready for war.</span><span class="de" lang="de">US-Beamte diskutieren nächste Schritte gegen Iran, während die Ölpreise springen. Die Huthi haben Berichten zufolge Seeminen im Roten Meer verlegt. Irans Aussenminister sagt, das Land sei zum Krieg bereit.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-341f3d02c6" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-08.24.26-1024x645.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="rank">3</span><span class="en">AI attackers steal 700,000 Mobiliar customer records, Inside Paradeplatz reports</span><span class="de" lang="de">KI-Angreifer stehlen Daten von 700&#39;000 Mobiliar-Kunden, berichtet Inside Paradeplatz</span></h3>
+    <p class="clamp3"><span class="en">AI-assisted attackers obtained data of 700,000 Mobiliar customers, including names, emails and some contracts, according to Inside Paradeplatz.</span><span class="de" lang="de">KI-gestützte Angreifer haben laut Inside Paradeplatz Daten von 700&#39;000 Mobiliar-Kunden erbeutet, darunter Namen, E-Mail-Adressen und einige Verträge.</span></p>
+    
+  </div>
+</a>
+</div>
+
+
+
+<section class="sec" id="handelsblatt" style="--h:18">
+  <h2>Handelsblatt <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-b6aa32fc95" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/6v0KfdlI5dAA/cover/900/506/0/0/106/106/0.5/0.5/auto-china-2026.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">China vows countermeasures against US ban on Chinese automakers</span><span class="de" lang="de">China kündigt Gegenmassnahmen gegen US-Verbot für chinesische Autohersteller an</span></h3>
+    <p class="clamp3"><span class="en">Beijing says it will respond &#39;in due course&#39; to Washington&#39;s near-total blocking of Chinese carmakers from the US market, while AI chip disputes may escalate.</span><span class="de" lang="de">Peking sagt, es werde «zu gegebener Zeit» auf Washingtons nahezu vollständige Sperrung chinesischer Autobauer für den US-Markt reagieren. Streitigkeiten um KI-Chips könnten sich verschärfen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-e59a89759f" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/EW-k47-DWjwc/cover/900/506/0/0/107/106/0.5/0.5/energie-terminal-deutsche-ostsee.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">EU fully bans Russian liquefied natural gas imports</span><span class="de" lang="de">EU verbietet russisches Flüssigerdgas vollständig</span></h3>
+    <p class="clamp3"><span class="en">A new EU regulation fully prohibits imports of Russian liquefied natural gas, nearly five years after Moscow launched its invasion of Ukraine.</span><span class="de" lang="de">Eine neue EU-Verordnung verbietet den Import von russischem Flüssigerdgas vollständig, knapp fünf Jahre nachdem Moskau seinen Angriffskrieg gegen die Ukraine begonnen hat.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-5c9b9ac108" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/k1VcJbLlM0fs/cover/900/506/0/0/107/106/0.5/0.5/landtag-brandenburg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Suspected cyberattack hits Brandenburg state parliament IT</span><span class="de" lang="de">Mutmassliche Cyberattacke trifft IT des Brandenburger Landtags</span></h3>
+    <p class="clamp3"><span class="en">A suspected cyberattack has hit the Brandenburg state parliament, and a service provider urges customers to disconnect their applications from the network; Berlin&#39;s House of Representatives may also be affected.</span><span class="de" lang="de">Eine mutmassliche Cyberattacke hat den Brandenburger Landtag getroffen. Ein Dienstleister fordert seine Kunden auf, ihre Anwendungen vom Netz zu trennen. Auch das Berliner Abgeordnetenhaus könnte betroffen sein.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-dadf1642f7" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/URauBE17KTn1/cover/900/506/0/0/151/150/0.5/0.5/aktuelle-entwicklung-der-spritpreise-leverkusen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Germany&#39;s fuel tax discount ends at midnight, queues form at stations</span><span class="de" lang="de">Tankrabatt in Deutschland endet um Mitternacht, Schlangen an den Tankstellen</span></h3>
+    <p class="clamp3"><span class="en">Germany&#39;s temporary fuel tax discount (Tankrabatt) expires at midnight, with long queues at petrol stations and the size of the price increase still unclear.</span><span class="de" lang="de">Der befristete Tankrabatt in Deutschland läuft um Mitternacht aus. An den Tankstellen bilden sich lange Schlangen, und wie stark die Preise steigen, ist noch unklar.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-92342db255" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/hz657TtSpxJs/cover/900/506/0/0/0/0/0.5/0.5/ukraine-krieg-gefangenenaustausch.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Ukraine and Russia swap prisoners as ceasefire takes effect</span><span class="de" lang="de">Ukraine und Russland tauschen Gefangene aus, Waffenruhe tritt in Kraft</span></h3>
+    <p class="clamp3"><span class="en">Ukraine and Russia exchanged prisoners in US-mediated humanitarian steps, and a ceasefire is in force as the two sides close a very severe year of war.</span><span class="de" lang="de">Die Ukraine und Russland haben im Rahmen von US-vermittelten humanitären Schritten Gefangene ausgetauscht. Eine Waffenruhe ist in Kraft, während die beiden Seiten ein sehr schweres Kriegsjahr abschliessen.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> SRF News</div>
+  </div>
+</a><a class="card" href="#s-c7beb97daf" style="--h:18">
+  <div class="img">
+    <div class="ph">handelsblatt.com</div>
+    <img src="https://images.handelsblatt.com/MvFljl0JlvI7/cover/900/506/0/0/107/106/0.5/0.5/regierung-in-israel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Handelsblatt</span>
+    <h3 class="clamp3"><span class="en">Israel convenes security cabinet amid rising Iran tensions</span><span class="de" lang="de">Israel beruft Sicherheitskabinett ein angesichts wachsender Spannungen mit Iran</span></h3>
+    <p class="clamp3"><span class="en">Israel convened its security cabinet and tested its Iron Dome missile defence system amid concern about a new escalation with Iran, according to media reports.</span><span class="de" lang="de">Israel hat sein Sicherheitskabinett einberufen und sein Raketenabwehrsystem Iron Dome getestet. Hintergrund ist die Sorge vor einer neuen Eskalation mit Iran, wie Medien berichten.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="inside-paradeplatz" style="--h:152">
+  <h2>Inside Paradeplatz <span class="n">3</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-f19d9739e5" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-10.55.28.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Bank Zimmerberg shares surge, fueling takeover speculation</span><span class="de" lang="de">Aktien der Bank Zimmerberg steigen stark, Übernahmespekulationen</span></h3>
+    <p class="clamp3"><span class="en">Bank Zimmerberg&#39;s share price jumped, sparking speculation about a takeover by Valiant or Acrevis; the CEO calls the move within a normal range.</span><span class="de" lang="de">Der Aktienkurs der Bank Zimmerberg ist gestiegen, was Spekulationen über eine Übernahme durch Valiant oder Acrevis auslöst. Die Geschäftsleitung bezeichnet die Bewegung als im normalen Rahmen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-7d74df6122" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/gzo-1024x587.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Wetzikon hospital restructuring reportedly cost creditors CHF 16 million</span><span class="de" lang="de">Spital Wetzikon: Sanierung soll Gläubiger 16 Millionen Franken gekostet haben</span></h3>
+    <p class="clamp3"><span class="en">Inside Paradeplatz criticises Swissair liquidator Wenger Plattner over the Wetzikon hospital case, where creditors reportedly lost CHF 16 million.</span><span class="de" lang="de">Inside Paradeplatz kritisiert den Swissair-Liquidator Wenger Plattner im Fall des Spitals Wetzikon. Dort sollen Gläubiger Berichten zufolge 16 Millionen Franken verloren haben.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d13e2d82e0" style="--h:152">
+  <div class="img">
+    <div class="ph">insideparadeplatz.ch</div>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-06.55.00-1024x412.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">Inside Paradeplatz</span>
+    <h3 class="clamp3"><span class="en">Reader reports authority refused cost reimbursement after gender marker change</span><span class="de" lang="de">Leserin berichtet: Behörde verweigerte Kostenerstattung nach Änderung des Geschlechtseintrags</span></h3>
+    <p class="clamp3"><span class="en">A reader says a Zurich civil registry office refused to reimburse costs after she changed her gender marker for CHF 75 under Article 30b ZGB.</span><span class="de" lang="de">Eine Leserin berichtet, ein Zürcher Zivilstandsamt habe die Kostenerstattung verweigert, nachdem sie ihren Geschlechtseintrag für 75 Franken gemäss Artikel 30b ZGB geändert hatte.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="srf-news" style="--h:0">
+  <h2>SRF News <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-a336bb8a69" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/ed8c8b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Crans-Montana vigil marks one year since fire tragedy</span><span class="de" lang="de">Mahnwache in Crans-Montana markiert ein Jahr seit der Brandtragödie</span></h3>
+    <p class="clamp3"><span class="en">Relatives of the Crans-Montana fire victims gathered at the site on New Year&#39;s Eve to commemorate the one-year anniversary.</span><span class="de" lang="de">Angehörige der Opfer des Brandes in Crans-Montana versammelten sich an Silvester am Unglücksort, um des ersten Jahrestages zu gedenken.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-3ca8e3bbe5" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/89a170.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Partners Group, Rheinmetall and Nvidia shares post steep 2026 losses</span><span class="de" lang="de">Partners Group, Rheinmetall und Nvidia verzeichnen 2026 starke Kursverluste</span></h3>
+    <p class="clamp3"><span class="en">Shares of Partners Group, Rheinmetall and Nvidia recorded steep price losses in 2026, making them the year&#39;s notable market disappointments, per SRF.</span><span class="de" lang="de">Die Aktien von Partners Group, Rheinmetall und Nvidia haben 2026 deutlich an Wert verloren und gehören damit laut SRF zu den auffälligsten Enttäuschungen des Börsenjahres.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-3ac6d35c67" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/483d24.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">UN mandate in southern Lebanon ends with the year</span><span class="de" lang="de">UNO-Mandat im Süden des Libanon läuft mit dem Jahresende aus</span></h3>
+    <p class="clamp3"><span class="en">The UN mandate in southern Lebanon ends with 2026, increasing uncertainty for the Lebanese government and population.</span><span class="de" lang="de">Das UNO-Mandat im Süden des Libanon endet mit 2026, was die Unsicherheit für die libanesische Regierung und die Bevölkerung erhöht.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-1c298918d8" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/73364f.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Storm Eric expected to bring stormy start to 2027 in Switzerland</span><span class="de" lang="de">Sturmtief Eric dürfte der Schweiz einen stürmischen Jahresbeginn bringen</span></h3>
+    <p class="clamp3"><span class="en">Storm low Eric is expected to bring stormy conditions to many parts of Switzerland at the start of the new year, per SRF meteorologists.</span><span class="de" lang="de">Das Sturmtief Eric dürfte zum Jahresbeginn in vielen Teilen der Schweiz für stürmisches Wetter sorgen, laut Meteorologen von SRF.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-b72ba0f0d0" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/7ed394d.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">Crans-Montana tragedy strained Bern–Rome relations</span><span class="de" lang="de">Die Tragödie von Crans-Montana belastete die Beziehungen zwischen Bern und Rom</span></h3>
+    <p class="clamp3"><span class="en">SRF reports that the Crans-Montana disaster significantly burdened relations between Switzerland and Italy.</span><span class="de" lang="de">Laut SRF hat die Katastrophe von Crans-Montana die Beziehungen zwischen der Schweiz und Italien erheblich belastet.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d52118c3ef" style="--h:0">
+  <div class="img">
+    <div class="ph">srf.ch</div>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b511a3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">SRF News</span>
+    <h3 class="clamp3"><span class="en">CO₂ disclosure for flights from Switzerland becomes mandatory in 2027</span><span class="de" lang="de">CO₂-Angaben für Flüge ab der Schweiz werden ab 2027 Pflicht</span></h3>
+    <p class="clamp3"><span class="en">From 2027, flight and travel providers must disclose the CO₂ emissions of each flight, a task SRF says proves harder than expected.</span><span class="de" lang="de">Ab 2027 müssen Flug- und Reiseanbieter die CO₂-Emissionen jedes Fluges offenlegen, was laut SRF schwieriger umzusetzen ist als erwartet.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="swiss-federal-government" style="--h:120">
+  <h2>Swiss Federal Government <span class="n">1</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-bd648624c3" style="--h:120">
+  <div class="img">
+    <div class="ph">admin.ch</div>
+    
+  </div>
+  <div class="body">
+    <span class="tag">Swiss Federal Government</span>
+    <h3 class="clamp3"><span class="en">OSCE chairmanship set through 2030: Norway, Azerbaijan, Austria, Armenia</span><span class="de" lang="de">OSZE-Vorsitz bis 2030 festgelegt: Norwegen, Aserbaidschan, Österreich, Armenien</span></h3>
+    <p class="clamp3"><span class="en">The 57 OSCE participating states agreed that Norway, Azerbaijan, Austria and Armenia will each chair for one year through 2030, and adopted two budgets.</span><span class="de" lang="de">Die 57 Teilnehmerstaaten der OSZE einigten sich darauf, dass Norwegen, Aserbaidschan, Österreich und Armenien den Vorsitz je für ein Jahr bis 2030 übernehmen. Zudem verabschiedeten sie zwei Budgets.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="south-china-morning-post" style="--h:275">
+  <h2>South China Morning Post <span class="n">6</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-54255b3824" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/86804e12-0080-4a04-99fc-eebaa0244239_b028aef4.jpg?itok=ErBMATGt&amp;v=1798775898" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Kim vows &#39;all possible support&#39; for Putin in New Year message</span><span class="de" lang="de">Kim verspricht in Neujahrsbotschaft «jede mögliche Unterstützung» für Putin</span></h3>
+    <p class="clamp3"><span class="en">North Korea&#39;s Kim Jong-un pledged &#39;all possible support&#39; for Russia in a New Year letter to Putin, as Pyongyang, Moscow and Beijing draw closer amid US tensions.</span><span class="de" lang="de">Nordkoreas Kim Jong-un sicherte Russland in einem Neujahrsschreiben an Putin «jede mögliche Unterstützung» zu, während Pjöngjang, Moskau und Peking inmitten der Spannungen mit den USA näher zusammenrücken.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-aaccbb0f83" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/f8fce222-8f09-479a-945c-3a7d648be5c1_9b084cb2.jpg?itok=Tp1zanRD&amp;v=1798771963" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Trump urges probes under Cold War-era anti-communist law</span><span class="de" lang="de">Trump drängt auf Ermittlungen unter antikommunistischem Gesetz aus dem Kalten Krieg</span></h3>
+    <p class="clamp3"><span class="en">Trump&#39;s memo urges the Justice Department, State Department and CIA to enforce a rarely used Cold War-era anti-communist law, sparking free speech concerns.</span><span class="de" lang="de">Trumps Memorandum fordert das Justizministerium, das Aussenministerium und die CIA auf, ein selten genutztes antikommunistisches Gesetz aus dem Kalten Krieg durchzusetzen. Dies löst Bedenken zur Meinungsfreiheit aus.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-325d2013b9" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/6499607f-e622-4fdb-b00c-20aa1bf441e4_2e50d3b9.jpg?itok=FUwM6TZC&amp;v=1798768915" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Pakistan says 18 soldiers, 23 militants killed in Balochistan clashes</span><span class="de" lang="de">Pakistan meldet 18 getötete Soldaten und 23 getötete Militante in Belutschistan</span></h3>
+    <p class="clamp3"><span class="en">Pakistan&#39;s military said 18 soldiers and 23 militants were killed in fighting near the Afghan border in Noshki, Balochistan, according to a Thursday statement.</span><span class="de" lang="de">Pakistans Militär meldete, dass bei Kämpfen nahe der afghanischen Grenze in Noshki, Belutschistan, 18 Soldaten und 23 Militante getötet wurden. Dies geht aus einer Mitteilung vom Donnerstag hervor.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-d45aa2790b" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/b859f043-0c77-469e-9844-edf5f788088d_bbe71b79.jpg?itok=wjOUPdYJ&amp;v=1798708853" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Maybank Singapore breach: 138 customers lose S$227,000 to unauthorised transfers</span><span class="de" lang="de">Maybank Singapur: 138 Kunden verlieren 227’000 S$ durch nicht autorisierte Überweisungen</span></h3>
+    <p class="clamp3"><span class="en">Maybank Singapore disclosed a cyberattack affecting about 1,160 customers, with 138 suffering unauthorised transfers totalling S$227,000 after security checks were bypassed.</span><span class="de" lang="de">Maybank Singapur meldete einen Cyberangriff, von dem rund 1’160 Kunden betroffen sind. 138 von ihnen erlitten nicht autorisierte Überweisungen im Gesamtbetrag von 227’000 S$, nachdem Sicherheitskontrollen umgangen worden waren.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-6767dd5fc0" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/11ac452d-8107-4da6-8391-6177a584507d_3e976aa0.jpg?itok=QGQ6tYme&amp;v=1798761429" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">US stocks post worst final trading day of year since 2015</span><span class="de" lang="de">US-Börsen verzeichnen schwächsten letzten Handelstag des Jahres seit 2015</span></h3>
+    <p class="clamp3"><span class="en">The S&amp;P 500 fell 0.9% and the Nasdaq 100 dropped 1.1% on Thursday, as copper rose on new US tariffs and oil surged on reports of fresh Iran strikes.</span><span class="de" lang="de">Der S&amp;P 500 verlor 0,9 % und der Nasdaq 100 gab am Donnerstag 1,1 % nach. Kupfer stieg wegen neuer US-Zölle, Öl schoss wegen Berichten über neue Iran-Angriffe in die Höhe.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt</div>
+  </div>
+</a><a class="card" href="#s-ed667064be" style="--h:275">
+  <div class="img">
+    <div class="ph">scmp.com</div>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/77e31fd8-09b6-479a-adfa-431483a0b993_5b5f77ee.jpg?itok=gTWhGB0F&amp;v=1798757412" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">South China Morning Post</span>
+    <h3 class="clamp3"><span class="en">Trump raises Canadian auto tariffs to 35% from 25%</span><span class="de" lang="de">Trump erhöht Zölle auf kanadische Autos von 25 % auf 35 %</span></h3>
+    <p class="clamp3"><span class="en">The White House said Thursday that tariffs on Canadian passenger vehicles and auto parts rise to 35% from 25%, short of the doubling Trump had threatened.</span><span class="de" lang="de">Das Weisse Haus teilte am Donnerstag mit, dass die Zölle auf kanadische Personenwagen und Autoteile von 25 % auf 35 % steigen. Damit bleibt die Erhöhung unter der Verdoppelung, die Trump angedroht hatte.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> Handelsblatt, SRF News</div>
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="belta" style="--h:350">
+  <h2>BelTA <span class="n">5</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-864f65d575" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1798741336_191319_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Belarus gold and forex reserves to exceed $13bn by end-2026</span><span class="de" lang="de">Gold- und Devisenreserven von Belarus sollen bis Ende 2026 über 13 Mrd. Dollar liegen</span></h3>
+    <p class="clamp3"><span class="en">National Bank Chairman Roman Golovchenko said Belarus&#39; gold and foreign exchange reserves will exceed $13 billion at the end of 2026.</span><span class="de" lang="de">Nationalbankchef Roman Golovchenko sagte, die Gold- und Devisenreserven von Belarus werden am Ende des Jahres 2026 über 13 Mrd. Dollar liegen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-921e44533c" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2027/000019_1798751162_191324_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Lukashenko calls 2026 a good, peaceful year for Belarus</span><span class="de" lang="de">Lukashenko nennt 2026 ein gutes, friedliches Jahr für Belarus</span></h3>
+    <p class="clamp3"><span class="en">In his New Year address, Lukashenko said 2026 was a good and, above all, peaceful year for Belarus.</span><span class="de" lang="de">In seiner Neujahrsansprache sagte Lukashenko, 2026 sei ein gutes und vor allem friedliches Jahr für Belarus gewesen.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-993dec0769" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2027/000019_1798751088_191323_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Lukashenko declares 2027 the Year of Love in Belarus</span><span class="de" lang="de">Lukashenko erklärt 2027 zum Jahr der Liebe in Belarus</span></h3>
+    <p class="clamp3"><span class="en">In his New Year address, Belarusian President Lukashenko declared 2027 the Year of Love in Belarus.</span><span class="de" lang="de">In seiner Neujahrsansprache erklärte der belarussische Präsident Lukashenko 2027 zum Jahr der Liebe in Belarus.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-5363fe3dae" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798741560_191315_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Analyst says Regional Initiative needs individual approach for each district</span><span class="de" lang="de">Analystin: Regionale Initiative braucht für jeden Bezirk einen individuellen Ansatz</span></h3>
+    <p class="clamp3"><span class="en">Analyst Yuliya Abukhovich argues the Regional Initiative requires tailored approaches per district, as problems were identified at a spring meeting.</span><span class="de" lang="de">Die Analystin Yuliya Abukhovich argumentiert, die Regionale Initiative brauche für jeden Bezirk angepasste Ansätze, da bei einer Sitzung im Frühjahr Probleme benannt wurden.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-c622fb2412" style="--h:350">
+  <div class="img">
+    <div class="ph">eng.belta.by</div>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798745294_191320_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">BelTA</span>
+    <h3 class="clamp3"><span class="en">Vitebsk Chagall Museum receives four Ossip Zadkine graphic works</span><span class="de" lang="de">Chagall-Museum in Vitebsk erhält vier Grafikwerke von Ossip Zadkine</span></h3>
+    <p class="clamp3"><span class="en">The Marc Chagall Museum in Vitebsk received four graphic works by 20th-century sculptor Ossip Zadkine, who was born in the city.</span><span class="de" lang="de">Das Marc-Chagall-Museum in Vitebsk hat vier Grafikwerke des Bildhauers Ossip Zadkine erhalten. Der Bildhauer des 20. Jahrhunderts wurde in der Stadt geboren.</span></p>
+    
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="sec" id="tldr" style="--h:215">
+  <h2>TLDR <span class="n">4</span></h2>
+  <div class="grid">
+    <a class="card" href="#s-7b8103894e" style="--h:215">
+  <div class="img">
+    <div class="ph">semafor.com</div>
+    <img src="https://img.semafor.com/8a0c659a72e575155398cb92579b1bca65b74fde-7018x4679.jpg?rect=0,498,7018,3684&amp;w=1200&amp;h=630&amp;q=75&amp;auto=format" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">TLDR Tech</span>
+    <h3 class="clamp3"><span class="en">OpenAI&#39;s chip lead weighs moving to full vertical integration</span><span class="de" lang="de">Der Chip-Chef von OpenAI erwägt volle vertikale Integration</span></h3>
+    <p class="clamp3"><span class="en">OpenAI&#39;s in-house Jalapeño chips aim to cut inference costs and raise margins, but depend on power, optical networking, and high-bandwidth memory.</span><span class="de" lang="de">OpenAIs eigene Jalapeño-Chips sollen die Kosten für Inferenz senken und die Margen erhöhen, hängen aber von Strom, optischer Vernetzung und High-Bandwidth-Memory ab.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-db6a31fd29" style="--h:215">
+  <div class="img">
+    <div class="ph">9to5mac.com</div>
+    <img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/browser-choice-screen.jpg?quality=82&amp;strip=all&amp;resize=1200,628" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">TLDR Tech</span>
+    <h3 class="clamp3"><span class="en">Mozilla says EU DMA helped Firefox gain 8 million users</span><span class="de" lang="de">Mozilla sagt, der EU-DMA habe Firefox 8 Millionen Nutzende gebracht</span></h3>
+    <p class="clamp3"><span class="en">Mozilla attributes 8 million new Firefox users to the EU Digital Markets Act&#39;s browser choice screen, with Firefox holding 5% of European browser share and 3% in the US.</span><span class="de" lang="de">Mozilla führt 8 Millionen neue Firefox-Nutzende auf den Browserauswahl-Bildschirm des EU Digital Markets Act zurück. Firefox hält 5 % Browser-Marktanteil in Europa und 3 % in den USA.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-9c55dfd92d" style="--h:215">
+  <div class="img">
+    <div class="ph">threadreaderapp.com</div>
+    <img src="https://threadreaderapp.com/images/screenshots/thread/2138418069097906601.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">TLDR AI</span>
+    <h3 class="clamp3"><span class="en">Anthropic makes security its top priority for the new year</span><span class="de" lang="de">Anthropic macht Sicherheit zur obersten Priorität für das neue Jahr</span></h3>
+    <p class="clamp3"><span class="en">Anthropic has moved some top capabilities staff to security, will prioritize it further in January, and supports legislation tying AI R&amp;D compute to security milestones.</span><span class="de" lang="de">Anthropic hat einige seiner besten Mitarbeitenden aus dem Bereich Capabilities in die Sicherheit verlegt, will sie im Januar weiter priorisieren und unterstützt ein Gesetz, das die Rechenleistung für KI-Forschung an Sicherheitsmeilensteine knüpft.</span></p>
+    
+  </div>
+</a><a class="card" href="#s-19fc6e1fab" style="--h:215">
+  <div class="img">
+    <div class="ph">thenextweb.com</div>
+    <img src="https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+  </div>
+  <div class="body">
+    <span class="tag">TLDR AI</span>
+    <h3 class="clamp3"><span class="en">Musk disputes report that SpaceX used Claude to improve Grok</span><span class="de" lang="de">Musk bestreitet Bericht, SpaceX habe Claude zur Verbesserung von Grok genutzt</span></h3>
+    <p class="clamp3"><span class="en">Musk disputes a report that SpaceX engineers used Anthropic&#39;s Claude to improve Grok over more than a year.</span><span class="de" lang="de">Musk bestreitet einen Bericht, wonach SpaceX-Ingenieure über mehr als ein Jahr Claude von Anthropic zur Verbesserung von Grok genutzt haben.</span></p>
+    <div class="also"><span class="en">Also in</span><span class="de" lang="de">Auch in</span> TLDR Tech</div>
+  </div>
+</a>
+  </div>
+</section>
+
+
+<footer>
+  <p><span class="en">No new items:</span><span class="de" lang="de">Keine neuen Meldungen:</span> TLDR Dev, TLDR InfoSec, TLDR Product, TLDR DevOps, TLDR Founders, TLDR Design, TLDR Marketing, TLDR Crypto, TLDR Fintech, TLDR IT, TLDR Data, TLDR Hardware.</p>
+  
+  
+  <p><span class="en">Generated</span><span class="de" lang="de">Erstellt</span> 06:32 CET. <span class="en">Archive:</span><span class="de" lang="de">Archiv:</span>
+  <a href="2027-01-01.html">2027-01-01</a> · <a href="2026-12-31.html">2026-12-31</a> · <a href="2026-12-30.html">2026-12-30</a> · <a href="2026-12-29.html">2026-12-29</a> · <a href="2026-12-28.html">2026-12-28</a> · <a href="2026-12-27.html">2026-12-27</a> · <a href="2026-12-26.html">2026-12-26</a> · <a href="2026-12-25.html">2026-12-25</a> · <a href="2026-12-24.html">2026-12-24</a> · <a href="2026-12-23.html">2026-12-23</a> · <a href="2026-12-22.html">2026-12-22</a> · <a href="2026-12-21.html">2026-12-21</a> · <a href="2026-12-20.html">2026-12-20</a> · <a href="2026-12-19.html">2026-12-19</a></p>
+</footer>
+</div>
+
+
+<article class="story" id="s-c401de79e7" style="--h:215">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">TLDR Tech</span></div>
+    <h2><span class="en">NSA flags weaknesses in DSA, Diffie-Hellman, and elliptic curve cryptography</span><span class="de" lang="de">NSA warnt vor Schwachstellen in DSA, Diffie-Hellman und Kryptografie mit elliptischen Kurven</span></h2>
+    <img src="https://www.bleepstatic.com/content/hl-images/2026/12/30/WeakCrypto01.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The US government warns that AI labs found flaws in some common encryption math. It urges a faster switch to newer, safer methods.</span><span class="de" lang="de">Die US-Regierung warnt, dass KI-Labore Schwachstellen in verbreiteter Verschlüsselungsmathematik gefunden haben. Sie drängt auf einen rascheren Umstieg auf neuere, sicherere Methoden.</span></p>
+    
+    <ul class="en"><li>Five US agencies issued a joint statement on Wednesday. They include the NSA (National Security Agency, the government&#39;s signals-intelligence body) and NIST (National Institute of Standards and Technology, which sets tech standards).</li><li>Anthropic and OpenAI, two AI companies, confirmed they found the weaknesses separately while testing unreleased AI models.</li><li>Public-key encryption uses a matched pair of keys, one public and one private. It secures web traffic, software updates and remote logins.</li><li>The companies say the flaws are in the underlying maths, not in software. They did not name every affected algorithm (a set of step-by-step maths rules).</li><li>The agencies call DSA, some older Diffie-Hellman groups and pairing-based cryptography &#39;the most vulnerable&#39;. They say these should be mitigated immediately.</li><li>Other elliptic-curve methods, such as P-256 and Ed25519, also need replacing on an accelerated timeline. P-256 secures many website connections and certificates.</li><li>The statement does not explain the weaknesses, how practical an attack would be, or report any attacks. It does not mention RSA.</li><li>On 2 December, the agencies said the advances posed no immediate, widespread threat. That assessment has not changed, but migration is now more urgent.</li></ul>
+    <ul class="de" lang="de"><li>Fünf US-Behörden haben am Mittwoch eine gemeinsame Erklärung veröffentlicht. Dazu gehören die NSA (National Security Agency, der Geheimdienst für elektronische Aufklärung der US-Regierung) und das NIST (National Institute of Standards and Technology, das technische Standards setzt).</li><li>Anthropic und OpenAI, zwei KI-Unternehmen, haben bestätigt, dass sie die Schwachstellen unabhängig voneinander beim Testen nicht veröffentlichter KI-Modelle gefunden haben.</li><li>Bei der Public-Key-Verschlüsselung gibt es ein zusammengehöriges Schlüsselpaar, einen öffentlichen und einen privaten Schlüssel. Sie sichert Webverkehr, Software-Updates und Fernzugriffe.</li><li>Die Unternehmen sagen, die Schwachstellen lägen in der zugrunde liegenden Mathematik und nicht in der Software. Sie haben nicht jeden betroffenen Algorithmus (eine Reihe schrittweiser mathematischer Regeln) genannt.</li><li>Die Behörden bezeichnen DSA, einige ältere Diffie-Hellman-Gruppen und paarungsbasierte Kryptografie als «am verwundbarsten». Diese sollten sofort entschärft werden.</li><li>Andere Methoden mit elliptischen Kurven, etwa P-256 und Ed25519, müssen ebenfalls auf einem beschleunigten Zeitplan ersetzt werden. P-256 sichert viele Website-Verbindungen und Zertifikate.</li><li>Die Erklärung erläutert die Schwachstellen nicht, auch nicht, wie praktikabel ein Angriff wäre, und meldet keine Angriffe. RSA wird nicht erwähnt.</li><li>Am 2. Dezember erklärten die Behörden, die Fortschritte stellten keine unmittelbare, weit verbreitete Bedrohung dar. Diese Einschätzung hat sich nicht geändert, aber die Migration ist nun dringender.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Organisations using these encryption methods may need to change systems soon.</span><span class="de" lang="de">Organisationen, die diese Verschlüsselungsmethoden nutzen, müssen ihre Systeme womöglich bald umstellen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/?utm_source=tldrnewsletter" target="_blank" rel="noopener">TLDR Tech</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-4e3e67b8ae" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">US weighs further steps against Iran as oil prices rise sharply</span><span class="de" lang="de">USA erwägen weitere Schritte gegen Iran, Ölpreise steigen stark</span></h2>
+    <img src="https://images.handelsblatt.com/3qzWOmtOSy6C/cover/900/506/0/0/257/257/0.5/0.5/uss-lincoln-returns-home.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Trump&#39;s security advisers discussed next steps against Iran on Wednesday, according to insiders. Oil prices jumped after the reports.</span><span class="de" lang="de">Trumps Sicherheitsberater haben am Mittwoch laut Insidern nächste Schritte gegen Iran besprochen. Die Ölpreise stiegen nach den Berichten deutlich.</span></p>
+    
+    <ul class="en"><li>Two people familiar with the matter said the meeting took place at Mar-a-Lago, Trump&#39;s estate in Florida.</li><li>The insiders said the advisers discussed possible new military operations against Iran.</li><li>Trump has repeatedly threatened to resume military operations. He acted after weeks of economic pressure on Tehran, Iran&#39;s government.</li><li>One insider said Cuba may also have been on the agenda. Trump hinted that Iran may have supplied drones to Cuba.</li><li>US air strikes targeted those drones on Monday, according to the report.</li><li>Any new strikes would likely meet resistance from Democrats, who take control of Congress next week.</li><li>Brent crude, the North Sea oil benchmark, rose over 6% to above $89 a barrel for March delivery.</li><li>US crude WTI rose almost 6% to about $80.92 a barrel for February delivery. The White House did not respond to a request for comment.</li></ul>
+    <ul class="de" lang="de"><li>Zwei mit der Sache vertraute Personen sagten, das Treffen habe in Mar-a-Lago stattgefunden, Trumps Anwesen in Florida.</li><li>Die Insider sagten, die Berater hätten mögliche neue militärische Operationen gegen Iran besprochen.</li><li>Trump hat wiederholt damit gedroht, die militärischen Operationen wieder aufzunehmen. Er handelte nach Wochen wirtschaftlichen Drucks auf Teheran, die Regierung Irans.</li><li>Ein Insider sagte, Kuba könnte ebenfalls auf der Agenda gestanden haben. Trump deutete an, Iran könnte Drohnen an Kuba geliefert haben.</li><li>US-Luftangriffe hätten diese Drohnen am Montag ins Visier genommen, laut dem Bericht.</li><li>Neue Angriffe dürften auf Widerstand der Demokraten stossen, die nächste Woche die Kontrolle über den Kongress übernehmen.</li><li>Brent-Rohöl, die Referenzsorte aus der Nordsee, stieg um über 6% auf über 89 Dollar pro Fass für Lieferung im März.</li><li>Das US-Rohöl WTI stieg um fast 6% auf rund 80,92 Dollar pro Fass für Lieferung im Februar. Das Weisse Haus hat auf eine Anfrage um Stellungnahme nicht reagiert.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Higher oil prices can raise fuel and energy costs for consumers and businesses.</span><span class="de" lang="de">Höhere Ölpreise können Treibstoff- und Energiekosten für Konsumenten und Unternehmen erhöhen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/nahost-konflikt-us-sicherheitsberater-besprechen-weitere-schritte-gegen-iran/100136895.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-341f3d02c6" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">AI attackers steal 700,000 Mobiliar customer records, Inside Paradeplatz reports</span><span class="de" lang="de">KI-Angreifer stehlen Daten von 700&#39;000 Mobiliar-Kunden, berichtet Inside Paradeplatz</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-08.24.26-1024x645.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">AI-driven cyberattacks hit Swiss organisations, including insurer Mobiliar and a tenants&#39; association. An opinion column says Swiss firms are poorly protected.</span><span class="de" lang="de">KI-gesteuerte Cyberangriffe haben Schweizer Organisationen getroffen, darunter den Versicherer Mobiliar und einen Mieterverband. Eine Meinungskolumne sagt, Schweizer Firmen seien schlecht geschützt.</span></p>
+    
+    <ul class="en"><li>The column says Mobiliar, a large Swiss insurer, could not protect its customers. Criminals obtained data of 700,000 customers, including names, emails and some contracts.</li><li>The Mieterverband, the tenants&#39; association for German-speaking Switzerland, was also hit. Attackers took members&#39; contact details and bank account numbers (IBANs).</li><li>The association said payment data of its donors was also affected. The column says the full consequences are not yet clear.</li><li>The column names Roche (a Swiss pharma group), Avaloq (a banking software firm) and Maerki Baumann (a private bank). It gives no details of attacks on them.</li><li>The author argues that firms need firewalls, alarm systems and skilled IT staff. He says many AI attacks are simple but run at high speed by machines.</li><li>The column cites North Korean hackers who used fake job interviews to trick a Binance engineer (Binance is a crypto exchange) into installing malware. Billions were drained in record time.</li><li>According to the column, the first AI-driven cyberattacks were reported in summer, months earlier.</li><li>This is a single opinion piece from Inside Paradeplatz, a Swiss finance news site. It is the author&#39;s view, not an official report.</li></ul>
+    <ul class="de" lang="de"><li>Die Kolumne schreibt, die Mobiliar, ein grosser Schweizer Versicherer, habe ihre Kunden nicht schützen können. Kriminelle haben Daten von 700&#39;000 Kunden erbeutet, darunter Namen, E-Mail-Adressen und einige Verträge.</li><li>Auch der Mieterverband für die Deutschschweiz wurde getroffen. Angreifer haben Kontaktdaten der Mitglieder und Bankkontonummern (IBAN) entwendet.</li><li>Der Verband sagte, auch Zahlungsdaten seiner Spender seien betroffen. Die Kolumne schreibt, die vollen Folgen seien noch nicht klar.</li><li>Die Kolumne nennt Roche (einen Schweizer Pharmakonzern), Avaloq (eine Firma für Banksoftware) und Maerki Baumann (eine Privatbank). Zu Angriffen auf sie gibt sie keine Details.</li><li>Der Autor argumentiert, Firmen bräuchten Firewalls, Alarmsysteme und qualifiziertes IT-Personal. Viele KI-Angriffe seien simpel, würden aber von Maschinen in hohem Tempo ausgeführt.</li><li>Die Kolumne verweist auf nordkoreanische Hacker, die mit gefälschten Bewerbungsgesprächen einen Ingenieur von Binance (einer Krypto-Börse) dazu brachten, Schadsoftware zu installieren. Dabei seien in Rekordzeit Milliarden abgeflossen.</li><li>Laut der Kolumne wurden die ersten KI-gestützten Cyberangriffe bereits im Sommer gemeldet, Monate früher.</li><li>Dies ist ein einzelner Meinungsbeitrag von Inside Paradeplatz, einer Schweizer Finanznachrichtenseite. Es ist die Sicht des Autors, kein offizieller Bericht.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Customers of these organisations may face fraud or phishing scams using their leaked data.</span><span class="de" lang="de">Kunden dieser Organisationen könnten mit ihren abgeflossenen Daten von Betrug oder Phishing-Maschen betroffen sein.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/31/cyber-a-gogo-sind-swiss-firmen-it-pfeifen/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-b6aa32fc95" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">China vows countermeasures against US ban on Chinese automakers</span><span class="de" lang="de">China kündigt Gegenmassnahmen gegen US-Verbot für chinesische Autohersteller an</span></h2>
+    <img src="https://images.handelsblatt.com/6v0KfdlI5dAA/cover/900/506/0/0/106/106/0.5/0.5/auto-china-2026.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">China says it will retaliate against a new US law that largely bans Chinese-made connected cars. It gave no details. A second US law on AI chip exports also takes effect soon.</span><span class="de" lang="de">China sagt, es werde auf ein neues US-Gesetz reagieren, das vernetzte Autos aus chinesischer Produktion weitgehend verbietet. Details nannte es nicht. Ein zweites US-Gesetz zu KI-Chip-Exporten tritt ebenfalls bald in Kraft.</span></p>
+    
+    <ul class="en"><li>Trump signed the car law on Wednesday. Congress had passed it in mid-December, according to Bloomberg.</li><li>From 1 January, Chinese carmakers may not import or sell cars in the US. The ban also covers production in the US, the second report adds.</li><li>The restrictions last 15 years at first and can be extended. The US fears connected cars could send sensitive data on American drivers to China.</li><li>The US also says the law protects jobs in its car industry.</li><li>China&#39;s foreign ministry spokesperson, Mao Ning, said the US stretched the idea of national security. She said it harms American consumers and supply chains.</li><li>China&#39;s commerce ministry said on New Year&#39;s Day it will announce its response &#39;at the appropriate time&#39;. It promised &#39;resolute countermeasures&#39; but named none.</li><li>A second law limits US exports of advanced AI chips to China. Trump said he would not sign it but would not veto it, so it becomes law without his signature.</li><li>China already threatened countermeasures over the chip law. It says the law goes against agreements between Trump and Xi Jinping, China&#39;s top leader.</li></ul>
+    <ul class="de" lang="de"><li>Trump unterzeichnete das Autogesetz am Mittwoch. Der Kongress hatte es laut Bloomberg Mitte Dezember verabschiedet.</li><li>Ab 1. Januar dürfen chinesische Autohersteller keine Autos in die USA einführen oder dort verkaufen. Das Verbot erfasst laut dem zweiten Bericht auch die Produktion in den USA.</li><li>Die Einschränkungen gelten zunächst 15 Jahre und können verlängert werden. Die USA befürchten, vernetzte Autos könnten sensible Daten über amerikanische Fahrer nach China senden.</li><li>Die USA sagen zudem, das Gesetz schütze Arbeitsplätze in ihrer Autoindustrie.</li><li>Die Sprecherin des chinesischen Aussenministeriums, Mao Ning, sagte, die USA dehnten den Begriff der nationalen Sicherheit über Gebühr aus. Dies schade amerikanischen Konsumenten und Lieferketten.</li><li>Das chinesische Handelsministerium erklärte am Neujahrstag, es werde seine Reaktion «zum geeigneten Zeitpunkt» bekanntgeben. Es versprach «entschlossene Gegenmassnahmen», nannte aber keine.</li><li>Ein zweites Gesetz beschränkt US-Exporte fortschrittlicher KI-Chips nach China. Trump sagte, er werde es nicht unterzeichnen, werde aber kein Veto einlegen, sodass es ohne seine Unterschrift in Kraft tritt.</li><li>China hat bereits Gegenmassnahmen wegen des Chip-Gesetzes angedroht. Es argumentiert, das Gesetz verstosse gegen Vereinbarungen zwischen Trump und Xi Jinping, dem obersten Führer Chinas.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The dispute could affect car and chip supply and raise the risk of a wider trade conflict.</span><span class="de" lang="de">Der Streit könnte die Versorgung mit Autos und Chips beeinträchtigen und das Risiko eines breiteren Handelskonflikts erhöhen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/handelsstreit-china-will-zu-gegebener-zeit-auf-us-autoverbot-reagieren/100281335.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/handelsstreit-china-protestiert-gegen-neues-us-autogesetz/100281238.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-e59a89759f" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">EU fully bans Russian liquefied natural gas imports</span><span class="de" lang="de">EU verbietet russisches Flüssigerdgas vollständig</span></h2>
+    <img src="https://images.handelsblatt.com/EW-k47-DWjwc/cover/900/506/0/0/107/106/0.5/0.5/energie-terminal-deutsche-ostsee.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">From today, the EU bans imports of Russian liquefied natural gas (LNG, gas cooled into liquid for shipping). The ban responds to Russia&#39;s war against Ukraine.</span><span class="de" lang="de">Ab heute verbietet die EU Importe von russischem Flüssigerdgas (LNG, Erdgas, das zum Transport in flüssige Form gekühlt wird). Das Verbot ist eine Reaktion auf Russlands Krieg gegen die Ukraine.</span></p>
+    
+    <ul class="en"><li>The ban took effect at the start of the year, under an EU regulation.</li><li>Until November last year, Russia supplied 15% of the EU&#39;s LNG imports. The US supplied 63%.</li><li>From the EU to Moscow, about €7.5 billion flowed for LNG through October 2026.</li><li>Germany&#39;s economy ministry says the ban does not endanger German energy supply.</li><li>The EU wants to reduce its dependence on Russian energy and make it harder for Moscow to fund the war.</li><li>A safety clause allows the European Commission, the EU&#39;s executive arm, to suspend the ban temporarily if a country&#39;s supply is seriously at risk.</li></ul>
+    <ul class="de" lang="de"><li>Das Verbot ist zu Jahresbeginn auf Grundlage einer EU-Verordnung in Kraft getreten.</li><li>Bis im vergangenen November lieferte Russland 15% der LNG-Importe der EU. Die USA lieferten 63%.</li><li>Von der EU flossen bis Oktober 2026 rund 7,5 Milliarden Euro für LNG nach Moskau.</li><li>Das deutsche Wirtschaftsministerium sagt, das Verbot gefährde die deutsche Energieversorgung nicht.</li><li>Die EU will ihre Abhängigkeit von russischer Energie verringern und es Moskau erschweren, den Krieg zu finanzieren.</li><li>Eine Schutzklausel erlaubt der Europäischen Kommission, der Exekutive der EU, das Verbot vorübergehend auszusetzen, falls die Versorgung eines Landes ernsthaft gefährdet ist.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It cuts one route for Russian gas sales to Europe, and Europe&#39;s dependence on Moscow falls.</span><span class="de" lang="de">Es kappt einen Weg für russische Gasverkäufe nach Europa, und Europas Abhängigkeit von Moskau sinkt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/energie-fluessigerdgas-aus-russland-darf-nicht-mehr-in-eu-kommen/100281325.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5c9b9ac108" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Suspected cyberattack hits Brandenburg state parliament IT</span><span class="de" lang="de">Mutmassliche Cyberattacke trifft IT des Brandenburger Landtags</span></h2>
+    <img src="https://images.handelsblatt.com/k1VcJbLlM0fs/cover/900/506/0/0/107/106/0.5/0.5/landtag-brandenburg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Brandenburg state parliament suspects it was hit by a cyberattack. Its online services were switched off as a precaution.</span><span class="de" lang="de">Der Brandenburger Landtag vermutet, Ziel einer Cyberattacke geworden zu sein. Seine Online-Dienste wurden vorsorglich abgeschaltet.</span></p>
+    
+    <ul class="en"><li>The Tagesspiegel newspaper reported the suspected attack first. The dpa news agency confirmed the parliament&#39;s internal information.</li><li>The outside IT service provider Glomas may be affected. It told all its customers to disconnect their applications from the internet.</li><li>Parliament switched off its online law and question database, its library, and its lobby register.</li><li>Urgent requests can still be sent by email. IT expects to restore services after the New Year holiday if it is safe.</li><li>According to dpa, Berlin&#39;s House of Representatives may also be affected.</li><li>Just before Christmas, Brandenburg&#39;s state government presented a ten-point plan to improve cybersecurity.</li><li>The Federal Criminal Police Office (BKA) counted 1,041 ransomware attacks in Germany last year. That is about 10% more than the year before.</li><li>Ransomware is malware that locks data until the victim pays. Companies and public bodies were hit most.</li></ul>
+    <ul class="de" lang="de"><li>Die Zeitung Tagesspiegel berichtete zuerst über den mutmasslichen Angriff. Die Nachrichtenagentur dpa bestätigte die interne Information des Landtags.</li><li>Der externe IT-Dienstleister Glomas könnte betroffen sein. Er forderte alle seine Kunden auf, ihre Anwendungen vom Internet zu trennen.</li><li>Der Landtag schaltete seine Online-Datenbank für Gesetze und Fragen, seine Bibliothek und sein Lobbyregister ab.</li><li>Dringende Anfragen können weiterhin per E-Mail geschickt werden. Die IT rechnet damit, die Dienste nach dem Jahreswechsel wieder in Betrieb zu nehmen, falls dies sicher ist.</li><li>Laut dpa könnte auch das Berliner Abgeordnetenhaus betroffen sein.</li><li>Kurz vor Weihnachten hatte die Brandenburger Landesregierung einen Zehn-Punkte-Plan zur Verbesserung der Cybersicherheit vorgestellt.</li><li>Das Bundeskriminalamt (BKA) zählte im vergangenen Jahr in Deutschland 1&#39;041 Ransomware-Angriffe. Das sind rund 10% mehr als im Vorjahr.</li><li>Ransomware ist Schadsoftware, die Daten sperrt, bis das Opfer zahlt. Am stärksten getroffen wurden Unternehmen und öffentliche Stellen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Public bodies depend on online systems, so attacks like this can interrupt services for citizens and lawmakers.</span><span class="de" lang="de">Öffentliche Stellen sind auf Online-Systeme angewiesen, daher können solche Angriffe Dienste für Bürger und Parlamentarier unterbrechen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/it-mutmasslicher-cyberangriff-auf-brandenburger-landtag/100281287.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-dadf1642f7" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Germany&#39;s fuel tax discount ends at midnight, queues form at stations</span><span class="de" lang="de">Tankrabatt in Deutschland endet um Mitternacht, Schlangen an den Tankstellen</span></h2>
+    <img src="https://images.handelsblatt.com/URauBE17KTn1/cover/900/506/0/0/151/150/0.5/0.5/aktuelle-entwicklung-der-spritpreise-leverkusen.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Germany&#39;s fuel tax cut ends at midnight, so petrol and diesel will likely cost more from New Year. Drivers queued at petrol stations to fill up before the change.</span><span class="de" lang="de">Der Tankrabatt in Deutschland endet um Mitternacht, deshalb dürften Benzin und Diesel ab Neujahr teurer werden. Autofahrer standen vor der Änderung an den Tankstellen Schlange, um noch zu tanken.</span></p>
+    
+    <ul class="en"><li>The fuel tax cut (Tankrabatt) lowered taxes on petrol and diesel by almost 17 cents per liter.</li><li>Daniel Kaddik, head of the Federal Association of Independent Petrol Stations, called the rush &#39;chaos&#39;. Some stations may briefly run short.</li><li>The Fuels und Energie association expects prices to rise by up to 30 cents per liter. The cause: the tax cut ending, a higher biofuel share under EU rules, and a slightly higher CO2 price.</li><li>Crude oil prices rose on Thursday after US media reported that President Donald Trump was considering renewed major strikes on Iran.</li><li>The motoring club ADAC saw prices rise at noon less sharply than on previous days. It sees this as an early sign that rises are being brought forward.</li><li>Between 11:45 and 12:15, Super E10 rose about 14 cents to €1.969 per liter. Diesel rose about 12 cents to €2.167.</li><li>The noon rule, which allowed stations to raise prices only once a day at 12:00, expires at the end of 2026. Stations may raise prices at any time from tomorrow.</li><li>From 6 January, a national price cap applies. It is based on wholesale prices, a fixed margin per fuel type, and VAT (sales tax).</li></ul>
+    <ul class="de" lang="de"><li>Der Tankrabatt senkte die Steuern auf Benzin und Diesel um knapp 17 Cent pro Liter.</li><li>Daniel Kaddik, Vorsitzender des Bundesverbands Freier Tankstellen, nannte den Andrang «Chaos». Einige Tankstellen könnten kurzzeitig ohne Sprit dastehen.</li><li>Der Verband Fuels und Energie erwartet Preiserhöhungen von bis zu 30 Cent pro Liter. Ursachen sind das Auslaufen des Steuerrabatts, ein höherer Biokraftstoffanteil nach EU-Regeln und ein leicht höherer CO2-Preis.</li><li>Die Rohölpreise stiegen am Donnerstag, nachdem US-Medien berichtet hatten, Präsident Donald Trump erwäge erneut grossangelegte Angriffe auf Iran.</li><li>Der Automobilclub ADAC stellte fest, dass die Preise am Mittag weniger stark stiegen als an den Vortagen. Er sieht darin ein frühes Zeichen dafür, dass Erhöhungen vorgezogen werden.</li><li>Zwischen 11:45 und 12:15 Uhr stieg Super E10 um rund 14 Cent auf 1,969 € pro Liter. Diesel stieg um rund 12 Cent auf 2,167 €.</li><li>Die Mittagsregel, die Tankstellen nur einmal am Tag um 12:00 Uhr Preiserhöhungen erlaubte, läuft Ende 2026 aus. Ab morgen dürfen Tankstellen die Preise jederzeit erhöhen.</li><li>Ab dem 6. Januar gilt eine staatliche Preisobergrenze. Sie basiert auf den Grosshandelspreisen, einer festen Marge je Kraftstoffart und der Mehrwertsteuer.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Fuel costs will rise at the pump, and the new cap will only partly offset them.</span><span class="de" lang="de">An der Zapfsäule werden die Kosten steigen, und die neue Preisobergrenze wird sie nur teilweise auffangen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/deutschland/benzin-und-diesel-tankrabatt-endet-chaos-an-tankstellen/100281268.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/deutschland/tankstellen-tankrabatt-endet-chaos-an-tankstellen/100281276.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-92342db255" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Ukraine and Russia swap prisoners as ceasefire takes effect</span><span class="de" lang="de">Ukraine und Russland tauschen Gefangene aus, Waffenruhe tritt in Kraft</span></h2>
+    <img src="https://images.handelsblatt.com/hz657TtSpxJs/cover/900/506/0/0/0/0/0.5/0.5/ukraine-krieg-gefangenenaustausch.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Ukraine and Russia finished the last stage of their largest prisoner swap since the war began. A New Year ceasefire is in place, but both sides report violations.</span><span class="de" lang="de">Die Ukraine und Russland haben die letzte Etappe ihres grössten Gefangenenaustauschs seit Kriegsbeginn abgeschlossen. Eine Waffenruhe zum Jahreswechsel ist in Kraft, beide Seiten melden jedoch Verstösse.</span></p>
+    
+    <ul class="en"><li>On 31 December, each side handed over 350 prisoners in Belarus. Since Wednesday, 700 people per side have been freed. This month, 1,702 per side have been released.</li><li>The swap covers 3,404 prisoners in total. US mediation and the United Arab Emirates helped agree it in the autumn in Abu Dhabi.</li><li>The ceasefire runs 48 hours from midnight Moscow time. It is the second of three short truces around the holidays.</li><li>Russia reports 420 Ukrainian violations, including artillery and drone use. Ukraine&#39;s General Staff reports 120 artillery and 554 drone attacks by Russia.</li><li>Russia says overall fighting has decreased. Neither side reports air raid alarms or strikes deep inside the other&#39;s territory.</li><li>SRF reports Ukraine counts several thousand Russian violations and three people killed. SRF also reports a child killed by a Russian drone in Kharkiv.</li><li>Ukrainian human rights commissioner Dmytro Lubinez says 11,698 prisoners have returned since February 2022, including 915 civilians.</li><li>Lubinez says another swap of 500 prisoners per side is set for 7 January. Russia has not confirmed it. Another ceasefire is planned for 6 to 8 January, for Orthodox Christmas.</li></ul>
+    <ul class="de" lang="de"><li>Am 31. Dezember übergab jede Seite in Belarus 350 Gefangene. Seit Mittwoch wurden je Seite 700 Menschen freigelassen. Diesen Monat wurden je Seite 1&#39;702 freigelassen.</li><li>Der Austausch umfasst insgesamt 3&#39;404 Gefangene. Vermittelt wurde er im Herbst in Abu Dhabi mit Unterstützung der USA und der Vereinigten Arabischen Emirate.</li><li>Die Waffenruhe dauert 48 Stunden ab Mitternacht Moskauer Zeit. Es ist die zweite von drei kurzen Waffenruhen rund um die Feiertage.</li><li>Russland meldet 420 ukrainische Verstösse, darunter Artillerie- und Drohneneinsätze. Der Generalstab der Ukraine meldet 120 Artillerie- und 554 Drohnenangriffe durch Russland.</li><li>Russland sagt, die Kämpfe insgesamt hätten abgenommen. Keine Seite meldet Luftalarm oder Angriffe tief im Gebiet der anderen Seite.</li><li>SRF meldet, die Ukraine zähle mehrere tausend russische Verstösse und drei getötete Personen. SRF meldet zudem, dass in Charkiw ein Kind durch eine russische Drohne getötet wurde.</li><li>Der ukrainische Menschenrechtsbeauftragte Dmytro Lubinez sagt, seit Februar 2022 seien 11&#39;698 Gefangene zurückgekehrt, darunter 915 Zivilisten.</li><li>Lubinez sagt, ein weiterer Austausch von je 500 Gefangenen sei für den 7. Januar angesetzt. Russland hat dies nicht bestätigt. Eine weitere Waffenruhe ist vom 6. bis 8. Januar zum orthodoxen Weihnachtsfest geplant.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Talks and more prisoner swaps are planned, but the truce is fragile and Russia has not confirmed the next exchange.</span><span class="de" lang="de">Weitere Gespräche und Gefangenenaustausche sind geplant, doch die Waffenruhe ist brüchig und Russland hat den nächsten Austausch nicht bestätigt.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/ukraine-krieg-kiew-und-moskau-tauschen-gefangene-aus-waffenruhe-in-kraft/100281194.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/ukraine-berichte-ueber-verstoesse-gegen-neujahrs-waffenruhe-im-ukraine-krieg/27982126.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/ukraine/krieg-in-der-ukraine-ukraine-meldet-drei-tote-trotz-neujahrs-waffenruhe" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c7beb97daf" style="--h:18">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Handelsblatt</span></div>
+    <h2><span class="en">Israel convenes security cabinet amid rising Iran tensions</span><span class="de" lang="de">Israel beruft Sicherheitskabinett ein angesichts wachsender Spannungen mit Iran</span></h2>
+    <img src="https://images.handelsblatt.com/MvFljl0JlvI7/cover/900/506/0/0/107/106/0.5/0.5/regierung-in-israel.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Israel&#39;s security cabinet meets today amid rising tension with Iran. US President Donald Trump is reportedly considering renewed large-scale strikes on Iran.</span><span class="de" lang="de">Das israelische Sicherheitskabinett tritt heute angesichts wachsender Spannungen mit Iran zusammen. US-Präsident Donald Trump erwägt Berichten zufolge erneut grossangelegte Angriffe auf Iran.</span></p>
+    
+    <ul class="en"><li>The security cabinet is Israel&#39;s top group of ministers for security matters. National Security Adviser Nitzan Alon will brief it on his talks in the US with Vice President JD Vance.</li><li>Israel is on heightened alert. It fears an Iranian counterattack if the US resumes major strikes.</li><li>Walla, an Israeli news site, reports that the defence ministry fears Iran may try to break a blockade (the article does not say which) through a major escalation. Joint attacks with Hezbollah, a Lebanese militia, are possible.</li><li>Defence Minister Avigor Liberman told army radio Israel is prepared for every scenario. He said Home Front Command instructions (civil protection rules) are unchanged.</li><li>Iran said Israel killed two chemists in a blast near Tehran eleven days ago and blamed Israel. Israel recently killed Hezbollah&#39;s military chief in Lebanon.</li><li>On Wednesday, the Israeli army attacked a bus in northern Lebanon. Israel says the bus carried weapons for Hezbollah.</li><li>Israel&#39;s defence ministry says its Iron Dome rocket defence system, built with US support, passed a test. The test simulated rockets, cruise missiles and drones, and tried new technology.</li><li>Arrow and David&#39;s Sling are the systems used against Iran&#39;s long-range ballistic missiles. Iran has already attacked Israel with cruise missiles and drones.</li></ul>
+    <ul class="de" lang="de"><li>Das Sicherheitskabinett ist Israels oberstes Gremium von Ministern für Sicherheitsfragen. Der nationale Sicherheitsberater Nitzan Alon wird es über seine Gespräche in den USA mit Vizepräsident JD Vance informieren.</li><li>Israel ist in erhöhter Alarmbereitschaft. Es befürchtet einen iranischen Gegenschlag, falls die USA grossangelegte Angriffe wieder aufnehmen.</li><li>Walla, eine israelische Nachrichtenseite, meldet, das Verteidigungsministerium befürchte, Iran könnte mit einer grossen Eskalation versuchen, eine Blockade zu durchbrechen (welche, nennt der Artikel nicht). Gemeinsame Angriffe mit der Hisbollah, einer libanesischen Miliz, sind möglich.</li><li>Verteidigungsminister Avigor Liberman sagte dem Armeeradio, Israel sei auf jedes Szenario vorbereitet. Die Anweisungen des Heimatfront-Kommandos (Zivilschutzregeln) blieben unverändert.</li><li>Iran erklärte, Israel habe vor elf Tagen bei einer Explosion nahe Teheran zwei Chemiker getötet, und machte Israel dafür verantwortlich. Israel hat kürzlich den Militärchef der Hisbollah im Libanon getötet.</li><li>Am Mittwoch griff die israelische Armee einen Bus im Norden des Libanons an. Israel sagt, der Bus habe Waffen für die Hisbollah transportiert.</li><li>Das israelische Verteidigungsministerium teilt mit, das mit US-Unterstützung entwickelte Raketenabwehrsystem Iron Dome habe einen Test bestanden. Der Test simulierte Raketen, Marschflugkörper und Drohnen und erprobte neue Technik.</li><li>Arrow und David&#39;s Sling sind die Systeme gegen ballistische Langstreckenraketen aus Iran. Iran hat Israel bereits mit Marschflugkörpern und Drohnen angegriffen.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.handelsblatt.com/politik/international/sicherheitskabinett-einberufen-medien-erhoehte-bereitschaft-in-israel-wegen-iran-spannungen/100281256.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-f19d9739e5" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Bank Zimmerberg shares surge, fueling takeover speculation</span><span class="de" lang="de">Aktien der Bank Zimmerberg steigen stark, Übernahmespekulationen</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-10.55.28.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Shares of Bank Zimmerberg, a small bank in Horgen on Lake Zurich, are trading far more this year. Inside Paradeplatz speculates that the bank could become a takeover target.</span><span class="de" lang="de">Die Aktien der Bank Zimmerberg, einer kleinen Bank in Horgen am Zürichsee, werden in diesem Jahr deutlich häufiger gehandelt. Inside Paradeplatz spekuliert, die Bank könnte ein Übernahmeziel werden.</span></p>
+    
+    <ul class="en"><li>Regional bank Männedorf was taken over by Acrevis, a regional bank group from eastern Switzerland, in February. Männedorf had existed for 123 years.</li><li>Bank Zimmerberg says it has existed since 1820. Its shares trade over the counter (outside the main stock exchange) on the OTC-X platform, run by Berner Kantonalbank.</li><li>Almost 10% of the shares of SeeBeteiligungs AG, the holding company behind the bank, changed hands this year. That makes it the third most traded stock on that exchange.</li><li>In 2023, only 799 shares traded in the whole year. This year, more than 3,500 have traded.</li><li>CEO Oliver Jaussi says the rise mainly comes from larger sales by some known asset managers. He adds that the attractive share price draws small-cap investors.</li><li>The cost-income ratio (costs as a share of income; lower is better) was 74% in 2025. That is 8 points worse than the year before.</li><li>The article says the bank&#39;s IT is the problem. It uses an external system that is unlikely to last, and Männedorf leaving the shared IT arrangement may raise costs further.</li><li>The article speculates that a larger group could cut costs through shared resources. It names Valiant, a large Bern regional bank, as another possible candidate without saying in what role.</li></ul>
+    <ul class="de" lang="de"><li>Die Regionalbank Männedorf wurde im Februar von Acrevis übernommen, einer Regionalbankengruppe aus der Ostschweiz. Männedorf hatte 123 Jahre bestanden.</li><li>Die Bank Zimmerberg gibt an, seit 1820 zu bestehen. Ihre Aktien werden ausserbörslich (ausserhalb der Hauptbörse) auf der von der Berner Kantonalbank betriebenen Plattform OTC-X gehandelt.</li><li>Fast 10 % der Aktien der SeeBeteiligungs AG, der Holdinggesellschaft hinter der Bank, wechselten in diesem Jahr den Besitzer. Damit ist sie die drittmeistgehandelte Aktie an dieser Börse.</li><li>Im Jahr 2023 wurden im ganzen Jahr nur 799 Aktien gehandelt. In diesem Jahr wurden bereits mehr als 3&#39;500 gehandelt.</li><li>CEO Oliver Jaussi sagt, der Anstieg stamme hauptsächlich von grösseren Verkäufen einiger bekannter Vermögensverwalter. Der attraktive Kurs ziehe ausserdem Kleinanleger an.</li><li>Die Cost-Income-Ratio (Kosten im Verhältnis zum Ertrag; tiefer ist besser) lag 2025 bei 74 %. Das ist 8 Punkte schlechter als im Vorjahr.</li><li>Der Artikel nennt die IT der Bank als Problem. Sie nutzt ein externes System, das wohl nicht lange Bestand haben wird, und der Austritt von Männedorf aus der gemeinsamen IT-Lösung könnte die Kosten weiter steigen lassen.</li><li>Der Artikel spekuliert, eine grössere Gruppe könnte die Kosten durch gemeinsam genutzte Ressourcen senken. Als weiteren möglichen Kandidaten nennt er Valiant, eine grosse Regionalbank aus Bern, ohne eine Rolle zu nennen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Consolidation among small Swiss regional banks is ongoing, which could change local banking options.</span><span class="de" lang="de">Die Konsolidierung unter kleinen Schweizer Regionalbanken ist im Gange und könnte die lokalen Bankangebote verändern.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/31/angriff-auf-finanzperle-bank-zimmerberg/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7d74df6122" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Wetzikon hospital restructuring reportedly cost creditors CHF 16 million</span><span class="de" lang="de">Spital Wetzikon: Sanierung soll Gläubiger 16 Millionen Franken gekostet haben</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/gzo-1024x587.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Creditors say the Wetzikon hospital&#39;s debt process cost them 16 million francs. Inside Paradeplatz criticises law firm Wenger Plattner for its role in the case.</span><span class="de" lang="de">Gläubiger sagen, das Schuldenverfahren des Spitals Wetzikon habe sie 16 Millionen Franken gekostet. Inside Paradeplatz kritisiert die Anwaltskanzlei Wenger Plattner für ihre Rolle in dem Fall.</span></p>
+    
+    <ul class="en"><li>Wetzikon is a town in canton Zurich. Its hospital is in a Nachlassstundung, a court-approved pause from creditors while a company reorganises its debts.</li><li>According to the article, Wetzikon&#39;s Social Democrat mayor and local hospital backers tried to push creditors aside. The mayor told the NZZ newspaper: &#39;We were expropriated.&#39;</li><li>Creditors&#39; spokesman Gregor Greber says the scheme cost them 16 million francs. He blames years of delay in either bankruptcy or a real restructuring.</li><li>Wenger Plattner, a law firm based in Küsnacht, managed the Swissair wind-down. It charges 400 francs an hour and has earned millions since the pause began almost 3 years ago.</li><li>The article says the firm&#39;s lead partner has a close personal relationship with a member of one host municipality&#39;s executive board.</li><li>The article says the court-appointed administrator (Sachwalter) must protect creditors. It argues the firm instead followed the hospital board and local politicians.</li><li>The creditors&#39; first offer was 7 million francs. The offer is now 55 million, plus 15 million for ongoing operations, funded by hospital buyer Antoine Hubert.</li><li>Wenger Plattner describes itself as a leading Swiss business law firm. An insider quoted by the article believes the firm has damaged its reputation.</li></ul>
+    <ul class="de" lang="de"><li>Wetzikon ist eine Gemeinde im Kanton Zürich. Das Spital befindet sich in einer Nachlassstundung, einem gerichtlich genehmigten Aufschub gegenüber Gläubigern, während ein Unternehmen seine Schulden neu ordnet.</li><li>Laut dem Artikel versuchten der sozialdemokratische Stadtpräsident von Wetzikon und lokale Spitalbefürworter, die Gläubiger beiseitezuschieben. Der Stadtpräsident sagte der NZZ: «Wir wurden enteignet.»</li><li>Gregor Greber, Sprecher der Gläubiger, sagt, das Vorgehen habe sie 16 Millionen Franken gekostet. Er macht jahrelange Verzögerungen verantwortlich, sowohl bei einem Konkurs als auch bei einer echten Sanierung.</li><li>Wenger Plattner, eine Kanzlei mit Sitz in Küsnacht, leitete die Abwicklung der Swissair. Sie verrechnet 400 Franken pro Stunde und hat seit Beginn des Aufschubs vor knapp 3 Jahren Millionen verdient.</li><li>Laut dem Artikel hat der leitende Partner der Kanzlei eine enge persönliche Beziehung zu einem Mitglied der Exekutive einer der Gastgebergemeinden.</li><li>Der Artikel hält fest, der gerichtlich eingesetzte Sachwalter müsse die Gläubiger schützen. Stattdessen, so die Argumentation, sei die Kanzlei dem Spitalrat und lokalen Politikern gefolgt.</li><li>Das erste Angebot der Gläubiger betrug 7 Millionen Franken. Das Angebot liegt nun bei 55 Millionen, dazu 15 Millionen für den laufenden Betrieb, finanziert durch den Spitalkäufer Antoine Hubert.</li><li>Wenger Plattner bezeichnet sich als führende Schweizer Wirtschaftskanzlei. Ein vom Artikel zitierter Insider ist überzeugt, die Kanzlei habe ihrem Ruf geschadet.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The outcome decides how much creditors recover and who controls a regional hospital.</span><span class="de" lang="de">Das Ergebnis entscheidet darüber, wie viel die Gläubiger zurückerhalten und wer ein regionales Spital kontrolliert.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/31/spital-pleite-star-sanierer-wenger-plattner-im-elend/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d13e2d82e0" style="--h:152">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Inside Paradeplatz</span></div>
+    <h2><span class="en">Reader reports authority refused cost reimbursement after gender marker change</span><span class="de" lang="de">Leserin berichtet: Behörde verweigerte Kostenerstattung nach Änderung des Geschlechtseintrags</span></h2>
+    <img src="https://insideparadeplatz.ch/wp-content/uploads/2026/12/Bildschirmfoto-2026-12-31-um-06.55.00-1024x412.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The author, who changed their legal gender entry in 2025, says the canton blocked their personal data after newspaper articles. A court ruled against them over a postmark one day late, and they must pay costs.</span><span class="de" lang="de">Die Autorin, die ihren rechtlichen Geschlechtseintrag 2025 änderte, sagt, der Kanton habe ihre Personendaten nach Zeitungsartikeln gesperrt. Ein Gericht entschied gegen sie wegen eines Poststempels, der einen Tag zu spät war, und sie muss die Kosten tragen.</span></p>
+    
+    <ul class="en"><li>On 28 January 2025, the author paid 75 francs to change the gender entry from &#39;m&#39; to &#39;f&#39; at the civil registry office (Zivilstandsamt). Article 30b of the Swiss Civil Code has allowed this since 2022, with no doctor, psychiatrist or expert report needed.</li><li>In July, the Zurich cantonal municipal affairs office (Gemeindeamt) read the author&#39;s article and an NZZ report. It blocked the author&#39;s personal data on an interim basis, without first hearing the author.</li><li>The office said it had no reason to doubt the January declaration. The suspicion came only from the articles.</li><li>In late August, the office lifted part of the block. The ban on using the data stays until a court rules on the case. No new gender declaration has been recorded since.</li><li>The office did not go to court itself, and no court case is pending.</li><li>The Justice Directorate, headed by Jacqueline Fehr, treated the author&#39;s reply of 28 September as a formal appeal (Rekurs). It refused to examine it. The letter was posted on the last day of the deadline, but the postmark was dated one day later.</li><li>The Administrative Court (Verwaltungsgericht) upheld the decision. The article gives the ruling date as 28 September 2026. The ruling dates the postmark as 30 August 2025, a Saturday, which the author says should read 30 September.</li><li>The court charged 1,000 francs plus 70 francs for delivery. Its fee rules allow cutting the fee to one fifth when a case is dismissed without a merits review.</li></ul>
+    <ul class="de" lang="de"><li>Am 28. Januar 2025 bezahlte die Autorin 75 Franken, um den Geschlechtseintrag von «m» auf «w» zu ändern. Am Zivilstandsamt ist dies gemäss Artikel 30b des Zivilgesetzbuchs seit 2022 möglich, ohne Arzt, Psychiater oder Gutachten.</li><li>Im Juli las das Gemeindeamt des Kantons Zürich den Artikel der Autorin und einen NZZ-Bericht. Es sperrte die Personendaten der Autorin vorläufig, ohne sie zuvor anzuhören.</li><li>Das Amt erklärte, es habe keinen Grund gehabt, die Angaben vom Januar anzuzweifeln. Der Verdacht stamme einzig aus den Artikeln.</li><li>Ende August hob das Amt einen Teil der Sperre auf. Das Verbot, die Daten zu verwenden, gilt, bis ein Gericht über den Fall entschieden hat. Seither wurde keine neue Geschlechtserklärung erfasst.</li><li>Das Amt selbst ist nicht vor Gericht gegangen, und es ist kein Gerichtsverfahren hängig.</li><li>Die Justizdirektion unter Jacqueline Fehr behandelte die Antwort der Autorin vom 28. September als formellen Rekurs. Sie weigerte sich, darauf einzutreten. Der Brief wurde am letzten Tag der Frist aufgegeben, der Poststempel ist jedoch auf einen Tag später datiert.</li><li>Das Verwaltungsgericht bestätigte den Entscheid. Der Artikel nennt das Datum des Urteils als 28. September 2026. Das Urteil datiert den Poststempel auf den 30. August 2025, einen Samstag; die Autorin meint, es müsse der 30. September heissen.</li><li>Das Gericht stellte 1000 Franken in Rechnung, plus 70 Franken für die Zustellung. Das Gebührenreglement erlaubt, die Gebühr auf einen Fünftel zu senken, wenn ein Fall ohne materielle Prüfung abgewiesen wird.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how a data block can stay in force without any court review of whether it is lawful.</span><span class="de" lang="de">Es zeigt, wie eine Datensperre in Kraft bleiben kann, ohne dass ein Gericht prüft, ob sie rechtmässig ist.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://insideparadeplatz.ch/2026/12/31/behoerde-liest-zeitung-buergerin-zahlt/" target="_blank" rel="noopener">Inside Paradeplatz</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-a336bb8a69" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Crans-Montana vigil marks one year since fire tragedy</span><span class="de" lang="de">Mahnwache in Crans-Montana markiert ein Jahr seit der Brandtragödie</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/ed8c8b.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Relatives marked one year since the bar fire in Crans-Montana, a Swiss ski resort. The fire killed 41 people on 1 January 2026.</span><span class="de" lang="de">Angehörige gedachten eines Jahres seit dem Barbrand in Crans-Montana, einem Schweizer Skiort. Das Feuer forderte am 1. Januar 2026 41 Todesopfer.</span></p>
+    
+    <ul class="en"><li>The fire broke out at the bar Le Constellation in Crans-Montana, in the canton of Valais.</li><li>Church bells rang at 1:27 am, the exact time the fire started a year earlier.</li><li>Police closed the street in front of the bar so mourners could gather undisturbed. Several dozen people came.</li><li>Two musicians played violin and piano quietly. Fireworks were banned in Crans-Montana that night.</li><li>The official memorial is at 10:00 in Grône, further down the Rhone valley. Affected families asked for this location.</li><li>Ignazio Cassis, the new Swiss federal president (head of state for one year, on a rotating basis), will speak.</li><li>Italian Prime Minister Giorgia Meloni and French President Emmanuel Macron also paid tribute. Many victims were from Italy and France.</li><li>Italy has repeatedly accused Swiss prosecutors of failings in the investigation.</li></ul>
+    <ul class="de" lang="de"><li>Das Feuer brach in der Bar Le Constellation in Crans-Montana im Kanton Wallis aus.</li><li>Um 1.27 Uhr läuteten die Kirchenglocken, genau zu der Zeit, als das Feuer ein Jahr zuvor ausgebrochen war.</li><li>Die Polizei sperrte die Strasse vor der Bar, damit die Trauernden ungestört zusammenkommen konnten. Mehrere Dutzend Menschen kamen.</li><li>Zwei Musiker spielten leise Violine und Klavier. In Crans-Montana war in dieser Nacht Feuerwerk verboten.</li><li>Die offizielle Gedenkfeier findet um 10.00 Uhr in Grône statt, weiter unten im Rhonetal. Die betroffenen Familien haben diesen Ort gewünscht.</li><li>Ignazio Cassis, der neue Schweizer Bundespräsident (ein Jahr lang Staatsoberhaupt, im Turnus), wird sprechen.</li><li>Auch die italienische Ministerpräsidentin Giorgia Meloni und der französische Präsident Emmanuel Macron würdigten die Opfer. Viele Opfer stammten aus Italien und Frankreich.</li><li>Italien hat der Schweizer Staatsanwaltschaft wiederholt Versäumnisse bei den Ermittlungen vorgeworfen.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/jahrestag-der-brandkatastrophe-neujahrsnacht-in-crans-montana-im-zeichen-des-gedenkens" target="_blank" rel="noopener">SRF News</a> · <a href="https://www.srf.ch/news/schweiz/david-vocat-feuerwehrchef-von-crans-montana-tritt-zurueck" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3ca8e3bbe5" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Partners Group, Rheinmetall and Nvidia shares post steep 2026 losses</span><span class="de" lang="de">Partners Group, Rheinmetall und Nvidia verzeichnen 2026 starke Kursverluste</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/89a170.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Three large stocks fell sharply in 2026: Partners Group, Rheinmetall and Nvidia. All three had enjoyed years of strong gains.</span><span class="de" lang="de">Drei grosse Aktien fielen 2026 stark: Partners Group, Rheinmetall und Nvidia. Alle drei hatten zuvor jahrelang kräftig zugelegt.</span></p>
+    
+    <ul class="en"><li>Partners Group, a Swiss investment firm, lost 40% in 2026. It is a member of the SMI, Switzerland&#39;s main stock index.</li><li>The firm limited clients from withdrawing money from private market funds. These funds are hard to sell quickly, which raised fears.</li><li>Matthias Geissbühler, chief investment officer at Raiffeisen Bank, expects slower growth in this business. Anja Hochberg of ZKB calls the drop an overreaction.</li><li>Rheinmetall, the German arms maker, lost 45% in 2026. It is in the DAX, Germany&#39;s main stock index.</li><li>Its share price surged after Russia&#39;s war on Ukraine began in 2022. Investors rushed in, fearing they would miss out (FOMO).</li><li>Geissbühler says higher production costs and delivery delays squeeze profit margins (the profit on each sale). Management cut sales forecasts several times this year.</li><li>Nvidia, the chipmaker behind the AI boom, lost 25% in 2026. Its share price has been under pressure for about 1.5 years.</li><li>Nvidia finances some of its customers&#39; purchases of its own products. It also faces allegations of illegally exporting chips to China.</li></ul>
+    <ul class="de" lang="de"><li>Partners Group, ein Schweizer Investmentunternehmen, verlor 2026 40 Prozent. Die Firma gehört zum SMI, dem wichtigsten Schweizer Aktienindex.</li><li>Das Unternehmen beschränkte die Rücknahmen von Kundengeldern aus Private-Markets-Fonds. Diese Fonds lassen sich nur schwer rasch verkaufen, was Ängste schürte.</li><li>Matthias Geissbühler, Chief Investment Officer der Raiffeisen Bank, erwartet ein langsameres Wachstum in diesem Geschäft. Anja Hochberg von der ZKB bezeichnet den Rückgang als Überreaktion.</li><li>Rheinmetall, der deutsche Rüstungskonzern, verlor 2026 45 Prozent. Die Aktie ist im DAX, dem wichtigsten deutschen Aktienindex, enthalten.</li><li>Der Kurs war nach Russlands Krieg gegen die Ukraine 2022 stark gestiegen. Investoren strömten herbei, aus Angst, etwas zu verpassen (FOMO).</li><li>Geissbühler sagt, höhere Produktionskosten und Lieferverzögerungen drücken die Gewinnmargen (den Gewinn pro Verkauf). Die Geschäftsleitung hat die Umsatzprognosen dieses Jahr mehrmals gesenkt.</li><li>Nvidia, der Chiphersteller hinter dem KI-Boom, verlor 2026 25 Prozent. Der Aktienkurs steht seit etwa 1,5 Jahren unter Druck.</li><li>Nvidia finanziert einen Teil der Käufe seiner eigenen Produkte durch Kunden. Zudem stehen Vorwürfe im Raum, Chips illegal nach China exportiert zu haben.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/wirtschaft/die-boersen-aufreger-2026-diese-drei-aktien-sorgen-fuer-stirnrunzeln" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-3ac6d35c67" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">UN mandate in southern Lebanon ends with the year</span><span class="de" lang="de">UNO-Mandat im Süden des Libanon läuft mit dem Jahresende aus</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/483d24.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The UN peacekeeping force UNIFIL in southern Lebanon loses its mandate, its official authority to operate. From 1 January it stops patrols and monitoring.</span><span class="de" lang="de">Die UNO-Friedenstruppe UNIFIL im Süden des Libanon verliert ihr Mandat, also ihre offizielle Befugnis zu handeln. Ab 1. Januar stellt sie Patrouillen und Überwachung ein.</span></p>
+    
+    <ul class="en"><li>UNIFIL (UN Interim Force in Lebanon) has been present in southern Lebanon for almost 50 years.</li><li>Israel now occupies much of southern Lebanon.</li><li>Israel and the US pushed for the end of the mission. They accused UNIFIL of doing nothing against Hezbollah, the Lebanese armed group.</li><li>Israel and Hezbollah fought two wars against each other within 18 months, despite UNIFIL&#39;s presence.</li><li>UNIFIL will fully withdraw during 2027. It keeps a few temporary tasks, such as linking the Lebanese and Israeli armies.</li><li>The Lebanese government fears a security vacuum. It worries Israel&#39;s occupation could become permanent or fighting could restart.</li><li>Few civilians may stay in the Israeli-occupied zone. They depend on aid convoys escorted by UNIFIL.</li><li>The UN Security Council has until the end of March to decide on a successor force. Beirut wants one, but the US wants to be the sole mediator.</li></ul>
+    <ul class="de" lang="de"><li>UNIFIL (UN Interim Force in Lebanon) ist seit fast 50 Jahren im Süden des Libanon präsent.</li><li>Israel besetzt inzwischen einen grossen Teil des Südlibanon.</li><li>Israel und die USA drängten auf das Ende der Mission. Sie warfen UNIFIL vor, nichts gegen die Hisbollah zu unternehmen, die bewaffnete libanesische Gruppe.</li><li>Israel und die Hisbollah führten innerhalb von 18 Monaten zwei Kriege gegeneinander, trotz der Präsenz von UNIFIL.</li><li>UNIFIL wird im Laufe des Jahres 2027 vollständig abziehen. Einige befristete Aufgaben bleiben bestehen, etwa die Verbindung zwischen der libanesischen und der israelischen Armee.</li><li>Die libanesische Regierung befürchtet ein Sicherheitsvakuum. Sie fürchtet, dass die israelische Besetzung dauerhaft werden oder die Kämpfe wieder aufflammen könnten.</li><li>In der von Israel besetzten Zone bleiben womöglich nur wenige Zivilisten. Sie sind auf Hilfskonvois angewiesen, die von UNIFIL begleitet werden.</li><li>Der UNO-Sicherheitsrat hat bis Ende März Zeit, über eine Nachfolgetruppe zu entscheiden. Beirut wünscht sich eine solche, die USA wollen aber als alleinige Vermittler auftreten.</li></ul>
+    
+    
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/dialog/uno-abzug-im-libanon-die-letzte-patrouille" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-1c298918d8" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Storm Eric expected to bring stormy start to 2027 in Switzerland</span><span class="de" lang="de">Sturmtief Eric dürfte der Schweiz einen stürmischen Jahresbeginn bringen</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/73364f.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Storm &#39;Eric&#39; reaches Switzerland on New Year&#39;s Day afternoon. Gusts of up to 160 km/h are expected in the mountains.</span><span class="de" lang="de">Sturm «Eric» erreicht die Schweiz am Nachmittag des Neujahrstages. In den Bergen werden Böen von bis zu 160 km/h erwartet.</span></p>
+    
+    <ul class="en"><li>The strongest gusts come late on 1 January. The western Mittelland (central lowlands) and the Jura mountains feel the wind first.</li><li>Lowland gusts reach 80 to 120 km/h, stronger in exposed spots. In the mountains, gusts reach 160 km/h, hurricane strength.</li><li>Stormy foehn (a warm, dry wind blowing down from the mountains) also hits the Alpine valleys.</li><li>The wind drops quickly overnight into Saturday.</li><li>Risks include trees weakened by extreme summer drought, many people outdoors on holiday, and Christmas decorations that can blow away.</li><li>Storms like Eric occur statistically every two to four years. The name was given because the storm is strong.</li><li>Lothar (Christmas 1999) and Burglind (January 2018) were stronger and caused major damage. SRF does not expect that scale of damage from Eric.</li><li>Skiing is hardly possible on exposed slopes. Sheltered areas such as Ticino may be open, but strong north foehn blows there from Saturday evening.</li></ul>
+    <ul class="de" lang="de"><li>Die stärksten Böen treten am späten 1. Januar auf. Das westliche Mittelland und der Jura spüren den Wind zuerst.</li><li>Im Flachland erreichen die Böen 80 bis 120 km/h, an exponierten Lagen noch stärker. In den Bergen erreichen die Böen 160 km/h, Orkanstärke.</li><li>Auch die Alpentäler sind von stürmischem Föhn betroffen (einem warmen, trockenen Wind, der von den Bergen herabweht).</li><li>Der Wind lässt über Nacht auf Samstag rasch nach.</li><li>Risiken bestehen durch Bäume, die durch die extreme Sommertrockenheit geschwächt sind, durch viele Menschen draussen in den Ferien und durch Weihnachtsdekorationen, die davonfliegen können.</li><li>Stürme wie Eric treten statistisch alle zwei bis vier Jahre auf. Der Name wurde vergeben, weil der Sturm stark ist.</li><li>Lothar (Weihnachten 1999) und Burglind (Januar 2018) waren stärker und richteten grosse Schäden an. SRF erwartet bei Eric kein vergleichbares Schadensausmass.</li><li>Auf exponierten Pisten ist Skifahren kaum möglich. Geschützte Gebiete wie das Tessin dürften offen sein, doch dort weht ab Samstagabend starker Nordföhn.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Stay away from trees and forests during the storm, as they can fall.</span><span class="de" lang="de">Während des Sturms Abstand zu Bäumen und Wäldern halten, da sie umstürzen können.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/windiger-jahreswechsel-sturmtief-eric-was-kommt-in-den-naechsten-tagen-auf-uns-zu" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-b72ba0f0d0" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">Crans-Montana tragedy strained Bern–Rome relations</span><span class="de" lang="de">Die Tragödie von Crans-Montana belastete die Beziehungen zwischen Bern und Rom</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/7ed394d.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">A bar fire in Crans-Montana, Switzerland, on New Year&#39;s Eve killed 41 people. Relations between Switzerland and Italy have been strained ever since.</span><span class="de" lang="de">Ein Barbrand in Crans-Montana in der Schweiz forderte an Silvester 41 Todesopfer. Seither sind die Beziehungen zwischen der Schweiz und Italien angespannt.</span></p>
+    
+    <ul class="en"><li>The fire at the bar “Le Constellation” killed 41 people and injured 115. Six of the dead were Italian minors.</li><li>Italian media criticised Swiss safety and justice failures. Former Italian ambassador Gian Lorenzo Cornado also regretted that the bar owners were not arrested at once.</li><li>The owners are Jessica and Jacques Moretti. On 23 January, Jacques Moretti was freed on bail, a payment that lets a suspect wait outside jail.</li><li>Italian Prime Minister Giorgia Meloni called the release “another injury” to the victims’ families. She recalled her ambassador from Bern to Rome.</li><li>In April, Italy refused to pay the hospital costs of its injured citizens. In November, the Swiss Federal Council (the government) dropped its demand for repayment.</li><li>Cornado blames cultural differences and little knowledge of Swiss law. Italians saw the Swiss as cold, and the Swiss saw Italians as staging politics.</li><li>Two Swiss government sources say Meloni has personal ties to one victim’s family. The Italian government did not answer questions on this.</li><li>Former RSI correspondent Annamaria Valenti sees political motives. Meloni’s justice reform lost a referendum (a public vote) in March, and she had campaigned for it.</li></ul>
+    <ul class="de" lang="de"><li>Das Feuer in der Bar «Le Constellation» tötete 41 Menschen und verletzte 115. Sechs der Toten waren minderjährige Italienerinnen und Italiener.</li><li>Italienische Medien kritisierten Versäumnisse bei der Sicherheit und der Justiz in der Schweiz. Der frühere italienische Botschafter Gian Lorenzo Cornado bedauerte zudem, dass die Barbesitzer nicht sofort verhaftet wurden.</li><li>Die Besitzer sind Jessica und Jacques Moretti. Am 23. Januar wurde Jacques Moretti gegen Kaution freigelassen, eine Zahlung, die einem Verdächtigen erlaubt, ausserhalb des Gefängnisses auf den Prozess zu warten.</li><li>Die italienische Ministerpräsidentin Giorgia Meloni bezeichnete die Freilassung als «eine weitere Verletzung» für die Familien der Opfer. Sie rief ihren Botschafter aus Bern nach Rom zurück.</li><li>Im April weigerte sich Italien, die Spitalkosten für seine verletzten Staatsangehörigen zu übernehmen. Im November verzichtete der Bundesrat (die Regierung) auf die Rückforderung.</li><li>Cornado führt kulturelle Unterschiede und geringe Kenntnisse des Schweizer Rechts an. Die Italiener sahen die Schweizer als kühl, und die Schweizer hielten die Italiener für politisches Theater.</li><li>Zwei Schweizer Regierungsquellen sagen, Meloni habe persönliche Beziehungen zur Familie eines Opfers. Die italienische Regierung beantwortete dazu keine Fragen.</li><li>Die frühere RSI-Korrespondentin Annamaria Valenti sieht politische Motive. Melonis Justizreform scheiterte im März an einer Volksabstimmung, und Meloni hatte sich dafür eingesetzt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Two countries remain at odds over a tragedy that affected both sides.</span><span class="de" lang="de">Zwei Länder bleiben uneins über eine Tragödie, die beide Seiten betraf.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/news/schweiz/beziehungen-bern-rom-wie-crans-montana-die-schweiz-und-italien-entzweite" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d52118c3ef" style="--h:0">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">SRF News</span></div>
+    <h2><span class="en">CO₂ disclosure for flights from Switzerland becomes mandatory in 2027</span><span class="de" lang="de">CO₂-Angaben für Flüge ab der Schweiz werden ab 2027 Pflicht</span></h2>
+    <img src="https://www.srf.ch/static/cms/images//320ws/b511a3.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">From 2027, airlines flying from Swiss airports must show CO2 emissions for each flight. Climate experts say this will still miss much of flying’s warming.</span><span class="de" lang="de">Ab 2027 müssen Airlines, die ab Schweizer Flughäfen fliegen, die CO2-Emissionen jedes Fluges ausweisen. Klimaexperten sagen, damit werde immer noch ein grosser Teil der Klimawirkung des Flugverkehrs nicht erfasst.</span></p>
+    
+    <ul class="en"><li>easyJet says it will show the CO2 for all relevant flights from Swiss airports from January 2027, online and on paper.</li><li>Flying causes one-sixth to one-third of Switzerland’s climate impact, depending on how it is calculated.</li><li>A Bali return flight warms the climate more than an average Swiss person’s whole year of everyday activity.</li><li>Martin Wittwer, head of the Swiss Travel Association, supports the rule. He wants one European standard and says foreign airlines are hard to get data from.</li><li>easyJet uses the Google Travel Impact Model to calculate CO2. Swiss uses data from its parent, the Lufthansa Group.</li><li>Contrails (thin ice trails from planes) at 8 to 12 km height can spread into clouds that trap heat. WWF Switzerland wants these effects shown.</li><li>Swiss and easyJet say these effects are hard to measure per flight. They add a note that the total climate impact may be higher.</li><li>ETH Zurich climate physicist Cyrill Brunner says studies show the total effect is on average two to three times higher. Non-CO2 effects are almost twice as important as CO2 alone.</li></ul>
+    <ul class="de" lang="de"><li>easyJet gibt an, ab Januar 2027 für alle relevanten Flüge ab Schweizer Flughäfen das CO2 auszuweisen, online und auf Papier.</li><li>Der Flugverkehr verursacht je nach Berechnungsmethode ein Sechstel bis ein Drittel der Klimawirkung der Schweiz.</li><li>Eine Hin- und Rückreise nach Bali erwärmt das Klima stärker als das gesamte Jahr alltäglicher Aktivitäten einer durchschnittlichen Person in der Schweiz.</li><li>Martin Wittwer, Leiter der Swiss Travel Association, unterstützt die Regelung. Er fordert einen einheitlichen europäischen Standard und sagt, bei ausländischen Airlines sei es schwierig, an Daten zu kommen.</li><li>easyJet berechnet das CO2 mit dem Google Travel Impact Model. Swiss nutzt Daten ihrer Muttergesellschaft, der Lufthansa Group.</li><li>Kondensstreifen (dünne Eisspuren von Flugzeugen) in 8 bis 12 Kilometern Höhe können sich zu Wolken ausbreiten, die Wärme zurückhalten. WWF Schweiz fordert, dass diese Effekte ausgewiesen werden.</li><li>Swiss und easyJet sagen, diese Effekte seien pro Flug schwer messbar. Sie fügen einen Hinweis hinzu, dass die gesamte Klimawirkung höher sein könnte.</li><li>Der Klimaphysiker Cyrill Brunner von der ETH Zürich sagt, Studien zeigten, dass der Gesamteffekt im Durchschnitt zwei- bis dreimal höher ist. Nicht-CO2-Effekte sind fast doppelt so bedeutend wie CO2 allein.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Travellers will see a CO2 figure on every flight, but it will not capture all climate effects.</span><span class="de" lang="de">Reisende sehen bei jedem Flug eine CO2-Angabe, doch diese erfasst nicht alle Klimaeffekte.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.srf.ch/wissen/klimawandel/transparenz-pflicht-ab-januar-fliegen-ab-schweiz-co2-angaben-werden-ab-2027-pflicht" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-bd648624c3" style="--h:120">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">Swiss Federal Government</span></div>
+    <h2><span class="en">OSCE chairmanship set through 2030: Norway, Azerbaijan, Austria, Armenia</span><span class="de" lang="de">OSZE-Vorsitz bis 2030 festgelegt: Norwegen, Aserbaidschan, Österreich, Armenien</span></h2>
+    
+    
+    <p class="gist"><span class="en">The 57 member states of the OSCE (a European security body) agreed who chairs it through 2030. They also approved the 2027 budget.</span><span class="de" lang="de">Die 57 Mitgliedstaaten der OSZE (eine europäische Sicherheitsorganisation) haben sich darauf geeinigt, wer den Vorsitz bis 2030 innehat. Sie genehmigten auch das Budget für 2027.</span></p>
+    
+    <ul class="en"><li>The OSCE (Organization for Security and Co-operation in Europe) includes the US, Russia and most of Europe. Its chair leads it for one year.</li><li>Norway, Azerbaijan, Austria and Armenia will each chair for one year over the next four years. Norway takes over from Switzerland on New Year’s Day.</li><li>The deal came after weeks of talks and a five-day “silence procedure”. In this process, a state that does not object within five days counts as agreeing.</li><li>The 2027 budget was adopted on 27 November 2026. It is the first approved budget after five years without one.</li><li>The source says two budgets were adopted. It names only the 2027 budget.</li><li>Swiss Federal Councillor Ignazio Cassis chaired the OSCE in 2026. He said the organisation should focus less on its own survival and more on security.</li><li>Switzerland will stay in the “Troika”, a group of the current, previous and next chairs, and help the OSCE in 2027.</li></ul>
+    <ul class="de" lang="de"><li>Die OSZE (Organisation für Sicherheit und Zusammenarbeit in Europa) umfasst die USA, Russland und den grössten Teil Europas. Ihr Vorsitz führt sie für jeweils ein Jahr.</li><li>Norwegen, Aserbaidschan, Österreich und Armenien übernehmen in den nächsten vier Jahren je ein Jahr den Vorsitz. Norwegen löst am Neujahrstag die Schweiz ab.</li><li>Die Einigung folgte auf wochenlange Verhandlungen und ein fünftägiges «Schweigeverfahren». Dabei gilt ein Staat, der innert fünf Tagen keinen Einwand erhebt, als zustimmend.</li><li>Das Budget für 2027 wurde am 27. November 2026 verabschiedet. Es ist das erste genehmigte Budget nach fünf Jahren ohne ein solches.</li><li>Laut der Quelle wurden zwei Budgets verabschiedet. Genannt wird nur das Budget für 2027.</li><li>Bundesrat Ignazio Cassis führte den OSZE-Vorsitz 2026. Er sagte, die Organisation solle sich weniger auf ihr eigenes Überleben und mehr auf die Sicherheit konzentrieren.</li><li>Die Schweiz bleibt in der «Troika», einer Gruppe aus dem aktuellen, dem früheren und dem nächsten Vorsitz, und unterstützt die OSZE 2027.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The OSCE now has a budget and a chair plan to 2030, after years of uncertainty.</span><span class="de" lang="de">Die OSZE verfügt nun über ein Budget und einen Vorsitzplan bis 2030, nach Jahren der Unsicherheit.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.admin.ch/en/newnsb/5tliHMhfQ2Zz" target="_blank" rel="noopener">Swiss Federal Government</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-54255b3824" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Kim vows &#39;all possible support&#39; for Putin in New Year message</span><span class="de" lang="de">Kim verspricht in Neujahrsbotschaft «jede mögliche Unterstützung» für Putin</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/86804e12-0080-4a04-99fc-eebaa0244239_b028aef4.jpg?itok=ErBMATGt&amp;v=1798775898" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">North Korean leader Kim Jong-un pledged “all possible support” for Russia in a New Year message to Putin. Analysts say the level of support depends on what Moscow gives back.</span><span class="de" lang="de">Nordkoreas Machthaber Kim Jong-un hat Russland in einer Neujahrsbotschaft an Putin «jede mögliche Unterstützung» zugesichert. Analysten sagen, das Ausmass der Unterstützung hänge davon ab, was Moskau zurückgibt.</span></p>
+    
+    <ul class="en"><li>Only a short preview was readable, so details are limited.</li><li>Kim sent the message to Russian President Vladimir Putin on Wednesday. It follows growing ties between North Korea, Russia and China.</li><li>The article links the closer ties to tensions with the United States and its allies.</li><li>The preview cuts off before naming who sent the earlier greeting that Kim’s letter followed.</li></ul>
+    <ul class="de" lang="de"><li>Nur eine kurze Vorschau war lesbar, daher sind die Details begrenzt.</li><li>Kim schickte die Botschaft am Mittwoch an den russischen Präsidenten Wladimir Putin. Sie folgt auf die wachsenden Beziehungen zwischen Nordkorea, Russland und China.</li><li>Der Artikel verbindet die engeren Beziehungen mit den Spannungen zwischen den USA und ihren Verbündeten.</li><li>Die Vorschau bricht ab, bevor genannt wird, wer den früheren Glückwunsch geschickt hat, auf den Kims Schreiben folgte.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Continued North Korean support could affect Russia’s war in Ukraine.</span><span class="de" lang="de">Eine anhaltende Unterstützung aus Nordkorea könnte Russlands Krieg in der Ukraine beeinflussen.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/week-asia/politics/article/3380018/north-koreas-kim-vows-all-possible-support-putin-what-price" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-aaccbb0f83" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Trump urges probes under Cold War-era anti-communist law</span><span class="de" lang="de">Trump drängt auf Ermittlungen unter antikommunistischem Gesetz aus dem Kalten Krieg</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/f8fce222-8f09-479a-945c-3a7d648be5c1_9b084cb2.jpg?itok=Tp1zanRD&amp;v=1798771963" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US President Donald Trump urged federal investigations under a rarely used Cold War law. That law outlawed the Communist Party in the United States. The White House released his memo on Thursday.</span><span class="de" lang="de">US-Präsident Donald Trump hat Bundesermittlungen auf Basis eines selten genutzten Gesetzes aus dem Kalten Krieg gefordert. Dieses Gesetz hatte die Kommunistische Partei in den Vereinigten Staaten verboten. Das Weisse Haus veröffentlichte sein Memorandum am Donnerstag.</span></p>
+    
+    <ul class="en"><li>The memo was addressed to the heads of the Justice Department, the State Department, US intelligence and the CIA (Central Intelligence Agency, the US spy agency).</li><li>Trump urged &#39;investigation and enforcement&#39; of the Communist Control Act against people and groups involved in activities the text does not fully show.</li><li>The memo has sparked free speech concerns.</li><li>This is a preview only. The rest of the article, including the full scope of the memo, was not readable.</li></ul>
+    <ul class="de" lang="de"><li>Das Memorandum war an die Leitungen des Justizministeriums, des Aussenministeriums, der US-Geheimdienste und der CIA (Central Intelligence Agency, der US-Auslandsgeheimdienst) gerichtet.</li><li>Trump forderte «Untersuchung und Durchsetzung» des Communist Control Act gegen Personen und Gruppen, die an Aktivitäten beteiligt sind, die der Text nicht vollständig darlegt.</li><li>Das Memorandum hat Bedenken zur Meinungsfreiheit ausgelöst.</li><li>Dies ist nur eine Vorschau. Der Rest des Artikels, einschliesslich des vollen Umfangs des Memorandums, war nicht lesbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It raises concerns about free speech and who could be targeted by a Cold War law.</span><span class="de" lang="de">Es wirft Fragen zur Meinungsfreiheit auf und dazu, wer durch ein Gesetz aus dem Kalten Krieg ins Visier geraten könnte.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3380011/trump-urges-us-probes-under-cold-war-era-anti-communist-law" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-325d2013b9" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Pakistan says 18 soldiers, 23 militants killed in Balochistan clashes</span><span class="de" lang="de">Pakistan meldet 18 getötete Soldaten und 23 getötete Militante in Belutschistan</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/6499607f-e622-4fdb-b00c-20aa1bf441e4_2e50d3b9.jpg?itok=FUwM6TZC&amp;v=1798768915" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Pakistan&#39;s military said 18 of its soldiers were killed in fighting with militants. It said 23 militants were also killed, in Balochistan province.</span><span class="de" lang="de">Pakistans Militär teilte mit, dass 18 seiner Soldaten in Gefechten mit Militanten getötet wurden. Ausserdem seien 23 Militante in der Provinz Belutschistan getötet worden.</span></p>
+    
+    <ul class="en"><li>The fighting took place in Noshki and surrounding areas, in Balochistan, near the border with Afghanistan.</li><li>Balochistan is a southwestern province. It has been hit by a wave of attacks linked to separatist groups, which seek independence.</li><li>The military&#39;s media wing announced the figures in a statement on Thursday.</li><li>The military said the militants were &#39;neutralised&#39;, a military term meaning killed. It also said a large cache of ammunition was recovered.</li><li>This is a preview only. The casualty figures come only from the military, and the rest of the article was not readable.</li></ul>
+    <ul class="de" lang="de"><li>Die Kämpfe fanden in Noshki und umliegenden Gebieten in Belutschistan statt, nahe der Grenze zu Afghanistan.</li><li>Belutschistan ist eine Provinz im Südwesten. Sie wurde von einer Welle von Angriffen getroffen, die mit separatistischen Gruppen in Verbindung stehen, welche Unabhängigkeit anstreben.</li><li>Die Medienstelle des Militärs gab die Zahlen am Donnerstag in einer Mitteilung bekannt.</li><li>Das Militär erklärte, die Militanten seien «neutralisiert» worden, ein militärischer Ausdruck für getötet. Ausserdem seien grosse Munitionsbestände sichergestellt worden.</li><li>Dies ist nur eine Vorschau. Die Opferzahlen stammen nur vom Militär, und der Rest des Artikels war nicht lesbar.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/asia/south-asia/article/3380008/pakistan-says-18-soldiers-killed-clashes-militants-flashpoint-province" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-d45aa2790b" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Maybank Singapore breach: 138 customers lose S$227,000 to unauthorised transfers</span><span class="de" lang="de">Maybank Singapur: 138 Kunden verlieren 227’000 S$ durch nicht autorisierte Überweisungen</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/b859f043-0c77-469e-9844-edf5f788088d_bbe71b79.jpg?itok=wjOUPdYJ&amp;v=1798708853" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Maybank Singapore disclosed a cyberattack on Sunday. Criminals bypassed security checks and moved money out of some customer accounts.</span><span class="de" lang="de">Maybank Singapur meldete am Sonntag einen Cyberangriff. Kriminelle umgingen Sicherheitskontrollen und zogen Geld von einigen Kundenkonten ab.</span></p>
+    
+    <ul class="en"><li>About 1,160 customers were affected by the breach.</li><li>138 of them saw unauthorised transfers totalling S$227,000 (US$174,000).</li><li>Maybank Singapore is the Singapore unit of Malaysia&#39;s Maybank bank.</li><li>The article says attacks are becoming more advanced. Criminals now use more sophisticated tools than simple phishing (fake messages that trick people into giving access).</li><li>This is a preview only. The cause of the breach and any next steps were not readable.</li></ul>
+    <ul class="de" lang="de"><li>Rund 1’160 Kunden waren vom Sicherheitsvorfall betroffen.</li><li>138 davon verzeichneten nicht autorisierte Überweisungen im Gesamtbetrag von 227’000 S$ (174’000 US$).</li><li>Maybank Singapur ist die singapurische Tochter der malaysischen Bank Maybank.</li><li>Der Artikel sagt, die Angriffe würden immer raffinierter. Kriminelle verwenden inzwischen ausgefeiltere Werkzeuge als einfaches Phishing (gefälschte Nachrichten, die Menschen dazu bringen, Zugang preiszugeben).</li><li>Dies ist nur eine Vorschau. Die Ursache des Vorfalls und allfällige nächste Schritte waren nicht lesbar.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows that banks face more advanced attacks, which can put customers&#39; money at risk.</span><span class="de" lang="de">Es zeigt, dass Banken raffiniertere Angriffe abwehren müssen, die das Geld der Kunden gefährden können.</span></p>
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/week-asia/economics/article/3379948/beyond-phishing-what-maybank-singapore-cyberattack-reveals-about-banking-risks" target="_blank" rel="noopener">South China Morning Post</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-6767dd5fc0" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">US stocks post worst final trading day of year since 2015</span><span class="de" lang="de">US-Börsen verzeichnen schwächsten letzten Handelstag des Jahres seit 2015</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/11ac452d-8107-4da6-8391-6177a584507d_3e976aa0.jpg?itok=QGQ6tYme&amp;v=1798761429" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">US stocks fell on the last trading day of 2026. Oil prices jumped after reports that the US may strike Iran again.</span><span class="de" lang="de">Die US-Aktien fielen am letzten Handelstag 2026. Die Ölpreise sprangen, nachdem Berichte aufgetaucht waren, dass die USA den Iran erneut angreifen könnten.</span></p>
+    
+    <ul class="en"><li>The S&amp;P 500 index of large US companies fell 0.9% to 7,265 points. It was its fourth straight daily drop.</li><li>The Dow Jones index fell 0.9% to 49,520 points. It still gained about 2.3% over the year.</li><li>The S&amp;P 500 gained 5.9% in 2026. That is its smallest yearly gain in four years, and its first single-digit gain in three years, per Handelsblatt.</li><li>The Nasdaq, a tech-heavy index, fell 0.9%. It still gained over 5% in 2026. The Nasdaq 100 fell more than 1%, per Handelsblatt, or 1.1%, per SCMP.</li><li>The S&amp;P 500 fell in each of the last four months of the year. Handelsblatt says this last happened in 1941, and never since the index took its current form in 1957.</li><li>Investors worried about AI bets and tighter monetary policy, meaning the central bank makes borrowing more expensive. SCMP adds that copper prices surged on new US tariffs and US Treasury yields, the interest paid on US government bonds, spiked.</li><li>WTI and Brent, the main oil price benchmarks, each rose about 6%. This followed a New York Times report that the Trump administration is considering new military strikes on Iran.</li><li>WTI is up more than 40% in 2026, after the Iran war began in late February. The losses also reduced chances of a &#39;Santa Claus rally&#39;, a usual late-year rise.</li></ul>
+    <ul class="de" lang="de"><li>Der S&amp;P 500, der Index grosser US-Unternehmen, fiel um 0,9 % auf 7’265 Punkte. Es war der vierte Tagesverlust in Folge.</li><li>Der Dow Jones fiel um 0,9 % auf 49’520 Punkte. Im Jahresverlauf gewann er dennoch rund 2,3 %.</li><li>Der S&amp;P 500 legte 2026 um 5,9 % zu. Das ist sein kleinster Jahresgewinn seit vier Jahren und sein erster einstelliger Gewinn seit drei Jahren, laut Handelsblatt.</li><li>Der Nasdaq, ein stark auf Technologie ausgerichteter Index, fiel um 0,9 %. Im Jahr 2026 legte er dennoch über 5 % zu. Der Nasdaq 100 verlor laut Handelsblatt mehr als 1 %, laut SCMP 1,1 %.</li><li>Der S&amp;P 500 fiel in jedem der letzten vier Monate des Jahres. Laut Handelsblatt geschah dies zuletzt 1941 und seit der Index 1957 seine heutige Form erhielt nie.</li><li>Anleger sorgten sich um KI-Wetten und eine straffere Geldpolitik, also darum, dass die Zentralbank Kredite verteuert. Laut SCMP stiegen die Kupferpreise wegen neuer US-Zölle, und die Renditen US-amerikanischer Staatsanleihen, also die Zinsen auf US-Staatsanleihen, schossen in die Höhe.</li><li>WTI und Brent, die wichtigsten Ölpreis-Referenzen, stiegen je rund 6 %. Auslöser war ein Bericht der New York Times, wonach die Regierung Trump neue militärische Schläge gegen den Iran erwägt.</li><li>WTI ist 2026 um über 40 % gestiegen, seit der Iran-Krieg Ende Februar begann. Die Verluste verringerten auch die Chancen auf eine «Santa-Claus-Rally», einen üblichen Kursanstieg gegen Jahresende.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Higher oil and copper prices can push up inflation, which means higher everyday costs.</span><span class="de" lang="de">Höhere Öl- und Kupferpreise können die Inflation antreiben, was höhere Lebenshaltungskosten bedeutet.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3380006/us-stocks-close-out-year-worst-final-trading-day-2015" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-beendet-2026-mit-verlusten/100281282.html" target="_blank" rel="noopener">Handelsblatt</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-ed667064be" style="--h:275">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">South China Morning Post</span></div>
+    <h2><span class="en">Trump raises Canadian auto tariffs to 35% from 25%</span><span class="de" lang="de">Trump erhöht Zölle auf kanadische Autos von 25 % auf 35 %</span></h2>
+    <img src="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/77e31fd8-09b6-479a-adfa-431483a0b993_5b5f77ee.jpg?itok=gTWhGB0F&amp;v=1798757412" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The US raised tariffs (import taxes) on Canadian cars and car parts from 25% to 35%. This is below the doubling Trump had threatened, but it reignites the trade war.</span><span class="de" lang="de">Die USA haben die Zölle (Importsteuern) auf kanadische Autos und Autoteile von 25 % auf 35 % erhöht. Das liegt unter der Verdoppelung, die Trump angedroht hatte, doch der Handelskrieg flammt damit wieder auf.</span></p>
+    
+    <ul class="en"><li>The White House says the new rate covers passenger cars and many auto parts. It takes effect one week after publication in the official gazette.</li><li>SCMP&#39;s preview cuts off before giving the rate for parts that qualify under the USMCA (US-Mexico-Canada Agreement, the North American trade deal).</li><li>The White House says this responds to Canadian counter-tariffs, which were themselves a reply to earlier US tariffs.</li><li>In August, Trump had said auto and steel tariffs would rise to 50% of goods&#39; value from the new year. The rise is smaller.</li><li>Canadian Prime Minister Mark Carney called the tariffs &#39;unjustified&#39; on X. He vowed &#39;appropriate measures&#39; to protect Canadian workers and firms if they take effect.</li><li>Carney says the tariffs would also hurt the US car industry. Canada is the largest buyer of cars built in the US.</li><li>Talks failed in August. The US then imposed 50% tariffs on about $20bn of Canadian goods, such as hockey sticks, furniture, honey and wine. Carney announced counter-tariffs.</li><li>Carney says Canada still seeks a full trade agreement with the US.</li></ul>
+    <ul class="de" lang="de"><li>Das Weisse Haus teilt mit, dass der neue Satz für Personenwagen und viele Autoteile gilt. Er tritt eine Woche nach der Veröffentlichung im Amtsblatt in Kraft.</li><li>Die Vorschau von SCMP bricht ab, bevor der Satz für Teile angegeben wird, die unter das USMCA fallen (US-Mexico-Canada Agreement, das nordamerikanische Handelsabkommen).</li><li>Das Weisse Haus sagt, dies sei eine Reaktion auf kanadische Gegenzölle, die ihrerseits eine Antwort auf frühere US-Zölle waren.</li><li>Im August hatte Trump gesagt, die Zölle auf Autos und Stahl würden ab dem neuen Jahr auf 50 % des Warenwerts steigen. Die Erhöhung fällt kleiner aus.</li><li>Der kanadische Premierminister Mark Carney nannte die Zölle auf X «ungerechtfertigt». Er kündigte «angemessene Massnahmen» an, um kanadische Arbeitskräfte und Firmen zu schützen, falls die Zölle in Kraft treten.</li><li>Carney sagt, die Zölle würden auch der US-Autoindustrie schaden. Kanada ist der grösste Käufer von in den USA gebauten Autos.</li><li>Die Gespräche scheiterten im August. Die USA verhängten daraufhin 50 % Zölle auf kanadische Waren im Wert von rund 20 Mrd. Dollar, darunter Hockeyschläger, Möbel, Honig und Wein. Carney kündigte Gegenzölle an.</li><li>Carney sagt, Kanada strebe weiterhin ein umfassendes Handelsabkommen mit den USA an.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">Canadian cars and parts sold into the US will cost more, and the trade dispute is escalating.</span><span class="de" lang="de">Kanadische Autos und Autoteile, die in die USA verkauft werden, werden teurer, und der Handelsstreit spitzt sich zu.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions" target="_blank" rel="noopener">South China Morning Post</a> · <a href="https://www.handelsblatt.com/politik/deutschland/zollstreit-eskaliert-usa-kuendigen-35-prozent-zoll-auf-autos-aus-kanada-an/100281302.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.handelsblatt.com/politik/international/zoelle-trump-erhoeht-zoelle-auf-autos-aus-kanada-auf-35-prozent/100281296.html" target="_blank" rel="noopener">Handelsblatt</a> · <a href="https://www.srf.ch/news/international/handelskonflikt-flammt-neu-auf-usa-wollen-autozoelle-gegen-kanada-auf-35-prozent-erhoehen" target="_blank" rel="noopener">SRF News</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-864f65d575" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Belarus gold and forex reserves to exceed $13bn by end-2026</span><span class="de" lang="de">Gold- und Devisenreserven von Belarus sollen bis Ende 2026 über 13 Mrd. Dollar liegen</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000021_1798741336_191319_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarus&#39;s central bank expects its gold and foreign currency reserves to top $13bn by the end of 2026. The bank&#39;s chairman gave the figure on the First News TV channel.</span><span class="de" lang="de">Die Zentralbank von Belarus rechnet damit, dass ihre Gold- und Fremdwährungsreserven bis Ende 2026 über 13 Mrd. Dollar liegen. Der Vorsitzende der Bank nannte die Zahl im Sender First News TV.</span></p>
+    
+    <ul class="en"><li>Roman Golovchenko chairs the board of the National Bank, Belarus&#39;s central bank.</li><li>Reserves are the gold and foreign currency a central bank holds. They help back the national currency and pay for imports.</li><li>The figure is a forecast for year-end 2026, not a reported result.</li><li>The source is BelTA, Belarus&#39;s state news agency. Only a short preview was readable, so no breakdown is available.</li></ul>
+    <ul class="de" lang="de"><li>Roman Golovchenko präsidiert den Vorstand der Nationalbank, der Zentralbank von Belarus.</li><li>Reserven sind das Gold und die Fremdwährungen, die eine Zentralbank hält. Sie stützen die Landeswährung und dienen der Bezahlung von Importen.</li><li>Die Zahl ist eine Prognose für Ende 2026 und kein gemeldetes Ergebnis.</li><li>Quelle ist BelTA, die staatliche Nachrichtenagentur von Belarus. Nur ein kurzer Vorschautext war lesbar, daher liegt keine Aufschlüsselung vor.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/economics/view/belarus-gold-forex-reserves-to-exceed-13bn-by-year-end-191319-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-921e44533c" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Lukashenko calls 2026 a good, peaceful year for Belarus</span><span class="de" lang="de">Lukashenko nennt 2026 ein gutes, friedliches Jahr für Belarus</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2027/000019_1798751162_191324_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian President Aleksandr Lukashenko called 2026 a good and, above all, peaceful year for Belarus.</span><span class="de" lang="de">Der belarussische Präsident Aleksandr Lukashenko nannte 2026 ein gutes und vor allem friedliches Jahr für Belarus.</span></p>
+    
+    <ul class="en"><li>Lukashenko made the remark in his New Year address to the Belarusian people.</li><li>He has led Belarus since 1994.</li><li>Only a short preview was readable. It gives no examples behind his claim. The source is BelTA, Belarus&#39;s state news agency.</li></ul>
+    <ul class="de" lang="de"><li>Lukashenko äusserte sich in seiner Neujahrsansprache an das belarussische Volk.</li><li>Er führt Belarus seit 1994.</li><li>Nur ein kurzer Vorschautext war lesbar. Er nennt keine Beispiele für seine Aussage. Quelle ist BelTA, die staatliche Nachrichtenagentur von Belarus.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/president/view/lukashenko-2026-was-good-and-most-importantly-peaceful-year-for-belarus-191324-2027/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-993dec0769" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Lukashenko declares 2027 the Year of Love in Belarus</span><span class="de" lang="de">Lukashenko erklärt 2027 zum Jahr der Liebe in Belarus</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2027/000019_1798751088_191323_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian President Aleksandr Lukashenko declared 2027 the Year of Love in Belarus.</span><span class="de" lang="de">Der belarussische Präsident Aleksandr Lukashenko erklärte 2027 zum Jahr der Liebe in Belarus.</span></p>
+    
+    <ul class="en"><li>He announced the designation in his New Year address to the Belarusian people.</li><li>Only a short preview was readable. It gives no details on what the Year of Love will involve.</li><li>The source is BelTA, Belarus&#39;s state news agency.</li></ul>
+    <ul class="de" lang="de"><li>Er gab die Bezeichnung in seiner Neujahrsansprache an das belarussische Volk bekannt.</li><li>Nur ein kurzer Vorschautext war lesbar. Er enthält keine Angaben dazu, was das Jahr der Liebe umfassen wird.</li><li>Quelle ist BelTA, die staatliche Nachrichtenagentur von Belarus.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/president/view/lukashenko-declares-2027-the-year-of-love-in-belarus-191323-2027/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-5363fe3dae" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Analyst says Regional Initiative needs individual approach for each district</span><span class="de" lang="de">Analystin: Regionale Initiative braucht für jeden Bezirk einen individuellen Ansatz</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798741560_191315_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Belarusian analyst Yuliya Abukhovich says a regional initiative needs a separate approach for each district.</span><span class="de" lang="de">Die belarussische Analystin Yuliya Abukhovich sagt, eine regionale Initiative brauche für jeden Bezirk einen eigenen Ansatz.</span></p>
+    
+    <ul class="en"><li>Abukhovich made the comment, as reported by BelTA, Belarus&#39;s state news agency.</li><li>She says problems were already identified at a meeting in the spring.</li><li>Only a short teaser was readable, so the initiative and its problems are not described.</li></ul>
+    <ul class="de" lang="de"><li>Abukhovich äusserte sich so, wie BelTA, die staatliche Nachrichtenagentur von Belarus, berichtete.</li><li>Sie sagt, Probleme seien bereits bei einer Sitzung im Frühjahr benannt worden.</li><li>Nur ein kurzer Teaser war lesbar, daher werden die Initiative und ihre Probleme nicht beschrieben.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/analyst-regional-initiative-must-be-based-on-an-individual-approach-to-each-district-191315-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-c622fb2412" style="--h:350">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">BelTA</span></div>
+    <h2><span class="en">Vitebsk Chagall Museum receives four Ossip Zadkine graphic works</span><span class="de" lang="de">Chagall-Museum in Vitebsk erhält vier Grafikwerke von Ossip Zadkine</span></h2>
+    <img src="https://eng.belta.by/images/storage/news/with_archive/2026/000022_1798745294_191320_big.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The Marc Chagall Museum in Vitebsk, Belarus, has received four graphic works by sculptor Ossip Zadkine.</span><span class="de" lang="de">Das Marc-Chagall-Museum in Vitebsk in Belarus hat vier Grafikwerke des Bildhauers Ossip Zadkine erhalten.</span></p>
+    
+    <ul class="en"><li>The works are graphic works, meaning prints or drawings.</li><li>Ossip Zadkine was a 20th-century sculptor who was born in Vitebsk.</li><li>The report comes from BelTA, Belarus&#39;s state news agency.</li><li>Only a short teaser was readable, so dates, donor and other details are not known.</li></ul>
+    <ul class="de" lang="de"><li>Bei den Werken handelt es sich um Grafiken, also Drucke oder Zeichnungen.</li><li>Ossip Zadkine war ein Bildhauer des 20. Jahrhunderts, der in Vitebsk geboren wurde.</li><li>Der Bericht stammt von BelTA, der staatlichen Nachrichtenagentur von Belarus.</li><li>Nur ein kurzer Teaser war lesbar, daher sind Daten, Spender und weitere Details nicht bekannt.</li></ul>
+    
+    
+    
+    <p class="note"><span class="en">Based on the preview only: the full article could not be read (paywall or blocked).</span><span class="de" lang="de">Nur aus der Vorschau: Der ganze Artikel war nicht lesbar (Paywall oder gesperrt).</span></p>
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://eng.belta.by/society/view/vitebsk-marc-chagall-museum-expands-collection-with-four-more-ossip-zadkine-works-191320-2026/" target="_blank" rel="noopener">BelTA</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-7b8103894e" style="--h:215">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">TLDR Tech</span></div>
+    <h2><span class="en">OpenAI&#39;s chip lead weighs moving to full vertical integration</span><span class="de" lang="de">Der Chip-Chef von OpenAI erwägt volle vertikale Integration</span></h2>
+    <img src="https://img.semafor.com/8a0c659a72e575155398cb92579b1bca65b74fde-7018x4679.jpg?rect=0,498,7018,3684&amp;w=1200&amp;h=630&amp;q=75&amp;auto=format" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">OpenAI&#39;s hardware chief says AI now helps design its chips and data centers. He does not rule out building OpenAI&#39;s own chip factory.</span><span class="de" lang="de">OpenAIs Hardware-Chef sagt, KI helfe inzwischen beim Entwurf der Chips und Rechenzentren. Den Bau einer eigenen Chipfabrik für OpenAI schliesst er nicht aus.</span></p>
+    
+    <ul class="en"><li>Richard Ho, OpenAI&#39;s vice president of hardware, said this in an interview with Semafor, a news site.</li><li>Ho says AI models help improve cooling, chip networking and server rack design, and solve supply chain problems.</li><li>He expects faster optical links may replace today&#39;s copper links in future data centers.</li><li>OpenAI plans a data center in Ohio in 2028, reportedly with 8 gigawatts of compute capacity (a gigawatt is one billion watts).</li><li>The site will house Jalapeño chips, custom AI chips (accelerators) that OpenAI&#39;s models helped design in record time.</li><li>Custom chips can lower the cost of inference (running AI for users) and raise OpenAI&#39;s profit margins, the article says.</li><li>OpenAI works with AMD on chips. Ho would not rule out working with Nvidia or Google, a rival.</li><li>The article links this to OpenAI&#39;s planned IPO (stock market listing), as investors worry about high AI infrastructure costs.</li></ul>
+    <ul class="de" lang="de"><li>Richard Ho, Vizepräsident für Hardware bei OpenAI, sagte dies in einem Interview mit Semafor, einer Nachrichtenseite.</li><li>Ho sagt, KI-Modelle helfen, Kühlung, Chip-Vernetzung und Serverrack-Design zu verbessern und Probleme in der Lieferkette zu lösen.</li><li>Er erwartet, dass schnellere optische Verbindungen in künftigen Rechenzentren die heutigen Kupferverbindungen ersetzen könnten.</li><li>OpenAI plant 2028 ein Rechenzentrum in Ohio, angeblich mit 8 Gigawatt Rechenkapazität (ein Gigawatt ist eine Milliarde Watt).</li><li>Dort sollen Jalapeño-Chips laufen, also kundenspezifische KI-Chips (Beschleuniger), bei deren Entwurf die Modelle von OpenAI in Rekordzeit halfen.</li><li>Eigene Chips können laut dem Artikel die Kosten für Inferenz (das Ausführen von KI für Nutzende) senken und OpenAIs Gewinnmargen erhöhen.</li><li>OpenAI arbeitet bei Chips mit AMD zusammen. Ho schliesst eine Zusammenarbeit mit Nvidia oder Google, einem Konkurrenten, nicht aus.</li><li>Der Artikel bringt dies mit dem geplanten Börsengang (IPO) von OpenAI in Verbindung, da Investoren sich wegen der hohen Kosten der KI-Infrastruktur sorgen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">The article argues that top AI firms may soon need to control their models, chips and data centers together.</span><span class="de" lang="de">Der Artikel argumentiert, dass führende KI-Firmen bald Modelle, Chips und Rechenzentren gemeinsam kontrollieren müssen könnten.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://www.semafor.com/article/12/30/2026/openais-chip-guru-considers-going-full-vertical?utm_source=tldrnewsletter" target="_blank" rel="noopener">TLDR Tech</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-db6a31fd29" style="--h:215">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">TLDR Tech</span></div>
+    <h2><span class="en">Mozilla says EU DMA helped Firefox gain 8 million users</span><span class="de" lang="de">Mozilla sagt, der EU-DMA habe Firefox 8 Millionen Nutzende gebracht</span></h2>
+    <img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/browser-choice-screen.jpg?quality=82&amp;strip=all&amp;resize=1200,628" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Mozilla&#39;s CEO says EU digital competition rules helped Firefox gain over 8 million users. The rules are the Digital Markets Act (DMA).</span><span class="de" lang="de">Mozillas CEO sagt, EU-Regeln für digitalen Wettbewerb hätten Firefox über 8 Millionen Nutzende verschafft. Die Regeln sind der Digital Markets Act (DMA).</span></p>
+    
+    <ul class="en"><li>Anthony Enzor-DeMeo, Mozilla&#39;s CEO, told Fortune that the DMA brought Firefox over 8 million users.</li><li>The DMA is an EU law that forces large &#39;gatekeeper&#39; tech firms to give users more choice.</li><li>Apple added a browser choice screen for EU iPhone and iPad users, shown when they first open Safari.</li><li>The screen lists up to 11 browsers, and Firefox appears in all of them, according to the article.</li><li>Enzor-DeMeo says the DMA reminds people they can choose what happens to their data.</li><li>A report cited by the article says Firefox has a 5% browser share in Europe, against 3% in the US.</li><li>Apple is appealing a €500 million EU fine for limiting developers from directing users to outside offers.</li><li>Browser Opera said its daily iOS users in Europe rose 88% in the 12 months to October last year, partly due to the DMA.</li></ul>
+    <ul class="de" lang="de"><li>Anthony Enzor-DeMeo, CEO von Mozilla, sagte gegenüber Fortune, der DMA habe Firefox über 8 Millionen Nutzende gebracht.</li><li>Der DMA ist ein EU-Gesetz, das grosse Technologiefirmen mit Torwächter-Status («Gatekeeper») zwingt, Nutzenden mehr Auswahl zu geben.</li><li>Apple hat für Nutzende von iPhones und iPads in der EU einen Browserauswahl-Bildschirm eingeführt, der beim ersten Öffnen von Safari erscheint.</li><li>Der Bildschirm listet bis zu 11 Browser auf, und Firefox erscheint laut dem Artikel in allen.</li><li>Enzor-DeMeo sagt, der DMA erinnere die Menschen daran, dass sie selbst entscheiden können, was mit ihren Daten geschieht.</li><li>Ein vom Artikel zitierter Bericht nennt für Firefox einen Browser-Marktanteil von 5 % in Europa gegenüber 3 % in den USA.</li><li>Apple wehrt sich gegen eine EU-Busse von 500 Millionen Euro, weil das Unternehmen Entwickler daran hinderte, Nutzende auf externe Angebote zu lenken.</li><li>Der Browser Opera teilte mit, die täglichen iOS-Nutzenden in Europa seien in den zwölf Monaten bis Oktober des Vorjahres um 88 % gestiegen, teilweise dank des DMA.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It suggests a simple choice screen can shift which browser people actually use.</span><span class="de" lang="de">Es deutet darauf hin, dass ein einfacher Auswahlbildschirm beeinflussen kann, welchen Browser die Menschen tatsächlich nutzen.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users/?utm_source=tldrnewsletter" target="_blank" rel="noopener">TLDR Tech</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-9c55dfd92d" style="--h:215">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">TLDR AI</span></div>
+    <h2><span class="en">Anthropic makes security its top priority for the new year</span><span class="de" lang="de">Anthropic macht Sicherheit zur obersten Priorität für das neue Jahr</span></h2>
+    <img src="https://threadreaderapp.com/images/screenshots/thread/2138418069097906601.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">Anthropic, the maker of the Claude AI, says security is now its top priority. It will move more of its best staff into security and push harder in January.</span><span class="de" lang="de">Anthropic, der Hersteller der KI Claude, sagt, Sicherheit sei jetzt seine oberste Priorität. Mehr seiner besten Leute sollen in die Sicherheit wechseln, und im Januar soll der Einsatz verstärkt werden.</span></p>
+    
+    <ul class="en"><li>Anthropic has moved some of its best capabilities staff to security over the last few months.</li><li>It says it avoided being compromised by this week&#39;s attacks. It admits that luck plays a part in who gets hit.</li><li>Chief executive Dario Amodei says democracies must stay ahead of autocracies in AI development.</li><li>He argues a lead means little if AI models and their underlying IP can simply be stolen.</li><li>He wants a &#39;Race to the Top&#39; on security, where companies compete to be safest. Anthropic backs laws tying AI research computing power to security standards.</li><li>Amodei published a new essay, &#39;Policy on the AI Exponential.&#39; It says AI moves faster than policy processes can handle.</li><li>Anthropic now backs mandatory third-party testing of frontier models (the most advanced AI systems) for cyber, bio and autonomy risks. Testers would be able to block or revoke deployment of models posing catastrophic risk. It previously backed only transparency rules.</li><li>Its new model, Mythos Preview, is a large step up in cyber capability. Instead of a public release, Anthropic gives defenders early controlled access to find and patch flaws. Many of the world&#39;s leading companies joined its Project Glasswing to address the AI cyber threat.</li></ul>
+    <ul class="de" lang="de"><li>Anthropic hat in den letzten Monaten einige seiner besten Mitarbeitenden aus dem Bereich Capabilities in die Sicherheit verlegt.</li><li>Das Unternehmen sagt, es sei bei den Angriffen dieser Woche nicht kompromittiert worden. Es räumt ein, dass auch das Glück eine Rolle spielt, wer getroffen wird.</li><li>Vorstandschef Dario Amodei sagt, Demokratien müssten in der KI-Entwicklung vor Autokratien bleiben.</li><li>Er argumentiert, ein Vorsprung bedeute wenig, wenn KI-Modelle und das dahinterliegende geistige Eigentum einfach gestohlen werden können.</li><li>Er wünscht sich bei der Sicherheit ein «Race to the Top», bei dem Firmen darum wetteifern, am sichersten zu sein. Anthropic unterstützt Gesetze, die die Rechenleistung für KI-Forschung an Sicherheitsstandards knüpfen.</li><li>Amodei veröffentlichte einen neuen Essay mit dem Titel «Policy on the AI Exponential». Darin heisst es, KI entwickle sich schneller, als Politikprozesse mithalten können.</li><li>Anthropic unterstützt nun verpflichtende Tests durch Dritte für Frontier-Modelle (die leistungsstärksten KI-Systeme) auf Cyber-, Bio- und Autonomierisiken. Prüfende könnten die Bereitstellung von Modellen mit katastrophalem Risiko blockieren oder widerrufen. Bisher hatte sich Anthropic nur für Transparenzregeln starkgemacht.</li><li>Das neue Modell Mythos Preview ist bei den Cyberfähigkeiten ein grosser Sprung. Statt einer öffentlichen Veröffentlichung gewährt Anthropic Verteidigern frühen, kontrollierten Zugang, um Schwachstellen zu finden und zu schliessen. Viele führende Unternehmen weltweit haben sich seinem Projekt Glasswing angeschlossen, um der KI-Cyberbedrohung zu begegnen.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows AI security is becoming a policy question, with possible rules for outside testing of powerful models.</span><span class="de" lang="de">Es zeigt, dass KI-Sicherheit zu einer politischen Frage wird, mit möglichen Regeln für externe Prüfungen leistungsstarker Modelle.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://threadreaderapp.com/thread/2138418069097906601.html?utm_source=tldrai" target="_blank" rel="noopener">TLDR AI</a>
+    </div>
+  </div>
+</article>
+
+<article class="story" id="s-19fc6e1fab" style="--h:215">
+  <div class="in">
+    <div class="bar"><a class="back" href="#" onclick="if(history.length>1){history.back();return false}"><span class="en">← Back</span><span class="de" lang="de">← Zurück</span></a><label class="lang" for="de" title="English / Deutsch"><b class="le">EN</b><b class="ld">DE</b></label></div>
+    <div><span class="tag">TLDR AI</span></div>
+    <h2><span class="en">Musk disputes report that SpaceX used Claude to improve Grok</span><span class="de" lang="de">Musk bestreitet Bericht, SpaceX habe Claude zur Verbesserung von Grok genutzt</span></h2>
+    <img src="https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    
+    <p class="gist"><span class="en">The New York Times reported that SpaceX engineers secretly used Anthropic&#39;s Claude AI to help train Elon Musk&#39;s Grok chatbot. Musk disputes the report, saying he cut off Claude himself.</span><span class="de" lang="de">Die New York Times berichtete, SpaceX-Ingenieure hätten heimlich Anthropics KI Claude genutzt, um Elon Musks Chatbot Grok mitzutrainieren. Musk bestreitet den Bericht und sagt, er selbst habe Claude abgeschnitten.</span></p>
+    
+    <ul class="en"><li>SpaceX used Claude to improve Grok for more than a year, the New York Times reported on Wednesday. Anthropic complained last month, and SpaceX then told engineers their access was over.</li><li>Training one AI on another&#39;s answers is called distillation. Most AI companies forbid it, and Anthropic&#39;s terms bar customers from it without approval.</li><li>Musk says he cut Claude off himself over a dispute about &#39;tainted data&#39;. He says this, not a complaint, caused the cutoff. He says access returned within days.</li><li>Musk did not deny that Grok used Claude&#39;s answers. He called the amount &#39;microscopic&#39; and said Grok trains on about 130 trillion tokens (small pieces of text that AI reads).</li><li>The Times spoke to more than a dozen current and former SpaceX staff. It says staff who train Grok are cut off for good. SpaceX and Tesla did not reply before publication, and Anthropic declined to comment.</li><li>Some engineers used personal Claude accounts. When those stopped working, SpaceX used outside services offering other firms&#39; models. SpaceX shut such projects down last month.</li><li>Musk says Tesla signed a long-term deal with Anthropic last week. Neither company has announced it. SpaceX is also Anthropic&#39;s landlord, renting it data-centre computing power. Bloomberg says Anthropic was its biggest customer in Q3, at about $3bn a month.</li><li>In April, Musk said in court that Grok had &#39;partly&#39; used distillation on OpenAI&#39;s models. SpaceX now limits staff use of OpenAI models. TLDR Tech, a shorter summary, says the two firms have resolved their differences.</li></ul>
+    <ul class="de" lang="de"><li>SpaceX habe Claude über mehr als ein Jahr zur Verbesserung von Grok genutzt, berichtete die New York Times am Mittwoch. Anthropic hatte sich letzten Monat beschwert, danach teilte SpaceX den Ingenieuren mit, ihr Zugang sei beendet.</li><li>Das Trainieren einer KI mit den Antworten einer anderen nennt man Distillation. Die meisten KI-Firmen verbieten das, und die Bedingungen von Anthropic untersagen es Kunden ohne Genehmigung.</li><li>Musk sagt, er selbst habe Claude wegen eines Streits über «verunreinigte Daten» abgeschaltet. Dieser Schritt und nicht eine Beschwerde habe zur Abschaltung geführt. Der Zugang sei innerhalb weniger Tage zurückgekehrt.</li><li>Musk bestritt nicht, dass Grok Antworten von Claude verwendet hat. Er nannte die Menge «mikroskopisch» und sagte, Grok trainiere mit rund 130 Billionen Tokens (kleinen Textstücken, die KI liest).</li><li>Die Times sprach mit mehr als einem Dutzend aktueller und früherer SpaceX-Mitarbeitender. Laut der Zeitung werden Mitarbeitende, die Grok trainieren, dauerhaft gesperrt. SpaceX und Tesla antworteten vor der Veröffentlichung nicht, Anthropic lehnte eine Stellungnahme ab.</li><li>Einige Ingenieure nutzten persönliche Claude-Konten. Als diese nicht mehr funktionierten, griff SpaceX auf externe Dienste zurück, die Modelle anderer Firmen anbieten. SpaceX stellte solche Projekte letzten Monat ein.</li><li>Musk sagt, Tesla habe letzte Woche einen langfristigen Vertrag mit Anthropic unterzeichnet. Keines der beiden Unternehmen hat dies bekanntgegeben. SpaceX ist zudem Vermieter von Anthropic, da es dem Unternehmen Rechenleistung in seinen Rechenzentren vermietet. Bloomberg zufolge war Anthropic im dritten Quartal mit rund 3 Milliarden Dollar pro Monat der grösste Kunde von SpaceX.</li><li>Im April sagte Musk vor Gericht, Grok habe Modelle von OpenAI teilweise per Distillation genutzt. SpaceX beschränkt nun die Nutzung von OpenAI-Modellen durch Mitarbeitende. TLDR Tech, eine kürzere Zusammenfassung, schreibt, die beiden Firmen hätten ihre Differenzen beigelegt.</li></ul>
+    
+    <p class="why"><b><span class="en">Why it matters:</span><span class="de" lang="de">Warum es wichtig ist:</span></b> <span class="en">It shows how AI firms guard their models and data, even while depending on each other for computing power.</span><span class="de" lang="de">Es zeigt, wie KI-Firmen ihre Modelle und Daten schützen, obwohl sie für Rechenleistung voneinander abhängig sind.</span></p>
+    
+    
+    <div class="srcs"><span class="en">Sources:</span><span class="de" lang="de">Quellen:</span>
+      <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation?utm_source=tldrai" target="_blank" rel="noopener">TLDR AI</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODY5NjA1MywiZXhwIjoxNzk5MzAwODUzLCJhcnRpY2xlSWQiOiJUUVY3QzNLSkg2VjQwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.fH6tfbPMb1ZgA4rIv13lINM6hkI7bqrVQ5br3GytqFE&amp;utm_source=tldrnewsletter" target="_blank" rel="noopener">TLDR Tech</a>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
